@@ -1,5 +1,5 @@
 /* StudyOrbit IIT C 2.0 — update-aware PWA cache. */
-const CACHE_NAME = 'studyorbit-tracker-c20-reading-layout-1';
+const CACHE_NAME = 'studyorbit-tracker-c20-subject-stage-modes-2';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
