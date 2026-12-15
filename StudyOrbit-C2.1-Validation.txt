@@ -1,0 +1,85 @@
+StudyOrbit IIT — C 2.1
+Validation and release notes
+Date: 15 December 2026
+
+SOURCE / BASELINE
+- Working source: user-uploaded Mission-IIT-main(1).zip.
+- The app shell, README, and codebase map in the uploaded project identify the app as C 2.0.
+- The uploaded archive also contains older S7.9.4-named validation text files. They were retained, not treated as the active validation for this release. The C 2.1 reports in this archive supersede those older notes for this build.
+- Release label: C 2.1.
+
+IMPLEMENTED CALCULATIONS
+A. Subject Consistency Index (SCI), 28-day rolling window
+
+Core score = 45% Frequency + 30% Gap & Continuity + 25% Weekly Stability.
+
+Daily credit:
+  D(day) = min(max(subject hours, 0) / 0.5, 1)
+  30 minutes or more = 1.0 credit; 15 minutes = 0.5; zero = 0.
+
+Frequency:
+  F = 100 × sum(daily credits) / N
+  N is the number of known subject-day observations in the window. Missing Daily Log dates count as zero. Legacy total-only or incomplete subject breakdown dates remain unknown for subject attribution and are excluded from N.
+
+Gap & Continuity:
+  A meaningful active day requires at least 15 minutes for ending a zero-study streak.
+  A streak of 3 or more consecutive zero / under-15-minute known days is a long gap; every day in such a streak is counted in L.
+  G = 100 × (1 − L / N)
+  Unknown legacy-only dates break a streak; they are not converted into subject zeroes.
+
+Weekly Stability:
+  The window is grouped into seven-day blocks. Each block uses its average daily credit. The population coefficient of variation (CV = standard deviation / mean) is used:
+  W = max(0, 100 × (1 − CV))
+  With fewer than two observed week blocks, W is neutral at 50. If all observed weekly credits are zero, W is 0.
+
+Core:
+  C = 0.45F + 0.30G + 0.25W
+
+Question / performance adjustment:
+  Compare the most recent 14 days with the preceding 14 days.
+  Q = 5 × (0.50 × attempts trend + 0.30 × accuracy trend + 0.20 × subject-test trend)
+  Each trend is bounded to [−1, +1]. Attempts use attempts per active subject-study day and a bounded log-ratio trend; minimum 10 attempts in each comparison period. Accuracy uses percentage-point change divided by 20; minimum 20 attempts in each period. Subject-test score percentage uses the percentage-point change divided by 20; minimum two subject-specific tests in each period. Insufficient samples contribute zero adjustment. Chemistry aggregate tests are not allocated to PC / OC / IOC.
+
+Final:
+  SCI = clamp(C + Q, 0, 100)
+
+B. Overall Consistency Meter
+- Overall score = 85% Study Component + 15% Vacant-Time Component, clamped to [0, 100].
+- Study Component starts at 100. The first recorded day uses a 4-hour reference; later records are compared with the average of all earlier recorded study days.
+- For relative change r = (hours − reference) / max(reference, 1):
+    below reference: delta = −9 × tanh(1.25 × abs(r))
+    at/above reference: delta = +2 × tanh(1.25 × r)
+  The running Study Component is clamped to [0, 100] after each recorded day.
+- Vacant-Time Component = 100 + average of valid per-entry deltas, clamped to [0, 100.5]. Under 0.6 h: proportional reward up to +0.5; 0.6–1.3 h: 0 to −20; 1.3–2.6 h: −20 to −40; 2.6 h or more: −40.
+- Missing vacant-time values are excluded. Explicitly recorded zero is valid. A legacy zero without the explicit marker is ambiguous and excluded; legacy positive values without a false marker remain valid.
+- All history is replayed chronologically. Last 7/30-day views carry forward the last prior cumulative value if the selected window contains no new record.
+
+C. Data integrity
+- Existing storage key and root data model remain unchanged; no migration or localStorage clearing is added.
+- New Daily Log saves store vacantTimeRecorded=true for an explicit numeric value (including zero), false with null for blank.
+- Existing total-only hours are not assigned to subjects. A complete breakdown is allowed to replace a total-only record only when its sum matches the saved total within 0.01 h; otherwise the old total and any prior partial split are retained.
+- Legacy studyHistory minutes and modern Daily Log hours are included in the 24-hour/day validation guard.
+- JSON Restore / Reset handlers were not rewritten. Existing records are not bulk-normalized or rewritten by the SCI calculation; it is derived in memory.
+
+CHECKS PERFORMED
+- 26 focused formula assertions passed, covering explicit/ambiguous vacant-time zero handling, positive legacy vacant-time compatibility, missing-value exclusion, 85:15 reference cases (100 / 97 / 94), the documented 4 h → 2 h → 6 h historical sequence, uniform subject practice, frequency/gap/weekly calculations, missing dates as zero, complete all-zero subject logs, neutral adjustment when question/test samples are insufficient, positive capped trend adjustment, and legacy total-only subject attribution exclusion.
+- JavaScript syntax check passed for all standalone .js files in the project.
+- Syntax check passed for all 4 inline script blocks in index.html.
+- manifest.json parsed successfully.
+- Local HTML and CSS asset references resolved successfully.
+- index.html asset query strings and Service Worker core asset URLs are aligned to v=c21; Service Worker cache identity is C 2.1-specific.
+- Diff/inventory check: all 22 original project files are present; 5 existing files modified; 2 release documentation files added; no existing files deleted.
+- ZIP integrity check is performed on the final release archive.
+
+NOT VERIFIED IN THIS ENVIRONMENT
+- Live GitHub Pages deployment and first-load cache behavior.
+- Android Chrome / installed PWA interactions, including real-device restore/reset behavior.
+- Real localStorage JSON export/restore on the user's device.
+- Browser UI rendering / visual comparison of graph thickness.
+
+DEPLOYMENT SAFETY
+1. Export a fresh JSON tracker snapshot before deployment.
+2. Extract the ZIP in the existing GitHub Pages project directory.
+3. For selective deployment, replace only the five modified existing files and add the two new C 2.1 documentation files listed in StudyOrbit-C2.1-Changed-Files.txt.
+4. Do not clear browser site data or localStorage as part of the update; that can remove locally saved tracker records.
+5. After deployment, open the site online and verify the C 2.1 label, Summary meter, Subject Consistency tables, Daily Log save, and JSON backup/restore on the device.

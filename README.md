@@ -1,10 +1,25 @@
-# StudyOrbit IIT — C 2.0 (Completed)
+# StudyOrbit IIT — C 2.1 (Subject Consistency + Integrity)
 
-C 2.0 is a focused correction release based on `StudyOrbit-IIT-C1.3O-Completed.zip`. The existing tracker data model, calculations, save/restore handlers, and unrelated UI/features are retained.
+C 2.1 is based on the uploaded C 2.0 codebase. It adds a subject-wise 28-day Subject Consistency Index, integrates the C 2.0 85:15 overall consistency model, tightens historical-record handling and 24-hour validation, and restores the thinner summary metric graph strokes. Existing tracker storage keys and saved records are retained.
 
 StudyOrbit IIT is a static, browser-based study tracker published through GitHub Pages and installable as a Progressive Web App (PWA). Study records are stored in browser `localStorage`; GitHub Pages does not sync them between devices.
 
-## C 2.0 — graph-reading clarity and modal sizing
+
+## C 2.1 — subject consistency and calculation integrity
+
+- Each subject receives an independent 28-day Subject Consistency Index (SCI): Study Frequency 45%, Gap & Continuity 30%, and Weekly Stability 25%.
+- Daily study credit is `min(subject hours / 0.5, 1)`: 30 minutes or more earns one day-credit; shorter positive entries earn proportional credit. A meaningful active day for ending a long gap requires at least 15 minutes.
+- A run of at least three consecutive zero-study days is counted as a long gap. Missing Daily Log dates count as zero as requested. Incomplete/legacy total-only records are not assigned to an individual subject.
+- Question attempts, accuracy, and subject test performance can adjust the core subject score by at most ±5 points. The comparison uses two consecutive 14-day windows and neutral adjustment when the minimum sample is unavailable. Chemistry aggregate tests are not guessed into Physical / Organic / Inorganic Chemistry.
+- The overall Consistency Meter follows the 85:15 Study Component / Vacant-Time Component model. Study scores are replayed chronologically over the full saved history; 7/30-day views carry forward the previous cumulative value rather than resetting.
+- Explicitly recorded vacant time of zero is valid; an old zero without an explicit-record marker remains ambiguous and is excluded. Blank vacant time is stored as `null` with `vacantTimeRecorded=false`. Vacant-time averages and graphs exclude missing values.
+- Legacy total-only daily records remain unsplit unless a complete five-subject breakdown matches the saved total within 0.01 hour. Both legacy and modern Daily Log time are included in the 24-hour/day guard.
+- Summary metric graph line strokes are returned to a thinner 1.5–1.6 px style. Feature canvas graph strokes remain at their existing 1.44 px thickness.
+- Cache identity and asset query parameters are aligned to C 2.1 (`v=c21`). No localStorage key or existing record schema migration is introduced.
+
+See `StudyOrbit-C2.1-Validation.txt` for checks and known runtime limitations, and `StudyOrbit-C2.1-Changed-Files.txt` for the exact deployment list. The inherited `StudyOrbit-S7.9.4-Changed-Files.txt` and `StudyOrbit-S7.9.4-Validation.txt` are retained as historical files from the uploaded archive; they do not describe this C 2.1 build.
+
+## C 2.0 — graph-reading clarity and modal sizing (previous release)
 
 - Tapped-point reading boxes on generated feature graphs show only the Y-axis reading (for example, `34.56%`); series and date stay in the chooser only when needed to distinguish overlapping points.
 - Enabling `Show Readings` no longer widens the graph/horizontally zooms it. Existing explicit zoom buttons continue to work.

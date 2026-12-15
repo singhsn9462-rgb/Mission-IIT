@@ -1,14 +1,17 @@
-# StudyOrbit IIT C 2.0 — Codebase & UI Map
+# StudyOrbit IIT C 2.1 — Codebase & UI Map
 
-This map documents C 2.0, based on the C1.3O release. Earlier C1.3O/C1.1/C1.0/S7.x details are historical lineage. It is a navigation guide, not a substitute for testing live GitHub Pages deployment.
+This map documents C 2.1, based on the uploaded C 2.0 codebase. Earlier S7.x/C1.x/C2.0 details are historical lineage. It is a navigation guide, not a substitute for testing live GitHub Pages deployment.
 
-## C 2.0 current interaction map
+## C 2.1 current interaction map
 
-- `index.html`: visible model label `C 2.0`; feature and To-Do assets use `v=c20`. Summary metric detail panels are non-blocking and use a slightly shorter plotted SVG height so more of the graph fits vertically.
-- `studyorbit-features.js`: the shared `drawGraphs()` path creates `Show Readings` controls for generated graphs. Point-reading labels show only the plotted Y-axis value; point choices retain series/date/value to disambiguate close points. Enabling readings does not change graph spacing/zoom.
-- `studyorbit-features.css`: the Show Readings and point-choice headings/close controls remain fixed while only their option lists scroll. Reading panels are narrower and taller. Data-table panels use the Completed Chapters navy/gold theme, remain about 12% smaller in area than C1.3O, and keep title/close controls fixed while compactly spaced table rows scroll.
-- `Open data table` remains on Testing & Analysis graphs; `#orbAnalysisSection .orbit-analysis-category` graph controls omit it. Opening a table resets both vertical and horizontal scroll to the start.
-- `sw.js`: current cache is `studyorbit-tracker-c20-reading-layout-1`, with aligned `?v=c20` URLs.
+- `index.html`: visible model label `C 2.1`; `v=c21` feature/To-Do asset references; full-history 85:15 Study/Vacant-Time Consistency Meter and thinner 1.5–1.6 px summary metric graph strokes.
+- `studyorbit-features.js`: subject-wise 28-day SCI (45% Frequency, 30% Gap & Continuity, 25% Weekly Stability) with a capped ±5 question/test trend adjustment; shared graph/table analytics use the same subject score. Daily vacant-time statistics exclude unrecorded values.
+- `sw.js`: current cache is `studyorbit-tracker-c21-subject-consistency-85-15-v1`, with aligned `?v=c21` URLs.
+- Existing `drawGraphs()` point-reading controls, graph zoom, data-table panels, Testing, To-Do, Leave and restore flows are retained. The existing feature canvas trace thickness remains 1.44 px.
+
+## C 2.0 previous-release interaction map
+
+C 2.0 introduced the tapped-point reading presentation, compact modal sizing, and shorter summary metric graph viewport. Those interactions remain except for the summary metric trace thickness adjustment in C 2.1.
 
 ## C1.3O baseline behavior retained
 
@@ -20,7 +23,7 @@ This map documents C 2.0, based on the C1.3O release. Earlier C1.3O/C1.1/C1.0/S7
 - `studyorbit-features.js`: runtime enhancement layer. It preserves legacy QB/Daily Log DOM, injects dated practice forms and Leave/Testing/Analysis sections, loads/saves records through the existing tracker state, draws charts, and handles edit modes.
 - `studyorbit-features.css`: dynamic section/table/modal/chart styling, responsive layouts, and Improvement Insights panel.
 - `studyorbit-todo.js` / `studyorbit-todo.css`: To-Do List tasks, carry-forward, history/statistics, floating control, and parchment-panel styles.
-- `sw.js`: PWA cache install, activation, and fetch behavior. Current cache: `studyorbit-tracker-c20-reading-layout-1`.
+- `sw.js`: PWA cache install, activation, and fetch behavior. Current cache: `studyorbit-tracker-c21-subject-consistency-85-15-v1`.
 - `manifest.json`: app metadata, start URL, scope, display mode, theme, and icons.
 - `icon-192.png`, `icon-512.png`, `icon-512-maskable.png`: declared PWA icons.
 - `studyorbit-logo.png`, `studyorbit-background.png`, `studyorbit-master.png`: image assets referenced by the page/metadata.
@@ -115,4 +118,4 @@ At runtime, `studyorbit-features.js` moves existing section nodes into this orde
 - Summary Dashboard metric graph annotations are managed by the local `pinnedMetricPoints` set and are discarded when that modal is removed.
 - `analysisTable()` and the table-normalization pass ensure numeric readings in percentage-labelled columns display `%`; this is presentation-only and does not alter stored numeric values.
 - Global modal close controls are enlarged while `orbit-focus` Back controls are deliberately untouched.
-- Current runtime query versions are `v=c20`; `inline0.js` and `inline3.js` remain retained reference copies and are not runtime entry points.
+- Current runtime query versions are `v=c21`; `inline0.js` and `inline3.js` remain retained reference copies and are not runtime entry points.

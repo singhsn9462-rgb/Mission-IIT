@@ -1,0 +1,41 @@
+StudyOrbit IIT — C 2.1
+Changed / added files for deployment
+
+MODIFIED EXISTING FILES (5)
+1. index.html
+   - Integrates the 85:15 overall Study/Vacant-Time Consistency model with chronological full-history replay.
+   - Merges legacy studyHistory minutes and modern Daily Log totals without guessing subject splits; uses a complete subject breakdown only when the modern total is absent.
+   - Applies recorded-vacant-time rules: explicit zero is valid; blank is null/unrecorded; ambiguous old zero is excluded.
+   - Uses the same overall trend in the Summary meter, metric graph, and Analysis window carry-forward.
+   - Adds a combined 24-hour guard to the legacy Daily Log and updates model/script/CSS version references to C 2.1 / v=c21.
+   - Reduces Summary metric graph trace thickness from 3.0–3.2 px to 1.5–1.6 px.
+
+2. studyorbit-features.js
+   - Adds the 28-day Subject Consistency Index, shared by the Subject Study Summary and Subject Reality Check tables.
+   - Adds the capped question/test trend adjustment (maximum ±5 points).
+   - Counts a missing Daily Log date as zero; excludes incomplete legacy total-only dates from subject-specific denominators.
+   - Preserves old total-only subject-hour records unless a complete five-subject breakdown matches the old total within 0.01 hour.
+   - Adds the modern Daily Log side of the combined 24-hour guard.
+   - Excludes unrecorded vacant-time values from averages/reports and persists the explicit vacantTimeRecorded marker.
+
+3. sw.js
+   - Updates the PWA cache identity and all core asset query versions to C 2.1 / v=c21.
+
+4. README.md
+   - Documents C 2.1 calculation, data-safety rules, release notes, and test limitations.
+
+5. CODEBASE-MAP.md
+   - Updates the current model, cache identity, and calculation map to C 2.1.
+
+ADDED FILES (2)
+6. StudyOrbit-C2.1-Changed-Files.txt
+7. StudyOrbit-C2.1-Validation.txt
+
+DELETION / PRESERVATION SUMMARY
+- Existing files deleted: NONE.
+- Original project files retained: all 22/22.
+- Original files modified: 5.
+- New release documentation files added: 2.
+- Unrelated existing assets, stylesheets, To-Do scripts, manifest, icons, and retained inline reference files were not modified.
+
+Deployment: extract the ZIP into the same GitHub Pages project directory. For a selective update, replace the five modified files and add the two new release documentation files listed above.

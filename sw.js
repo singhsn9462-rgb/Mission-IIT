@@ -1,14 +1,14 @@
-/* StudyOrbit IIT C 2.0 — update-aware PWA cache. */
-const CACHE_NAME = 'studyorbit-tracker-c20-consistency-system-v2';
+/* StudyOrbit IIT C 2.1 — update-aware PWA cache. */
+const CACHE_NAME = 'studyorbit-tracker-c21-subject-consistency-85-15-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c20-consistency-v2',
-  './studyorbit-features.css?v=c20',
-  './studyorbit-todo.js?v=c20',
-  './studyorbit-todo.css?v=c20'
+  './studyorbit-features.js?v=c21',
+  './studyorbit-features.css?v=c21',
+  './studyorbit-todo.js?v=c21',
+  './studyorbit-todo.css?v=c21'
 ];
 
 self.addEventListener('install', event => {
