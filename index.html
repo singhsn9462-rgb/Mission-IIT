@@ -547,16 +547,31 @@ function studyRecords(){
  return keys.map(date=>{const hasModern=Object.prototype.hasOwnProperty.call(modern,date);const raw=hasModern?Number(modern[date]?.hours):Number(legacy[date])/60;return {date,hours:Math.max(0,Number.isFinite(raw)?raw:0)}});
 }
 function benchmarkForDay(records,index){
- const prior=records.slice(0,index).filter(r=>Number.isFinite(Number(r.hours))).slice(-15);
- if(!prior.length)return {study:null,vacant:null};
- const avg=prior.reduce((n,r)=>n+Math.max(0,Number(r.hours)||0),0)/prior.length;
- const multiplier=avg<3?1.60:avg<4?1.35:avg<6?1.15:avg<7.5?1.085:avg<=8.5?1.045:1.005;
- const dayMs=86400000,cutoff=new Date(new Date(records[index].date+'T12:00:00').getTime()-15*dayMs),vacantWindow=records.slice(0,index).filter(r=>new Date(r.date+'T12:00:00')>cutoff),vacantValues=vacantWindow.map(r=>r.vacant).filter(v=>Number.isFinite(v)&&v>=0).sort((a,b)=>a-b).slice(0,3);
- return {study:avg*multiplier,vacant:vacantValues.length===3?vacantValues.reduce((a,b)=>a+b,0)/3:null};
+ const prior=records.slice(0,index).filter(r=>Number.isFinite(Number(r.hours)));
+ const avg=prior.length?prior.reduce((n,r)=>n+Math.max(0,Number(r.hours)||0),0)/prior.length:null;
+ const multiplier=avg===null?null:avg<3?1.60:avg<4?1.35:avg<6?1.15:avg<7.5?1.085:avg<=8.5?1.045:1.005;
+ const study=avg===null?null:avg*multiplier;
+ const vacantValues=records.slice(0,index).filter(r=>Number.isFinite(r.vacant)&&r.vacant>=0).slice(-15).map(r=>r.vacant).sort((a,b)=>a-b).slice(0,3);
+ return {study,vacant:vacantValues.length===3?vacantValues.reduce((a,b)=>a+b,0)/3:null,studyAverage:avg,multiplier};
 }
 function consistencyTrend(records){
  let score=100;const out=[];
- for(let i=0;i<records.length;i++){const item=records[i],hours=Math.max(0,Number(item.hours)||0),bench=benchmarkForDay(records,i);const reference=item.reference??bench.study??(i?records.slice(Math.max(0,i-15),i).reduce((n,r)=>n+Math.max(0,Number(r.hours)||0),0)/Math.min(i,15):4);const scale=Math.max(reference,1);const relative=(hours-reference)/scale;/* Original consistency adjustment retained; only its reference is benchmark-based. */score=Math.max(0,Math.min(100,score+6*Math.tanh(1.25*relative)));out.push({date:item.date,hours,reference,score,vacantBenchmark:bench.vacant});}
+ for(let i=0;i<records.length;i++){
+  const item=records[i],hours=Math.max(0,Number(item.hours)||0),bench=benchmarkForDay(records,i),studyBenchmark=bench.study;
+  const rawStudy=Number.isFinite(studyBenchmark)?(hours<studyBenchmark?-40*(studyBenchmark-hours)/Math.max(studyBenchmark,1):28*(hours-studyBenchmark)/Math.max(studyBenchmark,1)):0;
+  const studyComponent=40*Math.tanh(rawStudy/40);
+  let vacantComponent=0;
+  if(Number.isFinite(item.vacant)&&Number.isFinite(bench.vacant)){
+   const scale=Math.max(bench.vacant,1);
+   const rawVacant=item.vacant<=bench.vacant?5*(bench.vacant-item.vacant)/scale:-15*(item.vacant-bench.vacant)/scale;
+   vacantComponent=15*Math.tanh(rawVacant/15);
+  }
+  const combined=Math.tanh((studyComponent+vacantComponent)/40);
+  const growth=0.18+0.10*(1-score/100),decline=0.12+0.10*(score/100);
+  score=combined>=0?score+growth*(100-score)*combined:score+decline*score*combined;
+  score=Math.max(0,Math.min(100,score));
+  out.push({date:item.date,hours,reference:studyBenchmark,studyAverage:bench.studyAverage,studyMultiplier:bench.multiplier,vacantBenchmark:bench.vacant,studyComponent,vacantComponent,combined,score});
+ }
  return out;
 }
 function dailyMapSafe(){return state.orbit?.daily||{}}
@@ -582,7 +597,7 @@ function renderSummary(){
  if(!records.length){el('medianStudyHours').textContent='—';el('consistencyPercent').textContent='100.0%';el('consistencyBar').style.width='100%';el('studyMetricsHint').textContent='0 recorded study days';return}
  const days=records.map(x=>x.hours),ordered=[...days].sort((a,b)=>a-b),middle=Math.floor(ordered.length/2),median=ordered.length%2?ordered[middle]:(ordered[middle-1]+ordered[middle])/2;
  const mean=days.reduce((a,b)=>a+b,0)/days.length;
- const benchmarkRecords=records.map(r=>({...r,vacant:Object.prototype.hasOwnProperty.call(dailyMapSafe(),r.date)&&Number.isFinite(Number(dailyMapSafe()[r.date]?.vacantTime))?Math.max(0,Number(dailyMapSafe()[r.date].vacantTime)):null}));const trend=consistencyTrend(benchmarkRecords);let consistency=trend.length?trend[trend.length-1].score:100;const dailyMap=state.orbit?.daily||{};const vacantPenalty=benchmarkRecords.reduce((sum,r,i)=>{const vacant=r.vacant,benchmark=benchmarkForDay(benchmarkRecords,i).vacant;if(!Number.isFinite(vacant)||!Number.isFinite(benchmark)||benchmark<=0||vacant<=benchmark)return sum;const excess=Math.max(0,(vacant/benchmark-1)/(2-1));return sum+50*Math.min(1,Math.pow(excess,1.5))},0)/Math.max(1,benchmarkRecords.length);consistency=Math.max(0,consistency-vacantPenalty);
+ const benchmarkRecords=records.map(r=>{const raw=dailyMapSafe()[r.date]?.vacantTime;return {...r,vacant:raw!==undefined&&raw!==null&&raw!==''&&Number.isFinite(Number(raw))?Math.max(0,Number(raw)):null}});const trend=consistencyTrend(benchmarkRecords);const consistency=trend.length?trend[trend.length-1].score:100;
  el('medianStudyHours').textContent=mean.toFixed(2)+' h';el('consistencyPercent').textContent=consistency.toFixed(1)+'%';el('consistencyBar').style.width=consistency+'%';
  el('studyMetricsHint').textContent=`${records.length} recorded study day${records.length===1?'':'s'}`;
 }
@@ -724,7 +739,7 @@ if("serviceWorker" in navigator){
   }).catch(error=>console.error("StudyOrbit service worker registration failed:",error));
  });
 }
-</script><script src="./studyorbit-features.js?v=c20"></script><script src="./studyorbit-todo.js?v=c20"></script><script>
+</script><script src="./studyorbit-features.js?v=c20-consistency-v2"></script><script src="./studyorbit-todo.js?v=c20"></script><script>
 (()=>{'use strict';
  const completedCard=document.querySelector('#summary .stat:has(#completedCount)');
  const totalCard=document.querySelector('#summary .stat:has(#totalChapters)');
@@ -779,7 +794,7 @@ if("serviceWorker" in navigator){
  const colorFor=(kind,value)=>kind==='progress'?colors.green:kind==='study'?(value<=4?colors.red:value<=5.5?colors.yellow:colors.green):kind==='consistency'?(value<=55?colors.red:value<=80?colors.yellow:colors.green):(value>=2?colors.red:value>=1?colors.yellow:colors.green);
  const penaltyFor=(study,vacant)=>{if(vacant<=study*.25)return 0;if(study===0)return vacant>0?50:0;const excess=Math.max(0,(vacant/study-.25)/(2-.25));return 50*Math.min(1,Math.pow(excess,1.5))};
  function dailySeries(){const records=studyRecords(),daily=state.orbit?.daily||{};return records.map(r=>({date:r.date,hours:n(r.hours),vacant:n(daily[r.date]?.vacantTime)}))}
- function consistencySeries(rows){const trend=consistencyTrend(rows.map(r=>({date:r.date,hours:r.hours})));let totalPenalty=0;return trend.map((p,i)=>{totalPenalty+=penaltyFor(rows[i]?.hours||0,rows[i]?.vacant||0);return {date:p.date,value:Math.max(0,p.score-totalPenalty/(i+1))}})}
+ function consistencySeries(rows){const trend=consistencyTrend(rows.map(r=>({date:r.date,hours:r.hours,vacant:Number.isFinite(r.vacant)?r.vacant:null})));return trend.map(p=>({date:p.date,value:p.score}))}
  function progressValue(){const text=summary.querySelector('#percent')?.textContent||'0';const value=parseFloat(text);return Number.isFinite(value)?value:0}
  function buildData(kind){const rows=dailySeries();if(kind==='progress'){const history=state.orbit?.progressHistory||{},points=Object.entries(history).filter(([date,value])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&date<=today()&&Number.isFinite(Number(value))).sort((a,b)=>a[0].localeCompare(b[0])).map(([date,value])=>({date,value:n(value)}));const current={date:today(),value:progressValue()},at=points.findIndex(p=>p.date===current.date);if(at>=0)points[at]=current;else points.push(current);return points}if(kind==='study')return rows.map(r=>({date:r.date,value:r.hours}));if(kind==='vacant')return rows.map(r=>({date:r.date,value:r.vacant}));return consistencySeries(rows)}
  function thresholds(kind,max){if(kind==='study')return [{value:4,label:'4 h',color:colors.red},{value:5.5,label:'5.5 h',color:colors.yellow}];if(kind==='consistency')return [{value:55,label:'55%',color:colors.red},{value:80,label:'80%',color:colors.yellow}];if(kind==='vacant')return [{value:.6,label:'0.6 h',color:colors.yellow},{value:1.3,label:'1.3 h',color:colors.red}];return []}
