@@ -20,3 +20,10 @@ Files added:
 - StudyOrbit-C2.3-Consistency-Calendar-Validation.txt
 
 Files deleted: NONE.
+
+
+Corrective fix after C2.3 report drawer issue:
+- Fixed a runtime error in the monthly report date calculation: the date variable is no longer reassigned after const declaration.
+- Current week/month totals now use dates from the period start through today; comparisons remain against the previous complete Monday–Sunday week or previous complete calendar month.
+- Report table labels now explicitly distinguish the previous full period from the current period-to-date.
+- Bumped the feature-script URL and service-worker cache revision so installed clients request the corrected script.
