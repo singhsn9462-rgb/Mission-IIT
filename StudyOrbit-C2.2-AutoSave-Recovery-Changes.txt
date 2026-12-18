@@ -1,0 +1,18 @@
+StudyOrbit C2.2 — Auto-save / Recovery Change
+
+Base: User-uploaded Mission-IIT-main.zip (C 2.1 codebase)
+
+Changed file:
+- index.html — Added a separate IndexedDB state snapshot store, queued/debounced automatic writes on every existing persist() call, and startup recovery from IndexedDB when the primary localStorage state is absent or invalid. On successful recovery, the state is merged with current defaults, restored to the existing localStorage key, and tracker UI sections are re-rendered. Existing localStorage data remains the primary source when valid. Added clear storage caveat to the Save/Export section.
+
+Added files:
+- StudyOrbit-C2.2-AutoSave-Recovery-Changes.txt
+- StudyOrbit-C2.2-AutoSave-Recovery-Validation.txt
+
+Deleted files: NONE. Other existing app files were not modified.
+
+Storage details:
+- Primary: existing localStorage key teraJEEAdvancedTracker_v3_51chapters.
+- Secondary recovery: IndexedDB database StudyOrbit-Persistent-Tracker, object store trackerSnapshots, key mainState.
+- A single missing/corrupt primary key can be recovered from IndexedDB on startup if its copy still exists.
+- Browser storage is local to this origin/profile. Clearing all site data, uninstalling/clearing browser profile, device loss, or storage eviction can still remove both copies. This is not cloud sync and does not guarantee permanent cross-device storage. Keep JSON exports.

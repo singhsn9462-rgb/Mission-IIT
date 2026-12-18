@@ -1,0 +1,18 @@
+StudyOrbit C2.3 Validation
+
+Base ZIP: StudyOrbit-C2.2-AutoSave-Recovery.zip
+
+Checks:
+- JavaScript syntax: studyorbit-features.js PASS (Node --check)
+- Inline JavaScript syntax extracted from index.html: PASS (all non-empty script blocks checked)
+- ZIP integrity: to be checked after packaging
+- Formula source assertions: checked for -13 study-hour negative coefficient, unchanged +2 positive coefficient, vacant penalties -27/-54, 70:30 overall weighting
+- Calendar report source: Monday-start current/previous full weeks and current/previous full months
+
+Not verified:
+- Live GitHub Pages behavior, installed Android PWA refresh, visual UI, or real-data export/restore round-trip.
+- Full interactive browser regression or long-run stress testing.
+
+Files modified: index.html, studyorbit-features.js, sw.js
+Files added: two C2.3 documentation files
+Files deleted: NONE

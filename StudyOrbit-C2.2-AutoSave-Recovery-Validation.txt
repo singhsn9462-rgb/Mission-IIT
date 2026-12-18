@@ -1,0 +1,17 @@
+StudyOrbit C2.2 — Auto-save / Recovery Validation
+
+Checks performed in this environment:
+- ZIP archive extraction succeeded.
+- Main inline JavaScript syntax checked with Node.js: passed.
+- Other inline script syntax checks: passed.
+- IndexedDB code statically inspected for database open/create, queued transaction writes, startup read, state-version validation, localStorage restoration, and UI re-render path.
+- Existing localStorage key and version 3 state schema retained; no data migration or deletion introduced.
+- Existing calls to persist() now trigger the secondary IndexedDB snapshot, including tracker inputs and restore flow.
+- Existing app files retained; only index.html changed.
+- ZIP integrity check: run at package creation.
+
+Not tested / limitations:
+- Live GitHub Pages runtime and Android Chrome/PWA runtime were not available for execution here.
+- Actual IndexedDB recovery after clearing localStorage must be tested on the user's browser/device.
+- IndexedDB and localStorage are both browser-local. Clear all site data, uninstall/browser-profile reset, device loss, or browser storage eviction can delete them. No cloud/server backup is included.
+- Export JSON remains the portable backup and should be kept periodically.

@@ -1,0 +1,22 @@
+StudyOrbit C2.3 — Consistency & Calendar Progress Report Changes
+
+Base: User-uploaded StudyOrbit-C2.2-AutoSave-Recovery.zip
+
+Requested changes implemented:
+- Daily Study Hours negative coefficient changed to -13; positive reward remains +2.
+- Vacant Time penalty bands changed to 0.6–1.3 h: 0 to -27; 1.3–2.6 h: -27 to -54; 2.6 h or more: -54. Under 0.6 h reward remains unchanged (up to +0.5).
+- Overall Consistency weighting changed to 70% Study Hours + 30% Vacant Time.
+- Preparation Progress Report now compares current calendar week (Monday–Sunday) with previous full Monday–Sunday week, and current calendar month with previous full calendar month (January–December boundaries).
+- Leave-day filtering and the existing data attribution behavior in the report summarizer were preserved.
+- Updated feature script query and service-worker cache name to prevent stale cached app code.
+
+Files modified:
+- index.html
+- studyorbit-features.js
+- sw.js
+
+Files added:
+- StudyOrbit-C2.3-Consistency-Calendar-Changes.txt
+- StudyOrbit-C2.3-Consistency-Calendar-Validation.txt
+
+Files deleted: NONE.
