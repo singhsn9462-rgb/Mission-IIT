@@ -1,0 +1,20 @@
+StudyOrbit C2.5 — Class 12 chapters and Race stages
+
+Base: StudyOrbit-C2.4-Class-11-12-Chapters.zip
+
+Requested Class 12 chapter lists added/normalized exactly as supplied:
+- Maths: Functions; Inverse Trigonometric Functions
+- Physics: SHM; Geometrical Optics
+- Physical Chemistry: Solid State; Liquid State; Chemical Kinetics
+- Organic Chemistry: Halo Alkanes; Alcohol and Ether; Reduction
+- Inorganic Chemistry: Chemical Bonding 2; Coordination Compounds; Metallurgy
+- Every Class 12 subject also has a distinct Race chapter with Race 1 through Race 10.
+
+The internal Class 12 Race identifier is separate from the existing Class 11 RACE identifier, so progress, Question Bank totals, and stages do not collide. The displayed chapter name is Race. Class 12 has exactly Race 1–10 in each subject. In the Question Bank, Race entries use the same existing per-subject fixed question-total rule as the original Race feature. Existing Class 11 chapter names and Race stage counts remain unchanged.
+
+Integrated Question Bank: the 11th/12th selector is kept visible directly beneath the section heading and now changes the visible practice form's chapter list. Class 11 remains the default.
+Chapter Plan: existing 11th/12th selector and class-specific chapter lists retained; default remains 11th.
+Summary Dashboard and Stage Performance chapter analysis include both classes cumulatively.
+Daily Log continues to use the cumulative combined chapter list.
+
+No changes were made to stage definitions for ordinary chapters, study-hour / vacant-time consistency, calendar comparison rules, record schemas, or UI colour/design.

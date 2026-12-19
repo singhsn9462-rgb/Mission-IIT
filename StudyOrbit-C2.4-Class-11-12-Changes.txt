@@ -1,0 +1,18 @@
+StudyOrbit C2.4 — Class 11 + Class 12 Chapter Lists
+
+Requested scope
+- Add Class 12 chapter lists beside existing Class 11 chapter lists.
+- Summary Dashboard Total Chapters / Completed Chapters modal: Class 11 then Class 12, each organized by subject and chapter. Overall dashboard progress remains cumulative across both classes.
+- Integrated Question Bank: compact horizontal 2-column 11th/12th selector below heading; default Class 11; selection filters its chapter list immediately. Existing records remain cumulative and keyed by chapter/category.
+- Chapter Plan: matching 11th/12th selector below heading; default Class 11; selection immediately filters chapter choices.
+- Daily Log, study time, vacant time, consistency, analysis, tests, and all other tracker sections remain cumulative / unchanged.
+- Existing UI structure, design, colors, and calculations are otherwise unchanged.
+
+Class 12 chapters added (PCM / JEE-oriented chapter organization)
+Maths: Relations & Functions; Inverse Trigonometric Functions; Matrices; Determinants; Continuity & Differentiability; Application of Derivatives; Integrals; Application of Integrals; Differential Equations; Vector Algebra; Three Dimensional Geometry; Linear Programming; Probability.
+Physics: Electric Charges & Fields; Electrostatic Potential & Capacitance; Current Electricity; Moving Charges & Magnetism; Magnetism & Matter; Electromagnetic Induction; Alternating Current; Electromagnetic Waves; Ray Optics; Wave Optics; Dual Nature of Radiation & Matter; Atoms; Nuclei; Semiconductor Electronics.
+Physical Chemistry: Solutions; Electrochemistry; Chemical Kinetics.
+Organic Chemistry: Haloalkanes & Haloarenes; Alcohols Phenols & Ethers; Aldehydes Ketones & Carboxylic Acids; Amines; Biomolecules.
+Inorganic Chemistry: The d- and f-Block Elements; Coordination Compounds.
+
+No files deleted.

@@ -1,0 +1,11 @@
+StudyOrbit C2.4 — Static Validation
+
+- ZIP integrity: to be checked after packaging.
+- JavaScript syntax: checked for all external scripts and extracted inline scripts.
+- Class chapter maps: Class 11 and Class 12 lists exist for Maths, Physics, Physical Chemistry, Organic Chemistry, and Inorganic Chemistry.
+- Dashboard chapter modal: organized Class 11 then Class 12; each class nested by subject; completed filter uses existing completion records.
+- Overall chapter and progress totals: cumulative across Class 11 + Class 12.
+- QB and Chapter Plan selectors: two columns, Class 11 default, class-filtered chapter lists, instant client-side switching.
+- Existing Class 11 chapter identifiers and saved data keys retained.
+- Daily Log chapter list includes both classes; all other tracking remains cumulative.
+- Live GitHub Pages / Android PWA interaction test not performed.

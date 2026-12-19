@@ -1,11 +1,11 @@
 /* StudyOrbit IIT C 2.1 — update-aware PWA cache. */
-const CACHE_NAME = 'studyorbit-tracker-c23-progress-report-open-fix-v1';
+const CACHE_NAME = 'studyorbit-tracker-c25-class12-race10-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c23r1',
+  './studyorbit-features.js?v=c25-class12-race10',
   './studyorbit-features.css?v=c23',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c23'

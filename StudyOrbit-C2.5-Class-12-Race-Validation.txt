@@ -1,0 +1,44 @@
+StudyOrbit C2.5 — Validation Report
+
+Base archive: StudyOrbit-C2.4-Class-11-12-Chapters.zip
+
+RESULTS:
+PASS  Maths requested Class 12 chapter list
+PASS  Physics requested Class 12 chapter list
+PASS  Physical Chemistry requested Class 12 chapter list
+PASS  Organic Chemistry requested Class 12 chapter list
+PASS  Inorganic Chemistry requested Class 12 chapter list
+PASS  Class 11 chapter source unchanged
+PASS  Class 12 Race key separate from Class 11 Race
+PASS  Class 12 Race has exactly ten numbered stages
+PASS  Class 11 Race counts preserved
+PASS  Class 12 Race supports the Plan stage engine
+PASS  Class 12 Race supports the visible Question Bank categories
+PASS  Class 12 Race uses the existing subject-specific fixed total rule
+PASS  Question Bank class selector kept visible outside hidden legacy area
+PASS  Visible Question Bank form uses selected class chapter list
+PASS  Question Bank class selector refreshes visible form
+PASS  Class Plan selector remains available
+PASS  Summary totals use cumulative 11th + 12th chapter arrays
+PASS  Summary lists keep the two class groups
+PASS  Daily Log keeps combined chapter list
+PASS  Chapter performance analysis lists both classes
+PASS  70:30 consistency weighting unchanged
+PASS  Study-hour and vacant-time penalty values unchanged
+PASS  Weekly/monthly calendar rules retained
+PASS  Service-worker cache and feature script versions aligned
+PASS  Node syntax: studyorbit-features.js
+PASS  Node syntax: studyorbit-todo.js
+PASS  Node syntax: sw.js
+PASS  All inline index scripts syntax-check
+PASS  manifest.json parses
+PASS  No original project files deleted
+PASS  Only two documentation files added
+
+PACKAGE DIFF:
+Modified: index.html, studyorbit-features.js, sw.js
+Added: StudyOrbit-C2.5-Class-12-Race-Changes.txt, StudyOrbit-C2.5-Class-12-Race-Validation.txt
+Deleted: NONE
+
+RUNTIME LIMITATION:
+Local Chromium navigation was blocked by the execution environment, so no live browser / Android PWA interaction test is claimed. JavaScript syntax and source-level behavior checks were performed.
