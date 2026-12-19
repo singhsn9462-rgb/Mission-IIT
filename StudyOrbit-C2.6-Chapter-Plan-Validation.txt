@@ -1,0 +1,18 @@
+StudyOrbit C2.6 — Validation
+
+Checks completed:
+- JavaScript syntax validation passed for all inline scripts extracted from index.html.
+- JavaScript syntax validation passed for studyorbit-features.js, studyorbit-todo.js, and sw.js.
+- 11 focused state tests passed: class toggle independence, chapter/stage selection independence, class switching, JSON reload persistence, selected-class restoration, and C2.5 legacy-state migration.
+- Service worker cache name bumped to force the updated app shell to be installed.
+- ZIP integrity check passed.
+
+Changed files:
+- index.html
+- sw.js
+- StudyOrbit-C2.6-Chapter-Plan-Changes.txt (added)
+- StudyOrbit-C2.6-Chapter-Plan-Validation.txt (added)
+
+Deleted files: NONE
+
+Not tested: live GitHub Pages deployment or runtime behavior on an Android installed PWA. Those require deployment and device-side verification.

@@ -1,0 +1,18 @@
+StudyOrbit C2.6 — Independent Chapter Plan Class Settings
+
+Base: StudyOrbit-C2.5-Subject-Reality-Check-Remove-Correct-QH.zip
+
+Requested changes:
+- Class 11 and Class 12 Chapter Plan drawer settings are now stored independently.
+- Each class keeps its own ON/OFF state, expanded/collapsed state, selected chapter, and selected stage for each available drawer and subject.
+- The selected Chapter Plan class is saved and restored after refresh or app reopening.
+- Subject switching and class switching preserve each class's own drawer settings.
+- JSON export/restore now includes the selected class and both classes' Chapter Plan settings.
+- Existing C2.5 saved settings are migrated to the class that was selected in the existing saved state; the other class starts with its own defaults. This preserves the previous settings without sharing them between classes.
+- Existing chapter progress, stage completion records, Question Bank class selector, visual design, and unrelated tracker behavior are unchanged.
+
+Changed files:
+- index.html
+- sw.js
+
+Deleted files: NONE
