@@ -1,0 +1,19 @@
+StudyOrbit C2.7 — Consistency Penalty / Reward Update
+Base: User-uploaded Mission-IIT-main.zip (latest Class 12 chapter/race update base)
+
+Approved formula changes:
+- Study Hours negative ΔS coefficient: -13 -> -19
+- Study Hours positive reward coefficient: +2 -> +3.2
+- Vacant Time tier 0.6–1.3 h: 0 to -35 (scaled linearly)
+- Vacant Time tier 1.3–2.6 h: -35 to -70 (scaled linearly)
+- Vacant Time >=2.6 h maximum: -54 -> -70
+- Vacant Time <=0.6 h positive reward remains +0.5 down to 0
+- Existing 70% Study Hours / 30% Vacant Time overall weighting unchanged
+- Existing threshold boundaries and tracker data structure unchanged
+
+Changed files:
+1. index.html — consistency formulas
+2. sw.js — service-worker cache identity and feature JS cache-busting URL
+
+Deleted files: NONE.
+All other files from the supplied base ZIP are unchanged.

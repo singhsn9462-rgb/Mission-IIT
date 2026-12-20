@@ -1,0 +1,18 @@
+StudyOrbit C2.7 — Validation
+Base: User-uploaded Mission-IIT-main.zip
+Output: StudyOrbit-C2.7-Consistency-Update.zip
+
+Checks:
+- Base ZIP integrity: PASS
+- Output ZIP integrity: PASS
+- Formula replacement count in index.html:
+  * ΔS negative -19 tanh formula: 2 occurrences (summary/trend calculation)
+  * ΔS positive +3.2 tanh formula: 2 occurrences
+  * Vacant Time tiers -35 / -35-to-70 / max -70: PASS
+- Service worker cache identity updated to C2.7: PASS
+- No files deleted: PASS
+
+Not verified:
+- Live GitHub Pages deployment or installed Android PWA/service-worker refresh
+- Full production JSON export/restore round trip
+- Physical-device visual/performance or stress testing
