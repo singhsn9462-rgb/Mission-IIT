@@ -1,14 +1,14 @@
 /* StudyOrbit IIT C 2.1 — update-aware PWA cache. */
-const CACHE_NAME = 'studyorbit-tracker-c24-consistency-ds19-v70-v1';
+const CACHE_NAME = 'studyorbit-tracker-c26-independent-chapter-plan-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c24',
-  './studyorbit-features.css?v=c21',
-  './studyorbit-todo.js?v=c21',
-  './studyorbit-todo.css?v=c21'
+  './studyorbit-features.js?v=c25-reality-no-correct-qh',
+  './studyorbit-features.css?v=c23',
+  './studyorbit-todo.js?v=c23',
+  './studyorbit-todo.css?v=c23'
 ];
 
 self.addEventListener('install', event => {
