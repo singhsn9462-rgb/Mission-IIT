@@ -1,0 +1,20 @@
+StudyOrbit C2.8 — Average Calculation + Consistency Update
+
+Base ZIP: StudyOrbit-C2.7-Consistency-Update.zip (latest user-supplied base)
+
+Requested updates
+- Study Hours negative consistency coefficient: -19 → -15. Positive reward remains +3.2.
+- Vacant Time maximum penalty: -70 → -60. Tier penalties rescaled proportionally: 0.6–1.3 h reaches -30; 1.3–2.6 h reaches -60; 2.6 h+ remains -60. Positive reward below 0.6 h is unchanged.
+- Dashboard Avg. Study hr/Day now uses arithmetic mean, not median (previous calculation was incorrectly median despite Average label).
+- Daily Log stats now use the same recorded-study-day basis and include valid modern and legacy study records via studyRecords(); missing/unlogged calendar days are not silently treated as 0 study hours. Explicit logged 0-hour days still count.
+- Avg. Vacant Time averages only valid recorded Vacant Time entries; explicitly recorded 0 values count, missing values do not.
+- Consistency Meter remains 70% Study Hours + 30% Vacant Time.
+
+Changed files
+1. index.html — Study Hours penalty coefficient, Vacant Time tier/max penalty, dashboard arithmetic mean.
+2. studyorbit-features.js — Daily Log average uses shared recorded study records and consistent denominator.
+3. sw.js — cache revision updated to C2.8.
+4. StudyOrbit-C2.8-Average-Calculation-Changes.txt — added.
+5. StudyOrbit-C2.8-Average-Calculation-Validation.txt — added.
+
+Deleted files: NONE.

@@ -1,11 +1,11 @@
 /* StudyOrbit IIT C 2.1 — update-aware PWA cache. */
-const CACHE_NAME = 'studyorbit-tracker-c27-consistency-penalty-reward-v1';
+const CACHE_NAME = 'studyorbit-tracker-c28-avg-penalty-update-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c27-consistency-update',
+  './studyorbit-features.js?v=c28-avg-penalty-update',
   './studyorbit-features.css?v=c23',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c23'

@@ -1,0 +1,22 @@
+StudyOrbit C2.8 Validation
+
+Base: StudyOrbit-C2.7-Consistency-Update.zip
+Output: StudyOrbit-C2.8-Average-Calculation-Update.zip
+
+PASS
+- ZIP integrity test: passed (testzip returned no error).
+- JavaScript syntax: all 6 inline script blocks in index.html passed Node --check.
+- JavaScript syntax: studyorbit-features.js passed Node --check.
+- JavaScript syntax: sw.js passed Node --check.
+- Study Hours penalty coefficient is -15 in both score calculations; positive reward remains +3.2.
+- Vacant Time penalty tiers now scale to maximum -60: 0.6–1.3 h => 0 to -30; 1.3–2.6 h => -30 to -60; 2.6 h+ => -60. Positive sub-0.6 h tier is unchanged.
+- Dashboard Avg. Study hr/Day now uses arithmetic mean, not median.
+- Daily Log average uses shared studyRecords() (modern Daily Log plus legacy studyHistory), averages recorded days only, and counts explicit 0-hour records. Missing calendar dates are not treated as zero study time.
+- Avg. Vacant Time averages valid recorded entries; explicit recorded 0 is included, missing/unrecorded values excluded.
+- Consistency weighting remains 70% Study Hours + 30% Vacant Time.
+- ZIP membership compared with base: original 36 files preserved, 2 report files added; no existing files removed.
+
+NOT TESTED
+- Live GitHub Pages deployment or installed Android PWA/service-worker refresh.
+- JSON restore/export round-trip with actual user data.
+- Physical-device UI and real-data end-to-end runtime calculation.
