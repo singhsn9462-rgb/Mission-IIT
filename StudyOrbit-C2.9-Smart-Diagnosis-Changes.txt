@@ -1,0 +1,28 @@
+StudyOrbit IIT — C2.9 Smart Diagnosis & Next Actions
+
+Base ZIP: StudyOrbit-C2.8-Average-Calculation-Update.zip
+
+Purpose
+Add a read-only data-based study coach using existing tracker records. No per-question error reason, concept tag, or question-by-question explanation is requested from the user.
+
+Added analysis
+- Smart Study Diagnosis & Next Actions panel appears in Analysis and follows the selected All time / Last 7 days / Last 30 days window.
+- Topic/chapter summary from existing QB and revision records: attempted, correct, aggregate accuracy, average time/question, and number of logged practice days.
+- Relative practice-volume signals compare logged topics against the user's own topic median, rather than claiming an absolute question-count target.
+- Lower-than-overall aggregate topic accuracy signal is only generated when the topic has at least 20 attempts; it suggests chapter review and fresh practice, without claiming why individual questions were wrong.
+- Test trend compares the latest three saved tests with earlier tests when at least four tests exist in the selected window; otherwise it explicitly reports insufficient test-trend data.
+- All conclusions are labeled as data signals, not guaranteed mastery ratings or exact concept-level diagnoses.
+- Read-only: no saved QB, revision, daily, chapter-plan, or test records are changed; no new user data-entry fields are added.
+
+Preserved
+- C2.8 penalty formulas: Study Hours negative coefficient -15, positive reward +3.2; Vacant Time maximum penalty -60 with scaled tiers.
+- C2.8 arithmetic average calculations and recorded-day denominator behavior.
+- Existing Class 12 content, records/schema, forms, chapter plan, testing, and tracker sections.
+
+Changed files
+1. studyorbit-features.js — added Smart Diagnosis panel and read-only recommendation logic.
+2. sw.js — bumped cache name and feature JS cache-busting query to C2.9.
+3. StudyOrbit-C2.9-Smart-Diagnosis-Changes.txt — added.
+4. StudyOrbit-C2.9-Smart-Diagnosis-Validation.txt — added.
+
+Deleted files: NONE.

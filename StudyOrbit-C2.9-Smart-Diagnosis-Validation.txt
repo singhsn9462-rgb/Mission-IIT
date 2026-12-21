@@ -1,0 +1,23 @@
+StudyOrbit IIT C2.9 — Validation Report
+
+Base: StudyOrbit-C2.8-Average-Calculation-Update.zip
+Output: StudyOrbit-C2.9-Smart-Diagnosis-Next-Action.zip
+
+Checks
+- JavaScript syntax: studyorbit-features.js PASS.
+- JavaScript syntax: studyorbit-todo.js PASS.
+- JavaScript syntax: sw.js PASS.
+- C2.8 formulas/average logic retained in index.html and feature code; no change made to these calculations.
+- Analysis panel is read-only and only consumes existing QB/revision entries and saved test records.
+- Topic accuracy signal requires 20+ aggregate attempts; no per-question error cause is claimed.
+- Low-practice signal is relative to logged topic median and is explicitly not presented as a knowledge weakness.
+- Test trend requires at least four saved tests in the selected window.
+- Existing records/schema are not migrated or rewritten by this feature.
+- ZIP integrity check: PASS (after package build).
+- Inline scripts in index.html: all nonempty blocks PASS (scripts #0, #1, #4, #5; empty blocks skipped).
+
+Not verified
+- Live GitHub Pages or installed PWA/service-worker refresh.
+- Browser visual/touch behavior on the user's tablet.
+- JSON export/restore round-trip with the user's actual data.
+- Recommendation quality against real personal tracker history; thresholds are conservative signals, not exam-validated predictions.
