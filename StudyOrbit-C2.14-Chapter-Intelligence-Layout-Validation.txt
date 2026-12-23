@@ -1,0 +1,23 @@
+StudyOrbit C2.14 — Validation Report
+
+Passed:
+- Node syntax checks for all project JavaScript files.
+- HTMLParser parse of index.html.
+- Exercise / Stage-wise Comparison header order verified against the requested sequence.
+- Representative Exercise / Stage-wise row values verified in the same order.
+- Confirmed the Exercise / Stage-wise Accuracy chart code was removed.
+- Confirmed Chapter Performance Intelligence is a top-level section and no longer exists inside Analysis.
+- Confirmed Chapter Performance Intelligence placement is after Daily Log (third item below Summary dashboard).
+- Confirmed the Subject selector has exactly Maths, Physics, Chemistry.
+- Confirmed Chemistry maps to Physical Chemistry, Organic Chemistry and Inorganic Chemistry datasets.
+- Confirmed the existing Class selector (11th / 12th) remains.
+- Confirmed the C2.14 JavaScript/CSS cache-busting references and service-worker cache name align.
+- Compared C2.13 and C2.14: QB counting/metric helper functions are unchanged.
+- Compared index.html inline tracker code: consistency calculation logic is unchanged; only model/cache version strings were revised.
+- ZIP archive integrity check passed.
+
+Not performed:
+- Live GitHub Pages deployment test.
+- Actual Android Chrome / installed PWA interaction test. The local browser test was blocked by the execution environment's browser navigation restriction.
+
+Deleted existing files: NONE.

@@ -1,0 +1,23 @@
+StudyOrbit C2.14 — Chapter Intelligence Layout Refinement
+Base: StudyOrbit C2.13 Chapter Intelligence Refine
+
+Requested changes implemented:
+1. Removed the separate "Exercise / Stage-wise Accuracy" graph from the Exercise / Stage-wise Comparison area. The comparison table remains.
+2. Reordered the Exercise / Stage-wise Comparison table columns to:
+   Exercise / Stage | Practice Q | Answered | Accuracy | Avg Time /Q | Attempt Rate | Correct | Wrong | Unanswered | Solving Time
+   The previous Sessions column was removed because it was not part of the requested sequence.
+3. Moved Chapter Performance Intelligence out of the Analysis section into its own top-level main-screen section.
+4. Positioned Chapter Performance Intelligence after Daily Log, i.e. third in the list below the Summary dashboard.
+5. Restored a Subject selector with exactly three options, in this order: Maths, Physics, Chemistry.
+   - Maths shows Maths chapters.
+   - Physics shows Physics chapters.
+   - Chemistry shows Physical Chemistry, Organic Chemistry and Inorganic Chemistry chapter tables.
+6. Retained the Class selector (11th / 12th), the chapter auto-ranking logic, and the existing chapter detail order and graphs.
+7. Changing subject or class clears a previously selected chapter detail so a stale chapter from another subject/class is not displayed.
+8. Updated the visible model label, asset query versions and service-worker cache name to C2.14.
+
+Preservation:
+- No saved QB entry format or stored data keys changed.
+- QB counting, accuracy, attempting-rate and average-time helper functions are unchanged from C2.13.
+- Existing consistency logic in index.html is unchanged.
+- No existing project files deleted.

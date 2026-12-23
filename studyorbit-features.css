@@ -303,11 +303,11 @@ body.orbit-page-modal-open{overflow:hidden!important}
 }
 
 
-/* C2.12 — Chapter Performance Intelligence: restrained table-first styling. */
+/* C2.14 — Chapter Performance Intelligence as a top-level section. */
 .orb-chapter-intelligence{border-color:#67a6c688;background:linear-gradient(145deg,#14243a,#101a2c)}
-.orb-chapter-intelligence>summary{background:linear-gradient(100deg,#203d59,#253553 72%,#29465a);color:#e8f4ff;font-weight:800}
-.orb-chapter-intelligence>.orbit-inside{padding:10px}
-.orb-intel-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.orb-chapter-intelligence>h2{background:linear-gradient(100deg,#203d59,#253553 72%,#29465a);color:#e8f4ff;font-weight:800;border-radius:10px;padding:12px}
+.orb-chapter-intelligence>.orbit-content{padding:10px}
+.orb-intel-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
 .orb-intel-controls .field{min-width:0}
 .orb-intel-table-caption{margin:9px 0 5px;color:#c6d7ec;font-size:12px;font-weight:700}
 .orb-intel-overview-table{min-width:570px}
@@ -342,7 +342,7 @@ body.orbit-page-modal-open{overflow:hidden!important}
 .orb-intel-pyq>summary{background:#1a3049;color:#e6f0ff;font-weight:750}
 .orb-intel-pyq>.orbit-inside{padding:8px}
 .orb-intel-pyq .orb-intel-summary{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media(max-width:700px){.orb-intel-controls{grid-template-columns:1fr 1fr}.orb-intel-controls .field:last-child{grid-column:1/-1}.orb-intel-summary,.orb-intel-pyq .orb-intel-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.orb-intel-card strong{font-size:15px}}
+@media(max-width:700px){.orb-intel-controls{grid-template-columns:1fr 1fr}.orb-intel-controls .field:last-child{grid-column:auto}.orb-intel-summary,.orb-intel-pyq .orb-intel-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.orb-intel-card strong{font-size:15px}}
 @media(max-width:420px){.orb-intel-controls{grid-template-columns:1fr}.orb-intel-controls .field:last-child{grid-column:auto}.orb-intel-detail-heading h3{font-size:17px}}
 
 .orb-intel-controls{grid-template-columns:minmax(0,1fr)}
