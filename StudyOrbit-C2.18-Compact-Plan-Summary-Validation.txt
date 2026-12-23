@@ -1,0 +1,12 @@
+StudyOrbit C2.18 — Compact Plan Chapters Validation
+
+Passed:
+- ZIP base integrity check.
+- JavaScript syntax checks for inline0.js, inline1.js, inline3.js, studyorbit-features.js, and studyorbit-todo.js.
+- Static check confirms the mini summary reads each subject's existing drawersBySubject state and filters to drawers with on=true.
+- Static check confirms chapter names only are rendered (no subject label), with Current Plan / Backlog / Revision groups.
+- Existing tracker data keys and storage version remain unchanged.
+
+Not performed:
+- Live GitHub Pages / installed Android PWA testing.
+- Browser interaction testing against populated localStorage.

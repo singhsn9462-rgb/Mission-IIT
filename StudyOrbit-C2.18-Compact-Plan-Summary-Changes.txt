@@ -1,0 +1,11 @@
+StudyOrbit C2.18 — Compact Plan Chapters Under Summary Dashboard
+
+Changed:
+- index.html: Added a small three-column compact plan summary directly below the Summary Dashboard, with Current Plan, Backlog, and Revision labels.
+- inline0.js: Summary lists only the selected chapter names from subject-specific drawers that are ON. Subject names and extra details are omitted. The summary refreshes when a drawer is toggled or its selected chapter changes.
+- index.html: Added responsive styling to keep the panel compact, including narrow-screen font/gap adjustments.
+
+Behavior:
+- Existing Chapter Plan controls and storage schema are unchanged.
+- TEST subject is excluded from this three-section summary because it does not have Backlog or Revision drawers.
+- No tracker metrics, calculations, or saved records were changed.

@@ -192,6 +192,20 @@ function studyDays(){
  while(cursor<=last && days.length<36500){const day=[cursor.getFullYear(),String(cursor.getMonth()+1).padStart(2,'0'),String(cursor.getDate()).padStart(2,'0')].join('-');const legacy=Math.max(0,Number(records[day])||0)/60,modern=Math.max(0,Number(orbitDays[day]?.hours)||0);days.push(modern||legacy);cursor.setDate(cursor.getDate()+1)}
  return days;
 }
+function renderPlanMiniSummary(){
+ const groups=[['Current Chapter','orbitMiniCurrent'],['Backlog','orbitMiniBacklog'],['Revision','orbitMiniRevision']];
+ for(const [drawer,id] of groups){
+  const host=el(id);if(!host)continue;
+  const chapters=[];
+  for(const subject of SUBJECTS){
+   if(subject==='TEST')continue;
+   const bySubject=state.drawersBySubject?.[subject]||drawersForSubject(subject);
+   const d=bySubject[drawer];
+   if(d&&d.on&&d.chapter)chapters.push(d.chapter);
+  }
+  host.innerHTML=chapters.length?chapters.map(c=>`<span class="orbit-mini-chapter">${esc(chapterLabel(c))}</span>`).join(''):'—';
+ }
+}
 function renderSummary(){
  const included=SUBJECTS.filter(s=>s!=='TEST');let completed=0,totalStages=0,doneStages=0;
  for(const subject of included)for(const chapter of CHAPTERS[subject]){
@@ -271,7 +285,7 @@ function celebrateCompletion(target){
  }
 }
 function redraw(){renderSummary();renderDrawers();persist()}
-el('planSubject').addEventListener('change',()=>{state.planSubject=el('planSubject').value;state.drawers=activeDrawers();renderDrawers();persist()});el('drawers').addEventListener('click',e=>{let b=e.target.closest('button[data-action]');if(!b)return;if(b.dataset.action==='select-stage'){const name=b.dataset.name,d=activeDrawers()[name];if(!d||!d.on)return;d.stage=b.dataset.stageValue;renderDrawers();const drawerEl=Array.from(el('drawers').querySelectorAll('.drawer')).find(x=>x.dataset.drawer===name);const menu=drawerEl?.querySelector('.stage-menu');if(menu)menu.open=true;persist();return}const d=activeDrawers()[b.dataset.name];if(b.dataset.action==='toggle'){d.on=!d.on;if(!d.on)d.open=false;}else{if(!d.on){d.open=false;redraw();return;}d.open=!d.open;}redraw()});el('drawers').addEventListener('change',e=>{let role=e.target.dataset.role,name=e.target.dataset.name;if(!role)return;let d=activeDrawers()[name],subject=el('planSubject').value;if(!d||!d.on)return;if(role==='chapter'){d.chapter=e.target.value;const opts=stagesFor(subject,d.chapter,name);if(!opts.includes(d.stage))d.stage=opts[0];renderDrawers()}else if(role==='stage'){d.stage=e.target.value;renderDrawers()}else if(role==='chapterDone'){
+el('planSubject').addEventListener('change',()=>{state.planSubject=el('planSubject').value;state.drawers=activeDrawers();renderDrawers();persist()});el('drawers').addEventListener('click',e=>{let b=e.target.closest('button[data-action]');if(!b)return;if(b.dataset.action==='select-stage'){const name=b.dataset.name,d=activeDrawers()[name];if(!d||!d.on)return;d.stage=b.dataset.stageValue;renderDrawers();const drawerEl=Array.from(el('drawers').querySelectorAll('.drawer')).find(x=>x.dataset.drawer===name);const menu=drawerEl?.querySelector('.stage-menu');if(menu)menu.open=true;persist();return}const d=activeDrawers()[b.dataset.name];if(b.dataset.action==='toggle'){d.on=!d.on;if(!d.on)d.open=false;}else{if(!d.on){d.open=false;redraw();return;}d.open=!d.open;}redraw()});el('drawers').addEventListener('change',e=>{let role=e.target.dataset.role,name=e.target.dataset.name;if(!role)return;let d=activeDrawers()[name],subject=el('planSubject').value;if(!d||!d.on)return;if(role==='chapter'){d.chapter=e.target.value;const opts=stagesFor(subject,d.chapter,name);if(!opts.includes(d.stage))d.stage=opts[0];renderDrawers();renderPlanMiniSummary()}else if(role==='stage'){d.stage=e.target.value;renderDrawers()}else if(role==='chapterDone'){
  const done=e.target.checked;
  if(subject==='TEST')state.chapterStatus[chapterKey(subject,d.chapter,name)]=done;
  else {
