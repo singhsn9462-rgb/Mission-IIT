@@ -1,0 +1,11 @@
+C2.10 validation notes
+
+- JavaScript syntax check: studyorbit-features.js passed Node.js --check.
+- JavaScript syntax check: sw.js passed Node.js --check.
+- Confirmed consistency() formula remains unchanged from the uploaded ZIP.
+- Record compatibility uses answered ?? solved for legacy saved entries.
+- Data rules implemented: repeat <= taken; answered <= taken; correct <= answered.
+- Analysis accuracy denominator updated to answered for Speed & Accuracy summary and Subject Reality Check.
+- Unanswered uses max(0, taken - answered); Wrong uses answered - correct.
+- Service worker cache name and feature script query string updated to C2.10.
+- Not tested in a live browser, installed PWA, or GitHub Pages deployment. Please test existing stored JSON and new record entry/edit flows after deployment.

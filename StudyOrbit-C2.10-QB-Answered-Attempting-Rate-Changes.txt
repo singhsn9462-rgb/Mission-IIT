@@ -1,0 +1,23 @@
+StudyOrbit C2.10 — Question Bank Answered / Attempting Rate / Daily Log More / Analysis
+
+Changes applied to the uploaded Mission-IIT-main base:
+- Integrated Question Bank practice-entry form labels and fields now distinguish Questions Taken, Repeated Questions (Solved before), Question Answered, Correct, solving time, and theory reading time.
+- Saved practice records store answered separately. Legacy records without answered retain compatibility by treating their prior solved value as answered.
+- Validation now enforces repeated <= taken, answered <= taken, and correct <= answered.
+- Wrong is answered minus correct; unanswered is taken minus answered.
+- My Entries lists the selected subject/chapter across its exercises, sorted by exercise then date, with exercise shown per record.
+- Daily Log optional revision/HW/tasks/note/doubts are inside the collapsed More.. drawer.
+- Speed & Accuracy graph category summaries calculate accuracy from total correct / total answered and show Attempting rate as total answered / total taken.
+- Subject Reality Check renames Attempted to Total solved and adds Attempting rate; existing efficiency formula was not altered.
+- Questions daily Correct vs Wrong graph adds yellow Unanswered line; cumulative summary adds Questions Taken, Answered and Unanswered.
+- Service worker cache/version URL bumped to C2.10 to avoid serving stale feature JS.
+
+Consistency scoring formulas were intentionally left exactly as in the uploaded base ZIP.
+
+Changed files:
+- studyorbit-features.js
+- sw.js
+- StudyOrbit-C2.10-QB-Answered-Attempting-Rate-Changes.txt
+- StudyOrbit-C2.10-QB-Answered-Attempting-Rate-Validation.txt
+
+Deleted files: NONE
