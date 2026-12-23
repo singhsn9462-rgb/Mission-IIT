@@ -1,0 +1,10 @@
+C2.13 Validation
+- Node syntax check: all project JavaScript files passed.
+- Chapter sorting uses relative within-subject/class ranks with stated 30/30/15/10/10/5 weighting.
+- PYQ aggregation filters the four requested exercise labels and keeps category rows independent.
+- Detail layout order verified in render template.
+- Subject render order: Physical Chemistry, Organic Chemistry, Inorganic Chemistry, Physics, Maths.
+- Cache-busting query strings and service-worker cache name bumped to C2.13.
+- Existing C2.11 QB shared metrics and consistency scoring were not edited.
+- Deleted files: NONE.
+- Browser/GitHub Pages/Android PWA live testing not performed; user device testing remains required.

@@ -1,0 +1,12 @@
+StudyOrbit C2.13 — Chapter Performance Intelligence Refine
+Base: C2.12 Chapter Performance Intelligence
+
+Requested refinements:
+- Chapter Intelligence remains the third analysis drawer, after Main Analysis and Formality Analysis.
+- Chapter overview is now automatically ordered by a composite relative performance priority; manual subject and sort controls are removed. Class 11th/12th remains selectable.
+- Subject tables render in Chemistry (Physical Chemistry, Organic Chemistry, Inorganic Chemistry), Physics, Maths order.
+- Chapter priority weights: Practice Q 30%, Accuracy 30%, Avg/Q 15% (lower is better), Attempt Rate 10%, PYQ question volume 10%, PYQ accuracy 5%. Inputs are ranked within each subject/class; unavailable/insufficient values receive neutral midpoint treatment. This is a transparent sorting heuristic, not a mastery score.
+- Chapter details order: Exercise / Stage-wise Comparison; Chapter Performance Graphs; Dedicated JEE PYQ Analysis; Complete Practice History; Quality Analysis & Improvement Signals.
+- Chapter Performance Graphs reduced to one date-wise Speed & Accuracy chart with separate axes.
+- Dedicated PYQ Analysis table includes JEE Main PYQs, JEE Advanced PYQs, JEE MAIN Booklet © and Extra Source, with columns Questions, Attempting Rate, Accuracy, Avg Time. One combined PYQ Speed & Accuracy graph follows.
+- Analysis is read-only over existing QB records. No saved record schema, QB calculations, or consistency formulas changed.
