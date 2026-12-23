@@ -318,6 +318,7 @@ body.orbit-page-modal-open{overflow:hidden!important}
 .orb-intel-number{font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
 .orb-intel-good{color:#4ade80}
 .orb-intel-mid{color:#facc15}
+.orb-intel-orange{color:#fb923c}
 .orb-intel-low{color:#fb7185}
 .orb-intel-neutral{color:#aab7c8}
 .orb-intel-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#c5d1df;font-size:11px;margin:7px 2px 12px}

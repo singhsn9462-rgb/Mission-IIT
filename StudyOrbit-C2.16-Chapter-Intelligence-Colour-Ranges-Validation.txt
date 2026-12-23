@@ -1,0 +1,9 @@
+C2.16 Validation
+- JavaScript syntax check: passed (node --check).
+- Colour threshold branch coverage: tested across boundary samples for all five metrics.
+- Accuracy colour mapping added using absolute thresholds.
+- Both Class 11 and Class 12 use the same requested threshold function.
+- Existing 20-answered-question minimum for Accuracy colour retained.
+- Ranking logic and QB metric calculations not modified.
+- ZIP integrity test: run at packaging.
+- GitHub Pages / Android PWA browser rendering: not live-tested.

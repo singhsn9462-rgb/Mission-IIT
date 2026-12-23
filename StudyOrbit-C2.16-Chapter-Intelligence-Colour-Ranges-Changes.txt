@@ -1,0 +1,13 @@
+StudyOrbit C2.16 — Chapter Intelligence Colour Ranges
+Base: C2.15 Chapter Intelligence Graph Polish
+
+Requested: apply same metric colour ranges to Class 11 and Class 12; colour Accuracy too.
+
+Practice Q: 0–80 red; >80–150 orange; >150–200 yellow; >200 green.
+Accuracy: 0–55% red; >55–<70% orange; 70–<85% yellow; 85%+ green.
+Avg/Q: <=2.99 min green; 3.00–<3.70 yellow; 3.70–<4.30 orange; 4.30+ red.
+Attempt Rate: 0–50% red; >50–<60% orange; 60–<74% yellow; 74%+ green.
+PYQ Category Q: 0–20 red; >20–40 orange; >40–55 yellow; >55 green.
+
+Boundary interpretation avoids overlaps: higher tier begins at the exact boundary where specified (200 Practice Q, 74% Attempt Rate are green). Average time thresholds use displayed precision of 2 decimal places to cover the 2.91–2.99 and 3.61–3.69 gaps without a missing colour band.
+Accuracy colouring remains withheld until the existing minimum of 20 answered questions is met. Ranking algorithm, data calculations, saved records, and other features are unchanged.

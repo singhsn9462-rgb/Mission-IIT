@@ -1,4 +1,4 @@
-/* StudyOrbit IIT C 2.15 — update-aware PWA cache. */
+/* StudyOrbit IIT C 2.16 — update-aware PWA cache. */
 const CACHE_NAME = 'studyorbit-tracker-c215-chapter-intelligence-graph-polish-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
