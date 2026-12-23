@@ -348,3 +348,11 @@ body.orbit-page-modal-open{overflow:hidden!important}
 .orb-intel-controls{grid-template-columns:minmax(0,1fr)}
 .orb-intel-major-heading{margin:14px 0 4px;color:#f4d99b;font-size:20px}
 .orb-intel-subject-heading{margin:12px 0 5px;color:#d8eaff;font-size:16px}
+
+/* C2.15 — compact selectors and shared section-heading treatment. */
+.orb-chapter-intelligence>h2{background:transparent!important;color:#f0e2bb!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+.orb-intel-controls{display:grid!important;grid-template-columns:minmax(92px,.62fr) minmax(0,1.38fr)!important;gap:7px!important;align-items:end!important}
+.orb-intel-controls .field{margin:0!important;min-width:0}
+.orb-intel-controls .field label{font-size:11px!important;line-height:1.2;margin:0 0 4px!important}
+.orb-intel-controls .field select{min-width:0;width:100%;min-height:34px;padding:5px 7px;font-size:12px}
+@media(max-width:420px){.orb-intel-controls{grid-template-columns:minmax(82px,.62fr) minmax(0,1.38fr)!important;gap:6px!important}}

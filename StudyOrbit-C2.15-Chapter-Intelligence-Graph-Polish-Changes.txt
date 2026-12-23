@@ -1,0 +1,15 @@
+StudyOrbit C2.15 — Chapter Intelligence & Graph Polish
+Base: StudyOrbit C2.14 Chapter Intelligence Layout Refine
+
+Requested changes implemented:
+1. Removed the long explanatory paragraph beneath the Class and Subject selectors in Chapter Performance Intelligence.
+2. Kept Class and Subject selectors in one compact horizontal row. Class choices remain 11th / 12th; Subject choices remain Maths / Physics / Chemistry.
+3. Moved Chapter Plan to immediately below Analysis in the main-screen section order.
+4. Removed the special gradient/background treatment behind the Chapter Performance Intelligence heading so it follows the other top-level section headings.
+5. Updated date-based Speed & Accuracy graphs to plot recorded entry dates only. Real dates remain as axis labels, but the x-position uses entry order rather than elapsed calendar days, so gaps between consecutive recorded entries are equal. Applied to Main Analysis and individual Chapter/PYQ Speed & Accuracy graphs.
+6. Trimmed leading dates with no readings from date-based graphs so the first recorded reading begins close to the left plotting axis. The line-graph first point is positioned near the left axis, including single-point graphs.
+7. Preserved actual readings, date labels, aggregation by date, holiday metadata, graph range controls, zoom, annotations, and line-connection behavior.
+
+Preservation:
+- No QB records, storage keys, formulas, consistency calculations, ranking weights, or saved-data formats changed.
+- No existing project files deleted.

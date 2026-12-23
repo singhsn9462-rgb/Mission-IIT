@@ -1,0 +1,31 @@
+StudyOrbit C2.15 — Validation Report
+
+Passed:
+- Node syntax check for all JavaScript files.
+- HTML parse of index.html.
+- Removed the long explanatory paragraph below Chapter Performance Intelligence selectors.
+- Verified Class selector contains 11th / 12th and Subject selector contains only Maths / Physics / Chemistry.
+- Verified Class and Subject controls are configured in one compact two-column horizontal row.
+- Verified Chapter Plan is ordered immediately below Analysis in the top-level main-screen section list.
+- Verified the custom Chapter Performance Intelligence heading gradient is removed.
+- Verified Main Analysis Speed & Accuracy graph calls use equal-entry spacing.
+- Verified Chapter and PYQ Speed & Accuracy graph calls use equal-entry spacing.
+- Executed graph-builder test using dates 4 Dec, 7 Dec and 19 Dec: empty dates were removed, date labels were retained, and all three records were serialized in entry order with equal-entry spacing enabled.
+- Verified graph renderer trims leading null readings and places the first line point 8 px inside the plotting edge.
+- Verified service-worker cache name and JS/CSS asset query versions align with C2.15.
+- Compared C2.14 and C2.15: QB counting helpers, chapter ranking formula, consistency logic and inline tracker code remain unchanged (apart from model/cache version strings).
+- ZIP integrity check passed.
+
+Not performed:
+- Browser UI smoke test: local Chromium navigation was blocked by the execution environment.
+- GitHub Pages deployment or installed Android PWA runtime test.
+
+Changed files:
+1. index.html
+2. studyorbit-features.js
+3. studyorbit-features.css
+4. sw.js
+5. StudyOrbit-C2.15-Chapter-Intelligence-Graph-Polish-Changes.txt
+6. StudyOrbit-C2.15-Chapter-Intelligence-Graph-Polish-Validation.txt
+
+Deleted existing files: NONE.
