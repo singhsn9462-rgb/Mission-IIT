@@ -666,6 +666,29 @@ function renderSummary(){
  el('medianStudyHours').textContent=averageStudyHours.toFixed(2)+' h';
  el('studyMetricsHint').textContent=`${records.length} recorded study day${records.length===1?'':'s'} · ${vacantEntries.length} recorded Vacant Time value${vacantEntries.length===1?'':'s'}`;
 }
+function renderPlanMiniSummary(){
+ const groups=[['Current Chapter','orbitMiniCurrent'],['Backlog','orbitMiniBacklog'],['Revision','orbitMiniRevision']];
+ const activeClass=planClass==='12th'?'12th':'11th';
+ const classDrawers=state.drawersByClass?.[activeClass]||state.drawersBySubject||{};
+ for(const [drawer,id] of groups){
+  const host=el(id);if(!host)continue;
+  host.textContent='';
+  let shown=0;
+  for(const subject of SUBJECTS){
+   if(subject==='TEST')continue;
+   const selected=classDrawers?.[subject]?.[drawer];
+   const chapter=typeof selected?.chapter==='string'?selected.chapter.trim():'';
+   if(!selected?.on||!chapter)continue;
+   const item=document.createElement('span');
+   item.className='orbit-mini-chapter';
+   item.textContent=chapterLabel(chapter);
+   host.appendChild(item);
+   shown++;
+  }
+  if(!shown)host.textContent='—';
+ }
+}
+
 function premiumTintWords(root){ /* Deliberately disabled: consistent text hierarchy. */ }
 
 function renderDrawers(){
@@ -696,6 +719,7 @@ function renderDrawers(){
   }
  }
  premiumTintWords(host);
+ renderPlanMiniSummary();
 }
 function isTheoryExercise(which){return (which==='qb'?el('qbCategory').value:el('dailyExercise').value).trim().toLowerCase()==='theory'}
 function updateExerciseFields(){const qbTheory=isTheoryExercise('qb'),dailyTheory=isTheoryExercise('daily'),qbTest=el('qbSubject').value==='TEST',dailyTest=el('dailySubject').value==='TEST';el('qbSolvedField').classList.toggle('hidden',qbTheory&&!qbTest);el('qbAvgWrap').classList.toggle('hidden',qbTheory||qbTest);el('qbTheoryField').classList.toggle('hidden',!qbTheory||qbTest);el('dailySolvedField').classList.toggle('hidden',dailyTheory&&!dailyTest);el('dailyTheoryField').classList.toggle('hidden',!dailyTheory||dailyTest);el('dailyAvgField').classList.toggle('hidden',dailyTheory||dailyTest);}
