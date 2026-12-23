@@ -301,3 +301,46 @@ body.orbit-page-modal-open{overflow:hidden!important}
   .orbit-point-chooser{width:min(72%,280px);max-height:14.5vh;min-height:78px;}
   .orbit-data-modal-card{width:86vw;height:59vh;max-height:76vh;padding:13px 9px 10px;}
 }
+
+
+/* C2.12 — Chapter Performance Intelligence: restrained table-first styling. */
+.orb-chapter-intelligence{border-color:#67a6c688;background:linear-gradient(145deg,#14243a,#101a2c)}
+.orb-chapter-intelligence>summary{background:linear-gradient(100deg,#203d59,#253553 72%,#29465a);color:#e8f4ff;font-weight:800}
+.orb-chapter-intelligence>.orbit-inside{padding:10px}
+.orb-intel-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.orb-intel-controls .field{min-width:0}
+.orb-intel-table-caption{margin:9px 0 5px;color:#c6d7ec;font-size:12px;font-weight:700}
+.orb-intel-overview-table{min-width:570px}
+.orb-intel-overview-table th,.orb-intel-overview-table td{text-align:center;vertical-align:middle}
+.orb-intel-overview-table th:first-child,.orb-intel-overview-table td:first-child{text-align:left;min-width:175px}
+.orb-intel-chapter-button{border:0;background:transparent;color:#f3d58f;text-decoration:underline;text-underline-offset:3px;font-weight:750;text-align:left;padding:4px 2px;min-height:30px;white-space:normal}
+.orb-intel-chapter-button:hover{color:#fff1c6}
+.orb-intel-number{font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+.orb-intel-good{color:#4ade80}
+.orb-intel-mid{color:#facc15}
+.orb-intel-low{color:#fb7185}
+.orb-intel-neutral{color:#aab7c8}
+.orb-intel-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#c5d1df;font-size:11px;margin:7px 2px 12px}
+.orb-intel-legend span{display:inline-flex;gap:5px;align-items:center}
+.orb-intel-legend i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.orb-intel-legend .orb-intel-good{background:#4ade80}.orb-intel-legend .orb-intel-mid-dot{background:#facc15}.orb-intel-legend .orb-intel-low-dot{background:#fb7185}
+.orb-intel-detail{margin-top:12px;padding-top:12px;border-top:1px solid #9bb7d044}
+.orb-intel-detail-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.orb-intel-detail-heading h3{margin:0;color:#f5dfad;font-size:19px}
+.orb-intel-detail-heading p{margin:4px 0 8px;color:#b8c8dc;font-size:12px}
+.orb-intel-tag{border:1px solid #80b8dd66;border-radius:999px;color:#bfe4ff;padding:4px 9px;font-size:10px;white-space:nowrap}
+.orb-intel-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0 14px}
+.orb-intel-card{min-width:0;border:1px solid #8ba9c333;border-radius:9px;padding:9px 8px;background:#17283e}
+.orb-intel-card span{display:block;color:#b6c8dc;font-size:10px;line-height:1.3}
+.orb-intel-card strong{display:block;margin-top:4px;color:#f4e0ad;font-size:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.orb-intel-detail h4{margin:15px 0 6px;color:#e6c986;font-size:14px}
+.orb-intel-signals{display:grid;gap:7px;margin:8px 0 12px}
+.orb-intel-signal{border-left:3px solid #d7b45d;padding:7px 10px;background:#d7b45d0c;border-radius:0 7px 7px 0}
+.orb-intel-signal strong{color:#f3d99b;font-size:12px}
+.orb-intel-signal p{margin:4px 0 0;color:#d1deed;font-size:12px;line-height:1.45}
+.orb-intel-pyq{margin:9px 0;border-color:#7998bb66;background:#101e31}
+.orb-intel-pyq>summary{background:#1a3049;color:#e6f0ff;font-weight:750}
+.orb-intel-pyq>.orbit-inside{padding:8px}
+.orb-intel-pyq .orb-intel-summary{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:700px){.orb-intel-controls{grid-template-columns:1fr 1fr}.orb-intel-controls .field:last-child{grid-column:1/-1}.orb-intel-summary,.orb-intel-pyq .orb-intel-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.orb-intel-card strong{font-size:15px}}
+@media(max-width:420px){.orb-intel-controls{grid-template-columns:1fr}.orb-intel-controls .field:last-child{grid-column:auto}.orb-intel-detail-heading h3{font-size:17px}}

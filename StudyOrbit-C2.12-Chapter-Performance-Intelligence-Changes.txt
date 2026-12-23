@@ -1,0 +1,48 @@
+StudyOrbit C2.12 — Chapter Performance Intelligence
+
+Base:
+- Uploaded StudyOrbit-C2.11-QB-Analysis-Accuracy-Sync-Fix.zip
+
+Added:
+1. Chapter Performance Intelligence
+- Added as a separate expandable analysis category.
+- Class (11th / 12th), subject, and chapter-order / metric-based arrangement controls.
+- Chapter overview columns: Practice Q, Accuracy, Avg/Q, Attempt Rate.
+- Number text itself receives a relative green / yellow / red classification; no coloured-dot replacement is used.
+- Relative colours compare chapters within the selected subject and class. Higher Practice Q, Accuracy, and Attempt Rate are treated as relatively stronger; lower Avg/Q is treated as relatively stronger.
+- Accuracy colour is withheld below 20 Question Answered, reusing the existing Smart Study Diagnosis confidence minimum. Values with insufficient comparative chapter data remain neutral.
+- No combined chapter score or new mastery percentage is introduced.
+
+2. Individual Chapter Dashboard
+- Clicking a chapter opens the all-time saved Integrated Question Bank practice history.
+- History shows date, exercise/PYQ category, taken, repeated, answered, correct, wrong, unanswered, attempt rate, accuracy, total solving time, theory reading time, and average time per question.
+- Chapter graphs: date-wise speed progress, date-wise accuracy progress, stage-wise accuracy by exercise, and practice volume by exercise.
+- Exercise/stage comparison table shows sessions and the common QB metrics.
+
+3. Independent JEE PYQ Analysis
+- JEE Main PYQ records are filtered only from the exact exercise name: JEE Main PYQs.
+- JEE Advanced PYQ records are filtered only from the exact exercise name: JEE Advanced PYQs.
+- Each category has its own summary, speed/accuracy trend graphs, and practice-history table.
+- The two PYQ categories are not combined inside either individual PYQ analysis.
+
+4. Quality Analysis
+- Accuracy warnings reuse the existing Smart Study Diagnosis confidence and comparison rule: at least 20 Question Answered and at least 8 percentage points below the selected chapter's aggregate accuracy.
+- Speed and Attempt Rate remain visible in the stage table and graphs; no new fixed pass/fail thresholds or combined score were added.
+- Advice does not claim to identify an underlying concept error without question-level error tags.
+
+Compatibility and preservation:
+- Analysis is read-only and uses existing o.qb.entries records.
+- No saved JSON schema, QB entry, revision record, consistency formula, coefficient, tier, or existing calculation was rewritten.
+- Existing Main/Advanced exercise names and saved records are not renamed.
+- Chapter analysis is all-time and independent of the general Analysis Window.
+- Chapter-class selector follows the current QB class on startup and when the QB class switch is changed.
+
+Changed files:
+- index.html
+- studyorbit-features.js
+- studyorbit-features.css
+- sw.js
+- StudyOrbit-C2.12-Chapter-Performance-Intelligence-Changes.txt
+- StudyOrbit-C2.12-Chapter-Performance-Intelligence-Validation.txt
+
+Deleted files: NONE

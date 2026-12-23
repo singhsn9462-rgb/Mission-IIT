@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C 2.1 — update-aware PWA cache. */
-const CACHE_NAME = 'studyorbit-tracker-c211-qb-metrics-analysis-fixes-v1';
+/* StudyOrbit IIT C 2.12 — update-aware PWA cache. */
+const CACHE_NAME = 'studyorbit-tracker-c212-chapter-performance-intelligence-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c211-qb-metrics-analysis-fixes',
-  './studyorbit-features.css?v=c23',
+  './studyorbit-features.js?v=c212-chapter-intelligence',
+  './studyorbit-features.css?v=c24-chapter-intelligence',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c23'
 ];

@@ -1,0 +1,31 @@
+C2.12 validation
+
+Source / syntax checks:
+- Base archive: user-uploaded StudyOrbit-C2.11-QB-Analysis-Accuracy-Sync-Fix.zip.
+- Node.js syntax check: studyorbit-features.js — PASS.
+- Node.js syntax check: sw.js — PASS.
+- Version label: C 2.12 — PASS.
+- index.html references the C2.12 feature JavaScript and C2.12 feature CSS URLs — PASS.
+- sw.js CORE references match the index.html feature JavaScript and CSS URLs — PASS.
+- Service-worker cache name changed to the C2.12 Chapter Performance Intelligence identity — PASS.
+
+Chapter intelligence logic tests (synthetic test records):
+- Chapter overview renders the supplied subject's chapter rows — PASS.
+- Selected chapter detail includes full practice history, speed progress, accuracy progress, stage-wise accuracy, and practice-volume graph — PASS.
+- Dedicated JEE Main PYQ and JEE Advanced PYQ panels render separately — PASS.
+- JEE Main PYQ test aggregate: Taken 40; Answered 36; Correct 31; Accuracy 86.11%; Avg/Q 2.875 min — PASS.
+- JEE Advanced PYQ test aggregate: Taken 20; Answered 14; Correct 10; Accuracy 71.43%; Avg/Q 4.000 min — PASS.
+- Exercise grouping keeps JEE Main PYQs and JEE Advanced PYQs separate — PASS.
+- Relative color classification: higher is stronger for Practice Q / Accuracy / Attempt Rate; lower is stronger for Avg/Q — PASS.
+- Fewer than 3 comparable chapter values return neutral color rather than implying a strong rank — PASS.
+
+Metric and compatibility checks:
+- Chapter analysis uses the C2.11 qbCounts / qbTotals helper definitions — PASS.
+- Accuracy uses Correct / Answered; Attempt Rate uses Answered / Taken; Avg/Q uses total solving time / Taken — PASS.
+- Accuracy colour confidence minimum uses 20 Question Answered, matching the existing Smart Study Diagnosis rule — PASS.
+- No saved-record mutation, migration, JSON schema change, or consistency formula change added — PASS.
+
+Not tested in this environment:
+- Full interactive browser rendering could not be run: Chromium navigation was blocked by the execution environment's browser policy.
+- Live GitHub Pages, Android Chrome, installed PWA, tablet layout, restored-user JSON, and large real-world tracker datasets were not tested.
+- Deploy the ZIP and test chapter selection, scroll behavior, graph controls, JEE PYQ filtering, JSON restore, and service-worker first-load update on the target device.
