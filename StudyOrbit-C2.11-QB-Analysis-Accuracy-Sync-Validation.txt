@@ -1,0 +1,35 @@
+C2.11 validation
+
+Source and syntax checks:
+- Base ZIP: supplied C2.10 archive.
+- Node.js syntax check: studyorbit-features.js — PASS.
+- Node.js syntax check: sw.js — PASS.
+- index.html feature-script query string and sw.js CORE query string both reference the C2.11 bundle — PASS.
+- Service-worker cache name bumped to C2.11 — PASS.
+
+Metric test cases (same formulas as the shared QB helpers):
+1. Taken 20, Answered 15, Correct 12, Time 30 min:
+   Attempting rate 75%; Accuracy 80%; Wrong 3; Unanswered 5; Avg time 1.50 min/question — PASS.
+2. Two-record aggregate: (Taken 10, Answered 5, Correct 4, Time 8) + (Taken 30, Answered 30, Correct 21, Time 45):
+   Taken 40; Answered 35; Correct 25; Attempting rate 87.50%; Accuracy 71.43%; Wrong 10; Unanswered 5; Avg time 1.325 min/question — PASS.
+3. Legacy record with Taken 5, Correct 4, and no answered field:
+   Answered falls back to 5; Attempting rate 100%; Accuracy 80% — PASS.
+4. All question counts zero:
+   Attempting rate, Accuracy, and Avg time safely return N/A (no divide-by-zero) — PASS.
+
+Consistency preservation:
+- consistency(series) function matches the supplied C2.10 source exactly.
+- subjectQuestionTrend() and subjectConsistency() match supplied C2.10 source exactly.
+- No Study Hours / Vacant Time consistency scoring coefficients, weights, or tiers were changed.
+
+Graph behavior:
+- Gap-bridging is enabled only for Speed & Accuracy category graphs.
+- Missing ordinary dates do not generate fake points and do not break the connecting line.
+- Holiday line-break behavior remains active.
+
+Compatibility:
+- Existing entries without answered use answered = prior solved (Questions Taken) as the C2.10 compatibility rule.
+- No JSON data migration or saved-record rewrite was added.
+
+Not tested:
+- Live GitHub Pages deployment, Android Chrome, installed PWA, browser rendering, and real restored-user JSON were not executed in this environment. Validate these after deployment, especially the My Entries table on tablet and restored historical records.

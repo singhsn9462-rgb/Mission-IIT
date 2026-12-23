@@ -1,0 +1,46 @@
+StudyOrbit C2.11 — Question Bank Analysis Accuracy / Attempting Rate Synchronization
+
+Base:
+- Uploaded StudyOrbit-C2.10-QB-Answered-Attempting-Rate-DailyLog-Analysis.zip
+
+Changes:
+1. Integrated Question Bank → My Entries
+- Added Accuracy immediately after Attempting rate.
+- Accuracy in that column is the aggregate accuracy of the currently selected subject + chapter across its saved exercise entries.
+- My Entries row counts use the same legacy-aware, range-safe metric interpretation as analysis.
+- Fixed the selected chapter summary so Question Answered is returned and displayed correctly.
+
+2. Common QB / revision metric definitions
+- Questions Taken = saved solved field.
+- Question Answered = saved answered field; legacy records without answered fall back to their prior solved value.
+- Attempting rate = total Question Answered / total Questions Taken × 100.
+- Accuracy = total Correct / total Question Answered × 100.
+- Wrong = Question Answered - Correct.
+- Unanswered = Questions Taken - Question Answered.
+- Average solving time = total solving time / total Questions Taken.
+- Zero-denominator results display N/A where applicable; saved tracker records are not rewritten.
+
+3. Analysis synchronization
+- Subject Reality Check now displays Accuracy immediately before Attempting rate and each value is placed beneath the matching header.
+- Speed & Accuracy overall and subject summaries use the common aggregate metrics.
+- Subject-wise daily summaries, Smart Study Diagnosis, chapter/exercise Stage Performance, and weekly/monthly reports use the same Answered denominator for QB accuracy and the same Taken denominator for average solving time.
+- Cumulative Performance uses the shared metric aggregation and also displays overall Attempting rate.
+- Daily subject Wrong values use Answered - Correct.
+
+4. Speed, Accuracy & Stage-wise Performance graphs
+- Category-specific speed and accuracy points are plotted only on dates with category practice data.
+- Lines connect successive recorded points across ordinary dates with no practice entry.
+- Holiday markers retain the existing break behavior; no artificial question values are created for missing dates.
+
+5. Consistency preservation
+- Daily consistency formula and the existing subject consistency calculation are unchanged from the supplied C2.10 base.
+- The consistency coefficient/tier settings were not changed.
+
+Changed files:
+- index.html
+- studyorbit-features.js
+- sw.js
+- StudyOrbit-C2.11-QB-Analysis-Accuracy-Sync-Changes.txt
+- StudyOrbit-C2.11-QB-Analysis-Accuracy-Sync-Validation.txt
+
+Deleted files: NONE

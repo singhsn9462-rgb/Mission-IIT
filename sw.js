@@ -1,11 +1,11 @@
 /* StudyOrbit IIT C 2.1 — update-aware PWA cache. */
-const CACHE_NAME = 'studyorbit-tracker-c210-qb-attempting-rate-daily-more-analysis-unanswered-v1';
+const CACHE_NAME = 'studyorbit-tracker-c211-qb-metrics-analysis-fixes-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c210-qb-attempting-rate-daily-more-analysis-unanswered',
+  './studyorbit-features.js?v=c211-qb-metrics-analysis-fixes',
   './studyorbit-features.css?v=c23',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c23'
