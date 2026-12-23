@@ -1,0 +1,14 @@
+C2.17 Validation
+
+- JavaScript syntax check: passed (node --check).
+- Targeted source assertion: passed; chapter Avg/Q uses the adaptive left axis and Accuracy uses the fixed 0–100% right axis.
+- Main Analysis speedGraph configuration: unchanged.
+- Synthetic scale check: Avg/Q sample values around 2.60–3.13 produce a scale based on those values, not the Accuracy maximum (85.7).
+- Chapter / PYQ graphs share the corrected helper.
+- Index script cache-busting reference and service-worker cache name updated to C2.17.
+- ZIP integrity check: passed after packaging.
+- GitHub Pages / Android PWA live rendering: not tested in this environment.
+
+Changed project files: index.html, studyorbit-features.js, sw.js.
+Added release notes: C2.17 Changes TXT and C2.17 Validation TXT.
+Deleted files: NONE.

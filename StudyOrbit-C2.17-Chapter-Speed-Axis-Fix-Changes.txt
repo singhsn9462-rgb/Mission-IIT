@@ -1,0 +1,10 @@
+StudyOrbit C2.17 — Chapter Speed & Accuracy Graph Y-Axis Fix
+Base: C2.16 Chapter Intelligence Colour Ranges
+
+Requested change (only): fix the yellow Avg time (min/Q) vertical axis in Chapter Performance Intelligence Speed & Accuracy graphs.
+
+Cause: the chapter graph assigned Avg time to the right axis and left Accuracy on the left axis. The shared renderer therefore derived the yellow/left axis maximum from Accuracy percentages (for example, 85.7), making the Avg/Q scale appear far too large.
+
+Fix: Avg time now uses the left axis, whose range is computed from the recorded Avg/Q values; Accuracy now uses the right percentage axis (0–100%). This matches the existing Main Analysis Speed & Accuracy graph configuration. It applies to the chapter graph and the PYQ combined graph because both use the same chapter graph helper.
+
+No table, metric, threshold, ranking, record, colour, layout, or other graph logic was intentionally changed.

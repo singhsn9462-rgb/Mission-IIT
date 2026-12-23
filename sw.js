@@ -1,11 +1,11 @@
-/* StudyOrbit IIT C 2.16 — update-aware PWA cache. */
-const CACHE_NAME = 'studyorbit-tracker-c215-chapter-intelligence-graph-polish-v1';
+/* StudyOrbit IIT C 2.17 — chapter speed-axis scale fix. */
+const CACHE_NAME = 'studyorbit-tracker-c217-chapter-speed-axis-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c215-chapter-intelligence-graphs',
+  './studyorbit-features.js?v=c217-chapter-speed-axis',
   './studyorbit-features.css?v=c215-chapter-intelligence-graphs',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c23'
