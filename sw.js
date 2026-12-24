@@ -1,11 +1,11 @@
-/* StudyOrbit IIT C 2.17 — chapter speed-axis scale fix. */
-const CACHE_NAME = 'studyorbit-tracker-c217-chapter-speed-axis-v1';
+/* StudyOrbit IIT C 2.24 — Monthly Performance and Analysis layout. */
+const CACHE_NAME = 'studyorbit-tracker-c224-monthly-performance-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c217-chapter-speed-axis',
+  './studyorbit-features.js?v=c224-monthly-performance',
   './studyorbit-features.css?v=c215-chapter-intelligence-graphs',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c23'
