@@ -1,0 +1,35 @@
+StudyOrbit C2.23 — Validation Report
+
+Base
+- Built from the user-provided StudyOrbit-C2.22-Diagnosis-and-History-Table-Polish ZIP.
+
+Source audit
+- Searched all application JS/HTML files for Accuracy and Attempting Rate labels/calculation paths.
+- Confirmed all app-side implementations are in studyorbit-features.js; no other app JS/HTML file contains a separate Accuracy/Attempting Rate calculator.
+- Reviewed Integrated QB, Revision, My Entries, chapter aggregate, exercise/stage, PYQ category, practice history, graph buckets/tooltips/data tables, Smart Study Diagnosis, Main Analysis, Subject Reality, Stage Performance, weekly/monthly reports, Subject Consistency Index, saved tests, Particular Test analysis, subject-wise test graphs, and test-efficiency inputs.
+
+Corrections
+1. My Entries now calculates Accuracy and Attempting Rate per saved entry row instead of repeating chapter-level Accuracy.
+2. Subject Consistency Index accuracy trend uses Correct / Question Answered; its 20-question confidence check uses Question Answered.
+3. Test subject rows/graphs no longer fall back to overall test counts when subject-level counts are missing; missing subject metrics remain N/A.
+4. Chapter Performance Intelligence overview now also displays Accuracy and Attempting Rate to three decimal places (the last remaining one-decimal rate display was corrected).
+5. Accuracy and Attempting Rate displays use three decimal places throughout the reviewed metric paths. Underlying values are not rounded before calculation.
+
+Formula test fixtures
+- Entry 1 (11 taken, 9 answered, 8 correct): Accuracy 88.889%; Attempting Rate 81.818%.
+- Entry 2 (10 taken, 10 answered, 8 correct): Accuracy 80.000%; Attempting Rate 100.000%.
+- Combined chapter (21 taken, 19 answered, 16 correct): Accuracy 84.211%; Attempting Rate 90.476%.
+- The combined result is calculated from summed counts, not the average of the two entry percentages.
+- Overall test fixture: 48 correct / 60 attempted = 80.000% Accuracy.
+- Maths subject test fixture: 18 correct / 20 attempted = 90.000% Accuracy.
+- A subject without saved subject-level counts remains N/A and does not receive overall test counts.
+
+Checks
+- JavaScript syntax checks: PASS for inline0.js, inline1.js, inline2.js, inline3.js, studyorbit-features.js, studyorbit-todo.js, sw.js.
+- Node formula fixtures and source guards: PASS.
+- Three-decimal formatting and screenshot arithmetic: PASS.
+- Storage schema / saved record mutation: none introduced.
+- ZIP integrity: checked after packaging.
+
+Not performed
+- Live GitHub Pages test and installed Android PWA/tablet UI test were not performed in this environment.

@@ -1,0 +1,57 @@
+StudyOrbit C2.23 — Scope-Correct Accuracy & Attempting Rate
+
+Purpose
+Ensure each Accuracy and Attempting Rate value is calculated from the exact records represented by its row, column, chart bucket, chapter, subject, test, or reporting period. Do not reuse a wider aggregate inside a narrower row.
+
+Metric definitions
+Integrated Question Bank / Revision records:
+- Accuracy = Correct / Question Answered × 100.
+- Attempting Rate = Question Answered / Questions Taken × 100.
+- For multiple records in a scope, sum the count fields first and calculate the ratio once. Do not take an unweighted average of individual percentages.
+
+JEE Test records:
+- Overall test Accuracy = Overall Correct / Overall Attempted × 100.
+- Subject test Accuracy = Subject Correct / Subject Attempted × 100.
+- Overall/subject Test Attempt Rate = Attempted / Total Questions × 100.
+- Subject rows use only that subject's saved values. Missing subject-level values display as N/A; overall test values are not copied into a subject row.
+
+Scope mapping reviewed
+- Integrated QB / Revision My Entries: each saved date + exercise row is entry-specific.
+- Chapter status line and chapter summary: aggregate for the selected subject + chapter.
+- Exercise / Stage comparison: aggregate for that exercise/stage within the selected chapter.
+- Race Stage Performance: retains the existing combined Race scope.
+- Complete Practice History: each saved record is entry-specific.
+- PYQ table: aggregate separately for each PYQ category.
+- Chapter Performance Intelligence overview: selected chapter aggregate.
+- Chapter Performance date graph: date-bucket aggregate inside the selected chapter (or PYQ subset).
+- Smart Study Diagnosis: topic/chapter aggregate for its selected analysis window; overall comparison uses all eligible QB/Revision records in that window.
+- Main Analysis and Subject Reality: selected-window overall or subject aggregate, as indicated by the displayed row.
+- Cumulative Performance: all saved QB/Revision records through the current date.
+- Stage Performance: exercise/stage aggregates for the selected subject + chapter and selected analysis window.
+- Weekly / Monthly report: records inside the respective current-to-date or previous-complete period.
+- Subject Consistency Index: question trend now uses Correct / Question Answered; the 20-question confidence gate counts Question Answered, while practice-volume trend remains based on Questions Taken per practice day.
+- Test Analysis: overall test data remains overall; subject rows and subject graphs use only subject-specific test data.
+
+Screenshot example (Maths / P&C)
+Saved entry 1: Taken 11, Answered 9, Correct 8.
+- Entry Accuracy: 88.889%.
+- Entry Attempting Rate: 81.818%.
+
+Saved entry 2: Taken 10, Answered 10, Correct 8.
+- Entry Accuracy: 80.000%.
+- Entry Attempting Rate: 100.000%.
+
+Combined chapter:
+- Taken 21, Answered 19, Correct 16.
+- Chapter Accuracy: 84.211%.
+- Chapter Attempting Rate: 90.476%.
+
+Precision
+- Accuracy and Attempting Rate calculations retain full floating-point precision until presentation.
+- Accuracy and Attempting Rate displays use three decimal places (for example, 84.211%).
+- Other metrics keep their existing precision rules.
+
+Data and compatibility
+- No saved records are rewritten or migrated.
+- No localStorage keys or data schemas are changed.
+- Existing confidence thresholds, ranking weights, formulas unrelated to Accuracy/Attempting Rate, and UI styling are preserved.
