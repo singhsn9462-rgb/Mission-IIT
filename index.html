@@ -1233,5 +1233,30 @@ main.orbit-focus-mode>section.orbit-focused>.orbit-focus-heading-row,main.orbit-
 .premium-word[data-tone="violet"],.premium-word[data-tone="rose"]{color:#ff86bf!important;text-shadow:0 0 8px #ff2d9533!important}
 .premium-word[data-tone="mint"]{color:#9ceaff!important}
 
+/* Final palette balance: black is dominant, Cerulean is restrained, Neon Rose is more visible. Keep all component geometry and behavior intact. */
+:root{--bg:#0a0a0a!important;--card:#101014!important;--ink:#f5f5f8!important;--muted:#a8a8b5!important;--line:#292932!important;--accent:#007ab7!important;--soft:#15151b!important;--glow:0 0 12px rgba(255,45,149,.12)!important}
+body{background-color:#08080b!important;color:#f1f1f6!important}
+body:before{background-image:linear-gradient(180deg,rgba(3,3,7,.88),rgba(3,3,7,.94)),url("./studyorbit-background.png")!important}
+.hero{background:linear-gradient(120deg,rgba(7,8,12,.98),rgba(10,12,17,.97) 72%,rgba(26,8,20,.96))!important;border-color:#ff2d9566!important;box-shadow:0 14px 36px #000c,0 0 16px #ff2d9518,inset 0 1px #fff1!important}
+.card,.qb-card,#summary,.orbit-section,.accordion-section,.orb-chapter-intelligence,.orbit-analysis-category,.orb-test-select-drawer,.orb-test-home-option,.orbit-focus-nav{background:linear-gradient(145deg,#111116,#09090d 78%,#170b13)!important;border-color:#34303a!important;box-shadow:0 10px 28px #000a,0 0 12px #ff2d9510,inset 0 1px #ffffff0a!important;color:#f1f1f7!important}
+.card:nth-of-type(even),.orbit-section:nth-of-type(even),.accordion-section:nth-of-type(even){border-top-color:#ff2d9588!important}
+.card:nth-of-type(odd),.orbit-section:nth-of-type(odd),.accordion-section:nth-of-type(odd){border-top-color:#007ab766!important}
+#summary{border-color:#38313b!important;border-top:2px solid #ff2d95!important;box-shadow:0 12px 32px #000c,0 0 18px #ff2d9518,inset 0 1px #ffffff10!important}
+.drawerhead,.orb-test-home-option,.orbit-focus-nav{background:linear-gradient(110deg,#101015,#171018)!important}
+button.primary,.actions button.primary{background:linear-gradient(110deg,#101e29,#21101b)!important;border-color:#007ab7!important;color:#f6f8fc!important}
+button,.drawerhead button{background:#14141a!important;border-color:#38343f!important;color:#f1f1f7!important}
+input:not([type=checkbox]),select,textarea{background:#0d0d12!important;border-color:#38343f!important;color:#f3f3f8!important}
+input:focus,select:focus,textarea:focus{border-color:#ff2d95!important;box-shadow:0 0 0 2px #ff2d9528!important}
+.orbit-architect-credit{border-color:#f8c75b!important;background:rgba(6,15,34,.55)!important;box-shadow:0 0 5px #ffcf64,0 0 14px #ffc24a88,inset 0 0 8px #e5b44b22!important;color:#d7ecf4!important}
+.orbit-architect-credit strong{color:#e0f6ff!important;text-shadow:none!important}
+.orbit-model-label{color:#d7c9a3!important;text-shadow:none!important}
+/* Keep blue for selected headers/controls; use Neon Rose as the secondary accent throughout nested views. */
+.orbit-page-panel,.orbit-data-modal-card,.orbit-text-modal-card,.orb-completed-panel,.orb-metric-panel,.todo-panel{background:linear-gradient(145deg,#111116,#09090d 72%,#190b14)!important;border-color:#007ab788!important;box-shadow:0 12px 40px #000c,0 0 16px #ff2d9518!important}
+.orbit-page-close,.orbit-data-modal-close,.orbit-text-modal-close,.orb-completed-close,.todo-close{border-color:#ff2d95!important;color:#ff8fc5!important;box-shadow:0 0 10px #ff2d9528!important}
+.todo-fab,.todo-fab-symbol{background:linear-gradient(145deg,#111116,#09090d 65%,#1b0c16)!important;border-color:#ff2d95!important;box-shadow:inset 0 0 0 2px #ff2d9522,0 0 14px #ff2d9544!important}
+.todo-fab span,.todo-fab-label{background:#111116!important;border-color:#ff2d95!important;color:#ffd2e8!important}
+.orbit-focus-nav button,.orbit-focus-x,.orbit-focus-back-label{background:#111116!important;border-color:#ff2d9566!important;color:#f3f3f8!important}
+.orb-metric-tools button,.orbit-data-modal .orbit-data-table thead th{background:linear-gradient(100deg,#071c29,#007ab7 70%,#371126)!important;border-color:#ff2d9566!important}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#007ab7,#ff2d95)!important}
 </style>
 </body></html>
