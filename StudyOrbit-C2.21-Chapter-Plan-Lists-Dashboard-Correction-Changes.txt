@@ -1,0 +1,20 @@
+StudyOrbit C2.21 — Chapter Plan Lists & Dashboard Correction
+
+Base:
+- StudyOrbit C2.20-Dual-Class-Plan-Summary-Race-Backlog-Fix.zip.
+
+Changed:
+- index.html:
+  - Current Chapter, Backlog, and Revision chapter dropdowns now use the same full class-specific chapter list for each subject.
+  - Backlog now includes every chapter that is available in Current Chapter, including 11th new chapters and Race; 12th Race remains available as Race 12.
+  - The compact dashboard Backlog column now reads only ON Backlog drawer selections. Current Chapter selections are no longer merged into the dashboard Backlog column.
+  - Current Plan, Backlog, and Revision dashboard columns remain independent.
+  - Both 11th and 12th selections continue to appear together in the dashboard.
+  - Race display remains stage-based with class/subject tags, e.g. Race 3 (11th/Maths), Race 2 (12th/Phy), or a selected Revision Race stage (12th/OC).
+
+Preserved:
+- Existing storage keys, saved drawer selections, chapter/stage completion records, and backup format.
+- C2.19 Accuracy colour fix in studyorbit-features.js.
+- Dual-class dashboard rendering, existing calculations, graphs, layout, theme, and other app behavior.
+
+Deleted files: NONE.

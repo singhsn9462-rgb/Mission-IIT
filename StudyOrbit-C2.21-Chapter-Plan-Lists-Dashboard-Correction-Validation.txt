@@ -1,0 +1,15 @@
+StudyOrbit C2.21 — Validation
+
+Passed:
+- JavaScript syntax checks for every inline script in index.html.
+- JavaScript syntax checks for all project .js files.
+- Functional logic tests for identical Current Chapter and Backlog chapter options across every subject in both 11th and 12th.
+- Verified Backlog options include all Current Chapter options, including 11th RACE and 12th RACE 12.
+- Dashboard separation test: Backlog column contains only Backlog drawer selections and does not duplicate Current Chapter selections.
+- Dual-class dashboard test: 11th and 12th Current Plan selections display together.
+- Race label tests: selected stage + class/subject labels for 11th Maths, 12th Physics, and 12th Organic Chemistry Revision.
+- ZIP archive integrity test.
+
+Not performed:
+- Live GitHub Pages testing.
+- Installed Android PWA testing on the user's tablet.

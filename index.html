@@ -485,7 +485,7 @@ const CHAPTERS11=Object.fromEntries(Object.entries(CHAPTERS).map(([s,cs])=>[s,[.
 const ALL_CHAPTERS=Object.fromEntries(Object.keys(CHAPTERS11).map(s=>[s,[...CHAPTERS11[s],...(CHAPTERS12[s]||[])]]));
 let planClass='11th',qbClass='11th';
 const classChapters=(subject,which)=>which==='12th'?(CHAPTERS12[subject]||[]):(CHAPTERS11[subject]||[]);
-const classPlanChapters=(subject,drawer)=>drawer==='Backlog'&&planClass==='11th'?classChapters(subject,planClass).filter(c=>c!=='RACE'&&!(NEW_CHAPTERS[subject]||[]).includes(c)):classChapters(subject,planClass).filter(c=>c!=='RACE');
+const classPlanChapters=(subject,drawer)=>classChapters(subject,planClass);
 const RACE_COUNTS={'Maths':55,'Physics':69,'Physical Chemistry':30,'Organic Chemistry':25,'Inorganic Chemistry':22};
 const chapterLabel=(chapter)=>chapter==='RACE 12'?'Race':chapter;
 const raceCount=(subject,chapter='RACE')=>chapter==='RACE 12'?10:(RACE_COUNTS[subject]||0);
@@ -669,8 +669,7 @@ function renderSummary(){
 function renderPlanMiniSummary(){
  const groups=[
   {drawer:'Current Chapter',id:'orbitMiniCurrent',sources:['Current Chapter']},
-  // Backlog intentionally includes every active Current Plan selection as well.
-  {drawer:'Backlog',id:'orbitMiniBacklog',sources:['Current Chapter','Backlog']},
+  {drawer:'Backlog',id:'orbitMiniBacklog',sources:['Backlog']},
   {drawer:'Revision',id:'orbitMiniRevision',sources:['Revision']}
  ];
  const classes=['11th','12th'];
