@@ -1,0 +1,18 @@
+StudyOrbit C2.22 – Validation
+
+Base archive: C2.21
+
+Checks passed:
+- JavaScript syntax check: node --check studyorbit-features.js
+- Smart Study Diagnosis column headers and corresponding row-value order verified.
+- Read-only coach paragraph removed.
+- Confidence rule paragraph removed.
+- Complete Practice History explanatory sentence removed.
+- Complete Practice History has 13 matching headers and row values in the requested order,
+  with the existing Repeated metric retained separately from Unanswered.
+- Existing Accuracy colour/range logic remains present and unchanged.
+- ZIP integrity check passed.
+
+Not performed:
+- Live GitHub Pages deployment test.
+- Installed Android PWA runtime test.

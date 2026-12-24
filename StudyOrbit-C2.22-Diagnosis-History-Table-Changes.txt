@@ -1,0 +1,22 @@
+StudyOrbit C2.22 – Smart Study Diagnosis & Complete Practice History
+
+Base: User-provided StudyOrbit-C2.21-Chapter-Plan-Lists-Dashboard-Correction.zip
+
+Requested changes:
+1. Removed the explanatory Read-only coach paragraph and its visible date window from Smart Study Diagnosis & Next Actions.
+2. Removed the Confidence rule paragraph from Smart Study Diagnosis & Next Actions.
+3. Reordered Smart Study Diagnosis table columns to:
+   Subject, Topic / Chapter, Questions Taken, Accuracy, Attempting rate,
+   Avg time / Q, Question Answered, Correct, Practice days.
+4. Removed the explanatory sentence below Complete Practice History.
+5. Reordered Complete Practice History columns to:
+   Date, Exercise / PYQ, Taken, Repeated, Answered, Accuracy, Avg/Q,
+   Attempting rate, Correct, Wrong, Unanswered, Solving Time, Theory Time.
+
+Column clarification:
+The existing history table has a distinct Repeated metric (questions solved before)
+which is separate from Unanswered. It is retained immediately after Taken; the
+actual Unanswered metric remains after Wrong. This avoids duplicating the same
+Unanswered column or silently discarding the Repeated metric.
+
+No calculations, thresholds, stored data, storage keys, or unrelated UI were changed.
