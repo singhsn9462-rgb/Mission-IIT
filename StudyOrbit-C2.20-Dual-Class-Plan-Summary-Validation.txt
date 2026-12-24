@@ -1,0 +1,19 @@
+StudyOrbit C2.20 — Validation
+
+Passed:
+- Original uploaded ZIP integrity check.
+- JavaScript syntax checks for all inline script blocks in index.html.
+- JavaScript syntax checks for project .js source files.
+- Mini-summary scenario tests:
+  - 11th and 12th Current Plan selections appear together.
+  - Backlog includes all Current Plan entries and retains separately selected Backlog entries.
+  - Duplicate class/subject/chapter entries are suppressed in the merged Backlog list.
+  - Race entries show selected stage plus (class/subject) for Maths, Phy, PC, OC, and IOC label mapping.
+  - Race / RACE 12 chapter labels are not displayed in the mini-summary.
+  - Revision Race stages use the selected valid Revision stage.
+- Static check that renderDrawers() calls renderPlanMiniSummary(), covering existing class/chapter/stage/toggle redraw paths.
+- ZIP archive test after packaging.
+
+Not performed:
+- Live GitHub Pages testing.
+- Installed Android PWA testing on the user's tablet.

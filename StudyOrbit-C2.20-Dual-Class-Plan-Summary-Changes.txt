@@ -1,0 +1,22 @@
+StudyOrbit C2.20 — Dual-Class Plan Summary, Race Labels, and Backlog Sync
+
+Base:
+- User-provided StudyOrbit-C2.18-Mini-Plan-Live-Names-Fix.zip.
+
+Changed:
+- index.html:
+  - The compact dashboard now reads active drawer selections from both 11th and 12th class stores, regardless of which class is currently open in Chapter Plan.
+  - Current Plan lists only ON Current Chapter selections from both classes.
+  - Backlog includes all ON Current Chapter selections plus ON Backlog selections; duplicate class/subject/chapter entries are suppressed.
+  - For RACE / RACE 12 selections, the dashboard displays the selected stage instead of the generic Race chapter name, followed by the requested class/subject tag. Subject labels are Maths, Phy, PC, OC, and IOC.
+  - The dashboard remains connected to the existing render cycle, so class, chapter, stage, and ON/OFF changes refresh the summary immediately.
+- studyorbit-features.js:
+  - Carried forward the previously requested C2.19 Accuracy colour fix: saved Accuracy values receive their range colour without the 20-answered colour suppression. Smart Study Diagnosis sample-size logic and ranking logic remain unchanged.
+
+Preserved:
+- Existing storage keys and version.
+- Existing 11th/12th Chapter Plan data separation.
+- Existing chapter/stage selections and completion records.
+- Existing layout, dimensions, calculations, graphs, and other tracker features.
+
+Deleted files: NONE.

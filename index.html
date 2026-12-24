@@ -667,25 +667,48 @@ function renderSummary(){
  el('studyMetricsHint').textContent=`${records.length} recorded study day${records.length===1?'':'s'} · ${vacantEntries.length} recorded Vacant Time value${vacantEntries.length===1?'':'s'}`;
 }
 function renderPlanMiniSummary(){
- const groups=[['Current Chapter','orbitMiniCurrent'],['Backlog','orbitMiniBacklog'],['Revision','orbitMiniRevision']];
- const activeClass=planClass==='12th'?'12th':'11th';
- const classDrawers=state.drawersByClass?.[activeClass]||state.drawersBySubject||{};
- for(const [drawer,id] of groups){
-  const host=el(id);if(!host)continue;
+ const groups=[
+  {drawer:'Current Chapter',id:'orbitMiniCurrent',sources:['Current Chapter']},
+  // Backlog intentionally includes every active Current Plan selection as well.
+  {drawer:'Backlog',id:'orbitMiniBacklog',sources:['Current Chapter','Backlog']},
+  {drawer:'Revision',id:'orbitMiniRevision',sources:['Revision']}
+ ];
+ const classes=['11th','12th'];
+ const subjectShort={'Maths':'Maths','Physics':'Phy','Physical Chemistry':'PC','Organic Chemistry':'OC','Inorganic Chemistry':'IOC'};
+ for(const group of groups){
+  const host=el(group.id);if(!host)continue;
   host.textContent='';
-  let shown=0;
-  for(const subject of SUBJECTS){
-   if(subject==='TEST')continue;
-   const selected=classDrawers?.[subject]?.[drawer];
-   const chapter=typeof selected?.chapter==='string'?selected.chapter.trim():'';
-   if(!selected?.on||!chapter)continue;
+  const items=[];
+  const seen=new Set();
+  for(const className of classes){
+   const classDrawers=state.drawersByClass?.[className]||((className===planClass)?state.drawersBySubject:null)||{};
+   for(const subject of SUBJECTS){
+    if(subject==='TEST')continue;
+    for(const sourceDrawer of group.sources){
+     const selected=classDrawers?.[subject]?.[sourceDrawer];
+     const chapter=typeof selected?.chapter==='string'?selected.chapter.trim():'';
+     if(!selected?.on||!chapter)continue;
+     const key=className+'|'+subject+'|'+chapter;
+     if(seen.has(key))continue;
+     seen.add(key);
+     const isRace=chapter==='RACE'||chapter==='RACE 12';
+     let label=chapterLabel(chapter);
+     if(isRace){
+      const choices=stagesFor(subject,chapter,sourceDrawer);
+      const stage=choices.includes(selected.stage)?selected.stage:(choices[0]||selected.stage||'—');
+      label=String(stage)+' ('+className+'/'+(subjectShort[subject]||subject)+')';
+     }
+     items.push(label);
+    }
+   }
+  }
+  for(const label of items){
    const item=document.createElement('span');
    item.className='orbit-mini-chapter';
-   item.textContent=chapterLabel(chapter);
+   item.textContent=label;
    host.appendChild(item);
-   shown++;
   }
-  if(!shown)host.textContent='—';
+  if(!items.length)host.textContent='—';
  }
 }
 
