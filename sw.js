@@ -1,5 +1,5 @@
 /* StudyOrbit IIT C 2.25 — JEE countdowns and Analysis order. */
-const CACHE_NAME = 'studyorbit-tracker-c2251-fixed-jee-countdown-dates-v1';
+const CACHE_NAME = 'studyorbit-tracker-c2252-countdown-seconds-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
