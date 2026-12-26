@@ -384,7 +384,10 @@ button{background:linear-gradient(120deg,#171a22,#101116)!important;border-color
 <h1>StudyOrbit IIT</h1>
 <span class="orbit-model-label" aria-label="Model C 2.15">C 2.15</span><div class="orbit-architect-credit" aria-label="StudyOrbit IIT creator credit"><div>System Architect: <strong>SATYA SINGH</strong></div><div>Author Tag : <strong>singhsn9462</strong> , Age:<strong>16</strong></div><div>Developed by <strong>Passion</strong></div></div>
 </header>
-<section class="card" id="summary"><h2>📋🏷Summary dashboard<small class="summary-details-instruction">Tap on boxes for details</small></h2><div class="stats"><div class="stat"><span>Total Chapters</span><strong id="totalChapters">51</strong><small class="summary-tap-hint">🔍Tap to view</small></div><div class="stat"><span>Completed Chapters</span><strong id="completedCount">0</strong><small class="summary-tap-hint">🔍Tap to view</small></div><div class="stat"><span>Overall Progress</span><strong id="percent">0%</strong><small class="summary-tap-hint">🔍Tap to view</small></div></div><div class="bar"><div id="progressBar"></div></div><div class="small" id="distribution"></div><div class="stats" style="margin-top:14px"><div class="stat"><span>Avg. Study hr/Day</span><strong id="medianStudyHours">—</strong><small class="summary-tap-hint">🔍Tap to view</small></div><div class="stat"><span>Consistency Meter</span><strong id="consistencyPercent">—</strong><small class="summary-tap-hint">🔍Tap to view</small></div><div class="stat"><span>Avg. Vacant Time</span><strong id="vacantTimeAverage">—</strong><small class="summary-tap-hint">🔍Tap to view</small></div></div><div class="bar" aria-label="Consistency meter"><div id="consistencyBar" style="width:0%"></div></div><div class="small" id="studyMetricsHint">Log daily study time to start measuring consistency.</div></section>
+<section class="card" id="summary"><h2>📋🏷Summary dashboard<small class="summary-details-instruction">Tap on boxes for details</small></h2><div class="orbit-exam-countdowns" id="orbitExamCountdowns" aria-label="JEE 2028 exam countdowns">
+<div class="orbit-exam-countdown orbit-exam-main" data-exam-card="main"><div class="orbit-exam-info"><div class="orbit-exam-name">JEE MAIN <b>2028</b></div><div class="orbit-exam-target"><span>FIXED TARGET · 10 JAN 2028</span></div></div><div class="orbit-exam-time" aria-live="off"><span class="orbit-exam-unit"><strong id="orbitExamMainDays">---</strong><small>DAYS</small></span><i>:</i><span class="orbit-exam-unit"><strong id="orbitExamMainHours">--</strong><small>HRS</small></span><i>:</i><span class="orbit-exam-unit"><strong id="orbitExamMainMinutes">--</strong><small>MINS</small></span></div></div>
+<div class="orbit-exam-countdown orbit-exam-advanced" data-exam-card="advanced"><div class="orbit-exam-info"><div class="orbit-exam-name">JEE ADV <b>2028</b></div><div class="orbit-exam-target"><span>FIXED TARGET · 15 APR 2028</span></div></div><div class="orbit-exam-time" aria-live="off"><span class="orbit-exam-unit"><strong id="orbitExamAdvancedDays">---</strong><small>DAYS</small></span><i>:</i><span class="orbit-exam-unit"><strong id="orbitExamAdvancedHours">--</strong><small>HRS</small></span><i>:</i><span class="orbit-exam-unit"><strong id="orbitExamAdvancedMinutes">--</strong><small>MINS</small></span></div></div>
+</div><div class="stats"><div class="stat"><span>Total Chapters</span><strong id="totalChapters">51</strong><small class="summary-tap-hint">🔍Tap to view</small></div><div class="stat"><span>Completed Chapters</span><strong id="completedCount">0</strong><small class="summary-tap-hint">🔍Tap to view</small></div><div class="stat"><span>Overall Progress</span><strong id="percent">0%</strong><small class="summary-tap-hint">🔍Tap to view</small></div></div><div class="bar"><div id="progressBar"></div></div><div class="small" id="distribution"></div><div class="stats" style="margin-top:14px"><div class="stat"><span>Avg. Study hr/Day</span><strong id="medianStudyHours">—</strong><small class="summary-tap-hint">🔍Tap to view</small></div><div class="stat"><span>Consistency Meter</span><strong id="consistencyPercent">—</strong><small class="summary-tap-hint">🔍Tap to view</small></div><div class="stat"><span>Avg. Vacant Time</span><strong id="vacantTimeAverage">—</strong><small class="summary-tap-hint">🔍Tap to view</small></div></div><div class="bar" aria-label="Consistency meter"><div id="consistencyBar" style="width:0%"></div></div><div class="small" id="studyMetricsHint">Log daily study time to start measuring consistency.</div></section>
 <section class="orbit-mini-plan" id="orbitMiniPlan" aria-label="Selected plan chapters">
 <div class="orbit-mini-plan-grid">
 <div class="orbit-mini-plan-group"><span class="orbit-mini-plan-title">Current Plan</span><div class="orbit-mini-plan-list" id="orbitMiniCurrent">—</div></div>
@@ -881,7 +884,7 @@ if("serviceWorker" in navigator){
   }).catch(error=>console.error("StudyOrbit service worker registration failed:",error));
  });
 }
-</script><script src="./studyorbit-features.js?v=c224-monthly-performance"></script><script src="./studyorbit-todo.js?v=c23"></script><script>
+</script><script src="./studyorbit-features.js?v=c2251-fixed-jee-countdown-dates"></script><script src="./studyorbit-todo.js?v=c23"></script><script>
 (()=>{'use strict';
  const completedCard=document.querySelector('#summary .stat:has(#completedCount)');
  const totalCard=document.querySelector('#summary .stat:has(#totalChapters)');
@@ -1258,5 +1261,31 @@ input:focus,select:focus,textarea:focus{border-color:#ff2d95!important;box-shado
 .orbit-focus-nav button,.orbit-focus-x,.orbit-focus-back-label{background:#111116!important;border-color:#ff2d9566!important;color:#f3f3f8!important}
 .orb-metric-tools button,.orbit-data-modal .orbit-data-table thead th{background:linear-gradient(100deg,#071c29,#007ab7 70%,#371126)!important;border-color:#ff2d9566!important}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#007ab7,#ff2d95)!important}
+</style>
+
+<style id="orbit-exam-countdown-style">
+/* Compact twin JEE countdown strips directly below the Summary Dashboard heading. */
+#orbitExamCountdowns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 13px;}
+#orbitExamCountdowns .orbit-exam-countdown{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:66px;padding:8px 10px;border:1px solid;border-radius:12px;overflow:hidden;background:linear-gradient(112deg,rgba(10,18,26,.98),rgba(12,12,17,.97) 70%,rgba(19,10,17,.96));box-shadow:inset 0 1px rgba(255,255,255,.055),0 5px 15px rgba(0,0,0,.24);}
+#orbitExamCountdowns .orbit-exam-countdown:after{content:"";position:absolute;inset:0 auto 0 0;width:3px;opacity:.95;}
+#orbitExamCountdowns .orbit-exam-main{border-color:rgba(0,122,183,.62);box-shadow:inset 0 1px rgba(255,255,255,.055),0 0 14px rgba(0,122,183,.12),0 5px 15px rgba(0,0,0,.24);}
+#orbitExamCountdowns .orbit-exam-main:after{background:linear-gradient(180deg,#18bdf3,#007ab7);}
+#orbitExamCountdowns .orbit-exam-advanced{border-color:rgba(255,45,149,.62);box-shadow:inset 0 1px rgba(255,255,255,.055),0 0 14px rgba(255,45,149,.12),0 5px 15px rgba(0,0,0,.24);}
+#orbitExamCountdowns .orbit-exam-advanced:after{background:linear-gradient(180deg,#ff77b8,#ff2d95);}
+#orbitExamCountdowns .orbit-exam-info{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;}
+#orbitExamCountdowns .orbit-exam-name{font-size:11px;line-height:1.15;font-weight:900;letter-spacing:.75px;white-space:nowrap;color:#eaf7ff;}
+#orbitExamCountdowns .orbit-exam-main .orbit-exam-name b{color:#26bff2;}
+#orbitExamCountdowns .orbit-exam-advanced .orbit-exam-name b{color:#ff69ad;}
+#orbitExamCountdowns .orbit-exam-target{display:flex;align-items:center;gap:5px;min-width:0;font-size:8px;line-height:1;color:#9aa6b4;white-space:nowrap;}
+#orbitExamCountdowns .orbit-exam-target span{font-weight:800;letter-spacing:.45px;}
+#orbitExamCountdowns .orbit-exam-time{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-shrink:0;}
+#orbitExamCountdowns .orbit-exam-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:31px;gap:3px;}
+#orbitExamCountdowns .orbit-exam-unit strong{font-size:20px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.55px;color:#f3f7fc;text-shadow:0 0 10px rgba(255,255,255,.09);}
+#orbitExamCountdowns .orbit-exam-main .orbit-exam-unit:first-child strong{color:#41c9f5;}
+#orbitExamCountdowns .orbit-exam-advanced .orbit-exam-unit:first-child strong{color:#ff78b8;}
+#orbitExamCountdowns .orbit-exam-unit small{font-size:7px;line-height:1;font-weight:850;letter-spacing:.7px;color:#8795a6;}
+#orbitExamCountdowns .orbit-exam-time>i{font-style:normal;font-size:14px;font-weight:800;color:#627080;transform:translateY(-4px);}
+@media(max-width:600px){#orbitExamCountdowns{gap:6px;margin-bottom:11px;}#orbitExamCountdowns .orbit-exam-countdown{min-height:72px;padding:7px 7px;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;}#orbitExamCountdowns .orbit-exam-info{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;}#orbitExamCountdowns .orbit-exam-target span{display:none;}#orbitExamCountdowns .orbit-exam-name{font-size:9px;letter-spacing:.35px;}#orbitExamCountdowns .orbit-exam-target{gap:3px;font-size:7px;}#orbitExamCountdowns .orbit-exam-time{justify-content:center;gap:3px;}#orbitExamCountdowns .orbit-exam-unit{min-width:27px;}#orbitExamCountdowns .orbit-exam-unit strong{font-size:18px;}#orbitExamCountdowns .orbit-exam-unit small{font-size:6px;}}
+@media(max-width:360px){#orbitExamCountdowns .orbit-exam-name{font-size:8px;}#orbitExamCountdowns .orbit-exam-target span{display:none;}}
 </style>
 </body></html>
