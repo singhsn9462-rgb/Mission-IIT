@@ -1683,7 +1683,343 @@ body[data-subject]{--subject:#a34a91!important;--subject-rgb:163,74,145!importan
 .orbit-test-list-heading,.orbit-managing-note-label{ text-shadow:0 0 8px rgba(0,122,183,.18),0 0 8px rgba(255,45,149,.18)!important }
 
 
-/* HUMAN NEXT v2.35 — balanced three-tone glass finish (visual-only) */
+/* HUMAN NEXT C2.36 — restrained premium tricolour glass refinement.
+   Visual-only overrides: preserve structure, dimensions, interactions and all app logic. */
+:root{
+ --hn-black:#0a0a0a;
+ --hn-blue:#007ab7;
+ --hn-violet:#76558f;
+ --hn-rose:#ff2d95;
+ --hn-blue-glow:rgba(0,122,183,.16);
+ --hn-rose-glow:rgba(255,45,149,.15);
+ --hn-border:rgba(131,111,153,.52);
+ --hn-glass:
+   radial-gradient(118% 105% at 0% 0%,rgba(0,122,183,.15),transparent 58%),
+   radial-gradient(110% 105% at 52% 48%,rgba(118,85,143,.095),transparent 68%),
+   radial-gradient(118% 105% at 100% 100%,rgba(255,45,149,.13),transparent 58%),
+   linear-gradient(118deg,rgba(7,11,17,.95) 0%,rgba(9,10,16,.92) 52%,rgba(15,9,16,.95) 100%);
+ --hn-glass-soft:
+   radial-gradient(120% 100% at 0% 0%,rgba(0,122,183,.115),transparent 58%),
+   radial-gradient(110% 100% at 53% 50%,rgba(118,85,143,.075),transparent 68%),
+   radial-gradient(120% 100% at 100% 100%,rgba(255,45,149,.105),transparent 58%),
+   linear-gradient(118deg,rgba(8,12,18,.96),rgba(10,10,16,.94) 52%,rgba(16,10,17,.96));
+ --hn-glass-band:
+   linear-gradient(105deg,rgba(0,122,183,.34) 0%,rgba(50,88,125,.36) 25%,rgba(103,76,137,.36) 53%,rgba(159,66,125,.35) 78%,rgba(255,45,149,.31) 100%),
+   linear-gradient(180deg,rgba(255,255,255,.055),rgba(5,7,12,.22));
+ --hn-glass-line:linear-gradient(90deg,#007ab7 0%,#318bb5 24%,#76558f 51%,#b84c8b 77%,#ff2d95 100%);
+}
+
+html{color-scheme:dark!important;scrollbar-color:#76558f #0a0a0e!important}
+body{background-color:#08080b!important;color:#f1f4f8!important}
+/* Keep the existing background artwork, with a calmer black overlay and restrained corner reflections. */
+body:before{
+ background-image:linear-gradient(180deg,rgba(3,5,10,.82),rgba(3,5,10,.88)),
+   radial-gradient(ellipse 76% 52% at 0% 8%,rgba(0,122,183,.13),transparent 72%),
+   radial-gradient(ellipse 76% 52% at 100% 92%,rgba(255,45,149,.12),transparent 72%),
+   url("./studyorbit-background.png")!important;
+ background-size:cover,cover,cover,cover!important;
+ background-position:center,left top,right bottom,center 38%!important;
+}
+
+/* Dark glass surfaces: Jet Black remains dominant; blue, violet and rose appear as reflections. */
+.hero,.card,.qb-card,#summary,.orbit-section,.accordion-section,.orb-chapter-intelligence,
+.orbit-analysis-category,.orb-test-select-drawer,.orb-test-home-option,.orbit-focus-nav,
+.drawer,#drawers .drawer,.orbit-drawer,.orbit-test-analysis-drawer,.orbit-test-analysis-categories,
+.orb-test-panel,.orbit-content,.orbit-inside,.drawerbody,
+.orbit-panel,.orbit-card,.orb-card,.dashboard-card,.summary-card,.orbit-page,.orbit-modal-card,
+.orbit-data-modal-card,.orbit-text-modal-card,.todo-panel,.todo-history-drawer,
+.orbit-record-card,.chapter-card,.stage-card,.orbit-focus-nav{
+ background:var(--hn-glass)!important;
+ background-blend-mode:screen,screen,screen,normal!important;
+ border-color:var(--hn-border)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.58),
+   0 0 11px var(--hn-blue-glow),0 0 12px var(--hn-rose-glow),
+   inset 0 1px 0 rgba(255,255,255,.075),
+   inset 1px 0 0 rgba(0,122,183,.085),inset -1px 0 0 rgba(255,45,149,.085)!important;
+ backdrop-filter:blur(13px) saturate(114%)!important;
+ -webkit-backdrop-filter:blur(13px) saturate(114%)!important;
+ color:#f0f3f8!important;
+}
+main:not(.orbit-focus-mode)>section.card.accordion-section,
+main:not(.orbit-focus-mode)>section.card.orbit-section,
+main:not(.orbit-focus-mode)>section.card.orbit-section#orbRevisionSection,
+main:not(.orbit-focus-mode)>section.card.orbit-section#orbTestingSection,
+main:not(.orbit-focus-mode)>section.card.orbit-section#orbAnalysisSection{
+ background:var(--hn-glass)!important;
+ background-blend-mode:screen,screen,screen,normal!important;
+ border-color:var(--hn-border)!important;
+ border-top-color:rgba(126,113,157,.68)!important;
+ box-shadow:0 8px 23px rgba(0,0,0,.60),0 0 11px var(--hn-blue-glow),0 0 11px var(--hn-rose-glow),
+   inset 0 1px rgba(255,255,255,.075),inset 1px 0 rgba(0,122,183,.08),inset -1px 0 rgba(255,45,149,.08)!important;
+}
+.hero{border-color:rgba(139,91,143,.58)!important;box-shadow:0 12px 30px rgba(0,0,0,.64),0 0 13px var(--hn-blue-glow),0 0 14px var(--hn-rose-glow),inset 0 1px rgba(255,255,255,.08)!important}
+.hero:after{color:#f18cbd!important;text-shadow:0 0 8px rgba(255,45,149,.32),0 0 8px rgba(0,122,183,.24)!important}
+.hero h1{background:var(--hn-glass-line)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;text-shadow:none!important}
+.orbit-architect-credit{border-color:rgba(132,111,153,.66)!important;background:var(--hn-glass-soft)!important;box-shadow:0 0 8px var(--hn-blue-glow),0 0 9px var(--hn-rose-glow),inset 0 0 13px rgba(255,255,255,.035)!important}
+.orbit-architect-credit strong{color:#f0eaf2!important;text-shadow:0 0 6px rgba(255,45,149,.18)!important}
+.orbit-model-label{color:#a9d9eb!important;text-shadow:0 0 6px rgba(0,122,183,.20)!important}
+
+/* Section headings, drawers and table headers use a soft continuous three-colour band. */
+.drawerhead,.orbit-drawer>summary,.orbit-analysis-category>summary,.stage-menu>summary,
+.orb-chapter-intelligence>h2,.orb-intel-pyq>summary,
+main:not(.orbit-focus-mode)>section.card.accordion-section>h2,
+main:not(.orbit-focus-mode)>section.card.accordion-section>.qb-title-row,
+main:not(.orbit-focus-mode)>section.card.orbit-section>h2,
+main.orbit-focus-mode>section.orbit-focused>.orbit-focus-heading-row,
+main.orbit-focus-mode>section.orbit-focused>.qb-title-row,
+main.orbit-focus-mode>section.orbit-focused>.orbit-focus-heading-row>.qb-title-row,
+.orbit-section-heading,.orbit-section-title,.orbit-page-heading,.orbit-focus-heading,
+.orb-test-panel>h3,.orbit-table thead,table thead,.orbit-table-heading,
+.orbit-test-list-heading,.orbit-show-marking,.orbit-know-more,
+.orbit-subject-instruction,.orbit-lock .note,.orb-daily-table thead,.orb-qb-table thead,
+.orbit-test-list-heading,.orbit-managing-note-label,
+.orbit-focus-heading-row>.qb-title-row{
+ background:var(--hn-glass-band)!important;
+ background-image:var(--hn-glass-band)!important;
+ background-blend-mode:normal,screen!important;
+ border-color:rgba(137,112,157,.54)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.085),
+   0 0 8px rgba(0,122,183,.105),0 0 9px rgba(255,45,149,.095)!important;
+}
+.drawerhead h3,.orbit-drawer>summary,.orbit-analysis-category>summary,.stage-menu>summary,
+main:not(.orbit-focus-mode)>section.card.accordion-section>h2,
+main:not(.orbit-focus-mode)>section.card.accordion-section>.qb-title-row>h2,
+main:not(.orbit-focus-mode)>section.card.orbit-section>h2,
+main.orbit-focus-mode>section.orbit-focused>.orbit-focus-heading-row h2,
+.orb-chapter-intelligence>h2,.orbit-section-heading,.orbit-section-title,
+.orbit-page-heading,.orbit-focus-heading,.orb-test-panel>h3{
+ color:#f0f3f8!important;
+ text-shadow:0 1px 5px rgba(0,0,0,.48),0 0 5px rgba(0,122,183,.13),0 0 5px rgba(255,45,149,.12)!important;
+}
+.drawerhead,.orbit-section-heading,.orbit-section-title,.orbit-page-heading,.orbit-focus-heading{border-radius:inherit}
+.drawerbody,.drawerbody.off,.orbit-inside,.orbit-content,.orbit-analysis-category>.orbit-inside{
+ background:var(--hn-glass-soft)!important;background-blend-mode:screen,screen,screen,normal!important;
+ border-color:rgba(119,105,145,.40)!important;
+}
+.drawer[data-drawer="Backlog"],.drawer[data-drawer="Revision"],
+.drawer[data-drawer="Backlog"] .drawerbody,.drawer[data-drawer="Revision"] .drawerbody{
+ background:var(--hn-glass)!important;border-color:var(--hn-border)!important;
+ box-shadow:0 0 9px var(--hn-blue-glow),0 0 9px var(--hn-rose-glow),inset 0 1px rgba(255,255,255,.06)!important;
+}
+.drawer[data-drawer="Backlog"] .drawerhead,.drawer[data-drawer="Revision"] .drawerhead{
+ background:linear-gradient(105deg,rgba(0,122,183,.26),rgba(76,62,112,.28) 52%,rgba(255,45,149,.24))!important;
+}
+.orbit-section>h2:after,.accordion-section>h2:after,.accordion-section>.qb-title-row:after,
+.orbit-drawer>summary:before{color:#ed8fbe!important;text-shadow:0 0 6px rgba(0,122,183,.24),0 0 7px rgba(255,45,149,.30)!important}
+
+/* Summary tiles, progress meters and small status panels. */
+#summary{border-color:var(--hn-border)!important;border-top-color:rgba(131,92,149,.70)!important}
+#summary .stat,.stat,.orb-intel-card,.todo-stats>div,.orbit-mini-plan{
+ background:var(--hn-glass-soft)!important;background-blend-mode:screen,screen,screen,normal!important;
+ border-color:rgba(124,108,150,.48)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 14px rgba(0,0,0,.40),0 0 7px rgba(0,122,183,.08),0 0 7px rgba(255,45,149,.075)!important;
+}
+#summary .stat:nth-child(even),.stat:nth-child(even){box-shadow:inset 0 1px rgba(255,255,255,.06),0 5px 14px rgba(0,0,0,.40),0 0 7px rgba(255,45,149,.09)!important}
+#summary .stat span,.stat span,.small,.section-label,.orb-intel-card span{color:#aebdcb!important}
+#summary .stat strong,.stat strong,.orb-intel-card strong{color:#f2f5f9!important;text-shadow:0 0 5px rgba(0,122,183,.12),0 0 5px rgba(255,45,149,.10)!important}
+#summary .summary-tap-hint{color:#dc9cbe!important}
+.bar{background:linear-gradient(90deg,#10151d,#151018)!important;border:1px solid rgba(124,106,145,.48)!important;box-shadow:inset 0 1px rgba(255,255,255,.06)!important}
+.bar>div{background:var(--hn-glass-line)!important;box-shadow:0 0 7px rgba(0,122,183,.30),0 0 8px rgba(255,45,149,.24)!important}
+.orbit-mini-plan-title{color:#e5e0eb!important;text-shadow:0 0 5px rgba(118,85,143,.20)!important}
+.orbit-mini-plan-list{color:#e5eaf0!important}
+
+/* Inputs and fields retain a clean black surface; colour appears mainly at the edge and focus state. */
+.grid>.field,.field,.check,.orbit-check,.orbit-lock,.orb-intel-controls .field,
+#orbLeaveSection .orb-leave-row,#orbLeaveSection .orb-leave-settings,#orbLeaveSettings,
+.orbit-page-scroll .orbit-check,.stage-menu,.stage-options,.stage-option{
+ background:var(--hn-glass-soft)!important;background-blend-mode:screen,screen,screen,normal!important;
+ border-color:rgba(119,105,145,.42)!important;color:#edf1f6!important;
+}
+.field label,.field>label,.check label,.orbit-form-table th,.orbit-form-table th label,
+.orbit-data-table thead th,.orb-intel-controls label{color:#d4dce6!important;text-shadow:none!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea,.text-input,.orbit-text-open,.todo-add input,
+#orbLeaveSection .orb-leave-row>input,#orbLeaveSection .orb-leave-row>select{
+ background:linear-gradient(110deg,rgba(0,122,183,.055),rgba(8,11,17,.96) 42%,rgba(118,85,143,.055) 60%,rgba(255,45,149,.05))!important;
+ color:#f1f4f8!important;border-color:rgba(116,111,143,.58)!important;
+ box-shadow:inset 0 1px 2px rgba(255,255,255,.035),inset 0 -1px rgba(0,0,0,.25)!important;
+}
+input::placeholder,textarea::placeholder{color:#8997a7!important;opacity:1!important}
+input:focus,select:focus,textarea:focus,.orbit-text-open:focus{
+ border-color:rgba(145,108,166,.82)!important;
+ box-shadow:0 0 0 1px rgba(0,122,183,.15),0 0 9px rgba(0,122,183,.16),0 0 10px rgba(255,45,149,.14)!important;outline:none!important;
+}
+select option{background:#10131b!important;color:#f1f4f8!important}
+input[type="checkbox"],input[type="radio"],.check input,.orbit-check input{accent-color:#b85a9a!important}
+input[type="range"]{accent-color:#9d5794!important}
+input[type="color"]{background:#10131a!important;border-color:rgba(132,109,151,.58)!important}
+input:disabled,select:disabled,textarea:disabled,button:disabled{background:rgba(18,20,27,.92)!important;color:#7f8996!important;border-color:#343342!important;opacity:.62!important}
+.orbit-unit-input{background:var(--hn-glass-soft)!important;background-blend-mode:screen,screen,screen,normal!important;border-color:rgba(128,106,151,.55)!important;box-shadow:inset 0 1px rgba(255,255,255,.055),0 0 6px rgba(0,122,183,.09),0 0 6px rgba(255,45,149,.08)!important}
+.orbit-unit-input:focus-within{border-color:rgba(164,104,157,.80)!important;box-shadow:0 0 0 1px rgba(0,122,183,.15),0 0 9px rgba(255,45,149,.14)!important}
+.orbit-unit-suffix{color:#c9bfd0!important;text-shadow:none!important}
+.orbit-form-table output,.orbit-outof-values,.orbit-study-summary-strip,.orbit-graph-summary-strip{color:#e6edf4!important}
+
+/* Controls are neutral glass by default; restrained tricolour glow appears on hover/selection. */
+button,.button,.pill,.orb-intel-tag,.orbit-range-modes button,.orbit-legend-item,
+.orbit-graph-tools button,.orbit-graph-controls button,.orbit-point-choice,.orbit-marking-option,
+.orbit-focus-nav button,.orbit-focus-x,.orbit-focus-back-label,.orbit-record button,
+.todo-add button,.todo-undo,.todo-actions button{
+ background:linear-gradient(110deg,rgba(0,122,183,.10),rgba(14,14,21,.94) 42%,rgba(118,85,143,.10) 63%,rgba(255,45,149,.09))!important;
+ border-color:rgba(126,108,149,.54)!important;color:#edf2f7!important;
+ box-shadow:0 2px 8px rgba(0,0,0,.32),0 0 5px rgba(0,122,183,.07),0 0 5px rgba(255,45,149,.065)!important;
+}
+button:hover,.button:hover,.pill:hover,button:focus-visible{
+ border-color:rgba(166,108,158,.78)!important;
+ box-shadow:0 0 0 1px rgba(0,122,183,.13),0 0 9px rgba(0,122,183,.14),0 0 10px rgba(255,45,149,.13)!important;
+}
+button.primary,#orbQBSave,.orb-leave-submit,.orbit-page-footer button,.orbit-readings-footer button,
+.orb-metric-tools button,.orbit-test-back,#orbTestingSection .orb-test-back{
+ background:linear-gradient(105deg,rgba(0,122,183,.58),rgba(63,54,104,.86) 52%,rgba(173,54,120,.72)),rgba(9,11,17,.96)!important;
+ border-color:rgba(146,128,167,.70)!important;color:#fff!important;
+ box-shadow:0 0 8px rgba(0,122,183,.17),0 0 9px rgba(255,45,149,.15),inset 0 1px rgba(255,255,255,.11)!important;
+}
+button.danger,.todo-delete{background:linear-gradient(110deg,rgba(33,15,25,.96),rgba(63,18,39,.94))!important;border-color:rgba(177,70,119,.50)!important;color:#f2c2d7!important}
+button.selected,button.active,.selected,.active,[aria-pressed="true"],[aria-selected="true"]{
+ border-color:rgba(173,100,161,.76)!important;color:#f7e5f0!important;
+ box-shadow:0 0 6px rgba(0,122,183,.12),0 0 8px rgba(255,45,149,.14)!important;
+}
+.pill,.orb-intel-tag{background:var(--hn-glass-soft)!important;color:#e7dce9!important;border-color:rgba(136,105,148,.48)!important}
+.note,pre,.orbit-managing-note{background:var(--hn-glass-soft)!important;background-blend-mode:screen,screen,screen,normal!important;color:#d0dbe5!important;border-color:rgba(119,105,145,.42)!important}
+.status{color:#8fe0cd!important}
+a{color:#a9d7e9!important}a:hover{color:#efa1c7!important}
+:focus-visible{outline:1px solid rgba(155,119,169,.75)!important;outline-offset:2px!important}
+
+/* Tables: subdued row tint and one clear tri-colour header; numeric/data text stays readable. */
+table,.orbit-data-table,.orb-intel-overview-table,.orb-qb-record-table{color:#e9eff5!important;border-color:rgba(111,103,132,.45)!important}
+thead th,table th,.orbit-data-table th,.orbit-form-table thead th,
+.orbit-daily-entry-table thead th,.orbit-daily-entry-table .orbit-daily-total-row th,
+.orbit-daily-entry-table .orbit-daily-total-row td,.orb-intel-overview-table th,.orb-qb-record-table th{
+ background:var(--hn-glass-band)!important;background-image:var(--hn-glass-band)!important;background-blend-mode:normal,screen!important;
+ color:#f0f3f7!important;border-color:rgba(132,108,150,.48)!important;
+ text-shadow:0 1px 4px rgba(0,0,0,.42)!important;
+}
+tbody td,.orbit-data-table td,.orbit-form-table td,.orb-intel-overview-table td,.orb-qb-record-table td{
+ color:#e5ebf1!important;border-color:rgba(105,101,128,.30)!important;
+}
+tbody tr:nth-child(even),.orbit-data-table tbody tr:nth-child(even),.orb-intel-overview-table tbody tr:nth-child(even),.orb-qb-record-table tbody tr:nth-child(even){
+ background:linear-gradient(100deg,rgba(0,122,183,.045),rgba(118,85,143,.035) 52%,rgba(255,45,149,.04))!important;
+}
+tbody tr:nth-child(odd),.orbit-data-table tbody tr:nth-child(odd),.orb-intel-overview-table tbody tr:nth-child(odd),.orb-qb-record-table tbody tr:nth-child(odd){
+ background:rgba(8,10,15,.34)!important;
+}
+tbody tr:hover,.orbit-data-table tbody tr:hover,.orb-intel-overview-table tbody tr:hover,.orb-qb-record-table tbody tr:hover{
+ background:linear-gradient(100deg,rgba(0,122,183,.12),rgba(87,63,111,.12) 52%,rgba(255,45,149,.11))!important;
+}
+.orbit-data-table tr.orbit-overall-row td,.orbit-data-table tr.orbit-overall-row td.orbit-overall-cell{
+ background:linear-gradient(100deg,rgba(0,122,183,.14),rgba(92,64,117,.14) 52%,rgba(255,45,149,.13))!important;
+ color:#f3f4f8!important;border-top-color:rgba(142,105,154,.55)!important;
+}
+.orbit-table-scroll,.orbit-form-table-scroll,.orbit-graph-scroll,.orbit-page-table{scrollbar-color:#80527f #0d1118!important}
+
+/* Charts and dialogs keep the same quiet glass reflections without recolouring data series. */
+.orbit-graph,.orbit-test-analysis-drawer .orbit-graph,.orbit-metric-chart-scroll{
+ background:var(--hn-glass)!important;background-blend-mode:screen,screen,screen,normal!important;border-color:var(--hn-border)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.06),0 7px 18px rgba(0,0,0,.48),0 0 8px var(--hn-blue-glow),0 0 8px var(--hn-rose-glow)!important;
+}
+.orbit-graph-title,.orbit-axis-label,.orbit-graph-tools,.orbit-legend,.orbit-graph-controls{color:#dce5ee!important}
+.orbit-graph-tools button,.orbit-graph-controls button,.orbit-range-modes button,.orbit-range-modes .selected,
+.orbit-range-modes button.selected,.orbit-graph-controls .selected{background:var(--hn-glass-soft)!important;border-color:rgba(126,108,149,.50)!important;color:#edf2f7!important}
+.orbit-point-tip,.orbit-readings-popup,.orbit-point-chooser{
+ background:var(--hn-glass)!important;background-blend-mode:screen,screen,screen,normal!important;border-color:rgba(137,106,151,.58)!important;color:#edf2f7!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.64),0 0 9px var(--hn-blue-glow),0 0 9px var(--hn-rose-glow)!important;
+}
+.orbit-readings-head,.orbit-point-chooser-head{color:#d9deeb!important}
+.orbit-readings-close,.orbit-point-chooser-close{background:var(--hn-glass-soft)!important;border-color:rgba(143,106,154,.60)!important;color:#e9b0ce!important}
+.orbit-readings-footer{border-top-color:rgba(131,106,150,.48)!important}
+.orbit-marking-swatch{box-shadow:0 0 5px rgba(0,122,183,.15),0 0 5px rgba(255,45,149,.14)!important}
+.orbit-study-summary-strip .orbit-data-table th,.orbit-graph-summary-strip .orbit-data-table th,.orbit-data-modal .orbit-data-table thead th{background:var(--hn-glass-band)!important;background-image:var(--hn-glass-band)!important}
+
+/* Nested intelligence cards, tags and information callouts. */
+.orb-intel-card,.orb-intel-pyq,.orb-intel-tag,.orb-intel-signal,.orb-intel-detail,
+.orb-intel-major-heading,.orb-intel-detail-heading,.orb-intel-controls{
+ background:var(--hn-glass-soft)!important;background-blend-mode:screen,screen,screen,normal!important;
+ border-color:rgba(122,105,146,.46)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.045),0 3px 12px rgba(0,0,0,.30)!important;
+}
+.orb-intel-table-caption,.orb-intel-major-heading,.orb-intel-detail-heading h3{color:#e2e5ed!important;text-shadow:none!important}
+.orb-intel-chapter-button{color:#c7e0eb!important;text-shadow:none!important}
+.orb-intel-chapter-button:hover{color:#f0a4ca!important}
+.orb-intel-subject-heading,.orb-intel-detail h4{color:#e7b0d0!important;text-shadow:0 0 5px rgba(255,45,149,.14)!important}
+.orb-intel-detail{border-top-color:rgba(126,103,147,.46)!important}
+.orb-intel-card span,.orb-intel-detail-heading p{color:#b8c6d2!important}
+.orb-intel-card strong{color:#f0f3f7!important}
+.orb-intel-signal{background:linear-gradient(100deg,rgba(0,122,183,.08),rgba(20,16,26,.56) 58%,rgba(255,45,149,.075))!important;border-left-color:#805889!important}
+.orb-intel-signal strong{color:#e2d8e9!important}.orb-intel-signal p{color:#c9d4df!important}
+.orb-intel-pyq>summary{background:linear-gradient(100deg,rgba(0,122,183,.22),rgba(75,58,107,.24) 54%,rgba(255,45,149,.20))!important;color:#edf0f5!important}
+.orb-intel-tag{background:var(--hn-glass-soft)!important;border-color:rgba(132,104,150,.49)!important;color:#e6dbe8!important}
+.orb-intel-good{color:#4ade80!important}.orb-intel-mid{color:#facc15!important}.orb-intel-orange{color:#fb923c!important}.orb-intel-low{color:#fb7185!important}.orb-intel-neutral{color:#aab7c8!important}
+
+/* Modal surfaces, navigation drawers, To-Do and helper panels. */
+.orbit-page-modal,.orbit-data-modal,.orbit-text-modal{background:rgba(2,3,8,.90)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+.orbit-page-panel,.orbit-data-modal-card,.orbit-text-modal-card,.orb-completed-panel,.orb-metric-panel,
+.orb-test-select-modal .orbit-page-panel,.todo-panel{
+ background:var(--hn-glass)!important;background-blend-mode:screen,screen,screen,normal!important;border-color:rgba(135,105,151,.55)!important;color:#edf1f6!important;
+ box-shadow:0 12px 36px rgba(0,0,0,.70),0 0 11px var(--hn-blue-glow),0 0 11px var(--hn-rose-glow),inset 0 1px rgba(255,255,255,.06)!important;
+}
+.orbit-page-panel h3,.orbit-data-modal-card h3,.orbit-text-modal-card h3,.orb-completed-panel h3,.orb-metric-panel h3{color:#e8eaf1!important;text-shadow:none!important}
+.orbit-page-close,.orbit-data-modal-close,.orbit-text-modal-close,.orb-completed-close,.todo-close{
+ background:var(--hn-glass-soft)!important;border-color:rgba(148,107,157,.62)!important;color:#f0b5d2!important;
+ box-shadow:0 0 7px rgba(0,122,183,.13),0 0 8px rgba(255,45,149,.13)!important;
+}
+.orbit-page-scroll .orbit-check{background:var(--hn-glass-soft)!important;border-color:rgba(126,105,145,.42)!important}
+.orbit-page-footer{border-top-color:rgba(126,105,145,.46)!important}
+.orbit-text-modal-card textarea{background:linear-gradient(105deg,rgba(0,122,183,.06),#0a0f16 50%,rgba(255,45,149,.06))!important;border-color:rgba(126,111,146,.56)!important;color:#f1f4f8!important}
+.orbit-data-modal-close:hover,.orbit-page-close:hover,.orb-completed-close:hover{border-color:rgba(179,116,164,.78)!important;box-shadow:0 0 9px rgba(0,122,183,.17),0 0 10px rgba(255,45,149,.16)!important}
+.orb-test-home-option{background:var(--hn-glass-soft)!important;border-color:rgba(128,108,149,.52)!important;color:#edf2f7!important}
+.orb-test-home-option strong,.orb-test-panel>h3,.orb-test-select-drawer h3{color:#d9e8ee!important;text-shadow:none!important}
+.orb-test-home-option span{color:#b8c5d1!important}
+.orb-test-select-drawer{background:var(--hn-glass)!important;background-blend-mode:screen,screen,screen,normal!important;border-color:var(--hn-border)!important}
+.orbit-check{background:var(--hn-glass-soft)!important;color:#e8edf3!important}
+.orb-completed-backdrop{background:rgba(2,3,8,.88)!important}
+.orb-completed-scroll h4{color:#e4b2cf!important}.orb-completed-scroll li{color:#e5ebf1!important}
+.orb-metric-tools{color:#cdd8e2!important}
+.orb-metric-tools button{background:var(--hn-glass-band)!important;border-color:rgba(130,108,151,.55)!important;color:#f5f6f8!important}
+.orb-metric-chart svg text{fill:#dce5ee!important}.orb-metric-chart svg line{stroke:#8b7799!important;stroke-opacity:.30!important}
+.orb-metric-empty,.orb-metric-summary{color:#c1ccd7!important}
+.todo-overlay{background:rgba(0,0,0,.86)!important;backdrop-filter:blur(8px)!important}
+.todo-fab,.todo-fab-symbol{background:var(--hn-glass)!important;border-color:rgba(145,104,157,.65)!important;color:#edf2f7!important;box-shadow:inset 0 0 0 1px rgba(0,122,183,.15),0 0 8px rgba(0,122,183,.16),0 0 9px rgba(255,45,149,.15)!important}
+.todo-fab:before,.todo-fab-symbol:after{border-color:rgba(255,45,149,.48)!important}
+.todo-fab span,.todo-fab-label{background:linear-gradient(105deg,rgba(0,122,183,.22),#11131a 48%,rgba(255,45,149,.20))!important;border-color:rgba(145,104,157,.60)!important;color:#f1e5ee!important;text-shadow:0 0 5px rgba(255,45,149,.18)!important}
+.todo-panel:before{border-color:rgba(255,45,149,.32)!important;box-shadow:inset 0 0 0 1px rgba(0,122,183,.16)!important}
+.todo-panel:after{opacity:.13!important}
+.todo-heading,.todo-scroll-content h3,.todo-history-drawer summary{color:#e9edf3!important;text-decoration-color:rgba(255,45,149,.55)!important;text-shadow:0 0 5px rgba(0,122,183,.12),0 0 5px rgba(255,45,149,.12)!important}
+.todo-add button,.todo-undo,.todo-actions button{background:var(--hn-glass-soft)!important;border-color:rgba(128,108,149,.50)!important}
+.todo-task{border-bottom-color:rgba(117,103,140,.36)!important;color:#e6edf3!important}
+.todo-task-text{color:#e9eef4!important}.todo-done{color:#63e6c1!important}.todo-skip{color:#e99abd!important}
+.todo-history-drawer{border-top-color:rgba(139,101,151,.52)!important}.todo-history-row{border-bottom-color:rgba(117,103,140,.34)!important;color:#d3dfe8!important}
+.todo-empty{color:#abb9c6!important}
+.orbit-focus-nav{background:var(--hn-glass)!important;background-blend-mode:screen,screen,screen,normal!important;border-color:rgba(132,106,151,.54)!important}
+.orbit-focus-nav button,.orbit-focus-x,.orbit-focus-back-label{background:var(--hn-glass-soft)!important;border-color:rgba(129,108,150,.52)!important;color:#eaf0f5!important}
+#orbLeaveSection .orb-leave-row:nth-child(odd){background:var(--hn-glass-soft)!important}
+#orbLeaveSection .orb-leave-row:focus-within{border-color:rgba(160,108,157,.70)!important;box-shadow:0 0 7px rgba(0,122,183,.13),0 0 7px rgba(255,45,149,.13)!important}
+.orbit-record{background:transparent!important;border-bottom-color:rgba(116,104,137,.34)!important;color:#e0e8ef!important}
+.orbit-managing-note,.orbit-managing-note-label{color:#c8d5df!important}.orbit-managing-note-red{color:#e8a0c4!important}
+.motivation-toast{background:var(--hn-glass)!important;background-blend-mode:screen,screen,screen,normal!important;border-color:rgba(135,104,151,.56)!important;color:#edf2f7!important;box-shadow:0 0 8px var(--hn-blue-glow),0 0 8px var(--hn-rose-glow)!important}
+.photo-credit,.photo-credit a{color:#b1c4d1!important}
+.premium-word[data-tone="gold"],.premium-word[data-tone="cyan"]{color:#a8dce9!important;text-shadow:0 0 5px rgba(0,122,183,.20)!important}
+.premium-word[data-tone="violet"],.premium-word[data-tone="rose"]{color:#e7a0c6!important;text-shadow:0 0 5px rgba(255,45,149,.16)!important}
+.premium-word[data-tone="mint"]{color:#a7dfe5!important}
+#orbitExamCountdowns .orbit-exam-countdown{background:var(--hn-glass)!important;background-blend-mode:screen,screen,screen,normal!important;border-color:rgba(132,107,151,.54)!important;box-shadow:inset 0 1px rgba(255,255,255,.065),0 0 8px var(--hn-blue-glow),0 0 8px var(--hn-rose-glow),0 5px 15px rgba(0,0,0,.38)!important}
+#orbitExamCountdowns .orbit-exam-countdown:after{background:var(--hn-glass-line)!important;opacity:.82!important}
+#orbitExamCountdowns .orbit-exam-main,#orbitExamCountdowns .orbit-exam-advanced{border-color:rgba(132,107,151,.54)!important}
+#orbitExamCountdowns .orbit-exam-main .orbit-exam-name b,#orbitExamCountdowns .orbit-exam-advanced .orbit-exam-name b,
+#orbitExamCountdowns .orbit-exam-main .orbit-exam-unit:first-child strong,#orbitExamCountdowns .orbit-exam-advanced .orbit-exam-unit:first-child strong{color:#eeeaf2!important;text-shadow:0 0 5px rgba(0,122,183,.16),0 0 5px rgba(255,45,149,.14)!important}
+
+/* Keep the original brand palette and progress indicators; avoid neon saturation on every element. */
+:root{--gold:#9a578f!important;--gold-soft:rgba(154,87,143,.24)!important;--jewel-cyan:#63bfdc!important;--jewel-violet:#8c659e!important;--jewel-rose:#e978ad!important;--jewel-mint:#91cfd7!important}
+body[data-subject]{--subject:#8e5b92!important;--subject-rgb:142,91,146!important}
+#progressBar{background:var(--hn-glass-line)!important;box-shadow:0 0 7px rgba(0,122,183,.24),0 0 8px rgba(255,45,149,.20)!important}
+.orbit-subject-instruction,.orbit-lock .note{background:linear-gradient(105deg,rgba(0,122,183,.11),rgba(40,31,53,.48) 54%,rgba(255,45,149,.10))!important;border-color:rgba(126,106,148,.46)!important;color:#dfe5ec!important;box-shadow:inset 0 1px rgba(255,255,255,.045),0 0 6px rgba(0,122,183,.07),0 0 6px rgba(255,45,149,.065)!important}
+.orbit-test-list-heading,.orbit-show-marking,.orbit-know-more{background:var(--hn-glass-band)!important;background-image:var(--hn-glass-band)!important;border-color:rgba(137,112,157,.54)!important;color:#edf0f5!important;box-shadow:0 0 7px rgba(0,122,183,.09),0 0 7px rgba(255,45,149,.085)!important}
+.stage-caret,.current-tag{color:#d8a0c4!important;text-shadow:0 0 5px rgba(0,122,183,.14),0 0 5px rgba(255,45,149,.15)!important}
+.stage-option:hover,.stage-option.selected{background:linear-gradient(100deg,rgba(0,122,183,.12),rgba(74,53,82,.13),rgba(255,45,149,.11))!important}
+.orbit-test-list-heading{border-left-color:#93618f!important}
+.orbit-intel-legend,.orbit-legend{color:#d4dfe8!important}
+.orbit-focus-heading-row>#orbitBackHome .orbit-focus-x,.orbit-page-close,.orbit-data-modal-close,.orbit-text-modal-close,.orb-completed-close{
+ background:linear-gradient(120deg,rgba(0,122,183,.30),rgba(48,44,70,.88) 52%,rgba(169,52,117,.32)),rgba(10,11,17,.96)!important;
+ border-color:rgba(149,113,161,.62)!important;box-shadow:0 0 8px rgba(0,122,183,.16),0 0 8px rgba(255,45,149,.14)!important;
+}
+.orbit-focus-heading-row>#orbitBackHome .orbit-focus-back-label{color:#e5d7e4!important;text-shadow:0 0 5px rgba(0,122,183,.14),0 0 5px rgba(255,45,149,.13)!important}
+.orbit-test-list-heading,.orbit-managing-note-label{text-shadow:none!important}
 :root{
  --hn-black:#0a0a0a;
  --hn-blue:#007ab7;
