@@ -357,3 +357,11 @@ body.orbit-page-modal-open{overflow:hidden!important}
 .orb-intel-controls .field label{font-size:11px!important;line-height:1.2;margin:0 0 4px!important}
 .orb-intel-controls .field select{min-width:0;width:100%;min-height:34px;padding:5px 7px;font-size:12px}
 @media(max-width:420px){.orb-intel-controls{grid-template-columns:minmax(82px,.62fr) minmax(0,1.38fr)!important;gap:6px!important}}
+
+/* C2.31: keep time units visible beside numeric values, including after typing. */
+.orbit-unit-input{display:flex;align-items:center;box-sizing:border-box;width:100%;min-width:0;min-height:40px;overflow:hidden;border:1px solid #3b3d49;border-radius:8px;background:#101116;color:#f5f7fb}
+.orbit-unit-input:focus-within{border-color:#007ab7;box-shadow:0 0 0 2px #007ab733}
+.orbit-unit-input input{display:block!important;flex:1 1 0!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:38px!important;margin:0!important;padding:9px 8px!important;border:0!important;border-radius:0!important;background:transparent!important;color:inherit!important;box-shadow:none!important;outline:none!important}
+.orbit-unit-input input:focus{border:0!important;box-shadow:none!important;outline:none!important}
+.orbit-unit-suffix{flex:0 0 auto;padding:0 10px 0 4px;color:#aeb8ca;font-size:12px;font-weight:800;white-space:nowrap;pointer-events:none}
+.orbit-daily-entry-table .orbit-unit-input{min-height:38px}

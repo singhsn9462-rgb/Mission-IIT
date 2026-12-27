@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C 2.27 — IQB selection memory and multi-session practice entries. */
-const CACHE_NAME = 'studyorbit-tracker-c229-daily-study-minutes-total-hours-v1';
+/* StudyOrbit IIT C 2.31 — persistent time units and hours-based practice history. */
+const CACHE_NAME = 'studyorbit-tracker-c231-time-units-hours-history-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c229-daily-study-minutes-total-hours',
-  './studyorbit-features.css?v=c224-human-next-neon-theme',
+  './studyorbit-features.js?v=c231-time-units-hours-history',
+  './studyorbit-features.css?v=c231-time-units-hours-history',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];
