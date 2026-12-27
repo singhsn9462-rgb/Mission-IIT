@@ -1,5 +1,5 @@
 /* StudyOrbit IIT C 2.27 — IQB selection memory and multi-session practice entries. */
-const CACHE_NAME = 'studyorbit-tracker-c227-iqb-selection-multisession-v1';
+const CACHE_NAME = 'studyorbit-tracker-c228-iqb-session-memory-aggregation-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
