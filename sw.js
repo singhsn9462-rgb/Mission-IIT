@@ -1,14 +1,14 @@
-/* StudyOrbit IIT C 2.25 — JEE countdowns and Analysis order. */
-const CACHE_NAME = 'studyorbit-tracker-c226-iqb-selection-multisession-v1';
+/* StudyOrbit IIT C 2.27 — IQB selection memory and multi-session practice entries. */
+const CACHE_NAME = 'studyorbit-tracker-c227-iqb-selection-multisession-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c226-iqb-selection-multisession',
-  './studyorbit-features.css?v=c215-chapter-intelligence-graphs',
+  './studyorbit-features.js?v=c227-iqb-selection-multisession',
+  './studyorbit-features.css?v=c224-human-next-neon-theme',
   './studyorbit-todo.js?v=c23',
-  './studyorbit-todo.css?v=c23'
+  './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];
 
 self.addEventListener('install', event => {
