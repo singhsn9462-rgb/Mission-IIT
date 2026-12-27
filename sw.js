@@ -1,5 +1,5 @@
-/* StudyOrbit IIT C 2.32 — uniform top-level section panels. */
-const CACHE_NAME = 'studyorbit-tracker-c232-uniform-section-panels-v1';
+/* StudyOrbit IIT C 2.33 — HUMAN NEXT tricolour glass theme. */
+const CACHE_NAME = 'studyorbit-tracker-c233-human-next-tricolor-glass-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
