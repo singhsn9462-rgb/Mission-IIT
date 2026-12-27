@@ -1,5 +1,5 @@
-/* StudyOrbit IIT C 2.31 — persistent time units and hours-based practice history. */
-const CACHE_NAME = 'studyorbit-tracker-c231-time-units-hours-history-v1';
+/* StudyOrbit IIT C 2.32 — uniform top-level section panels. */
+const CACHE_NAME = 'studyorbit-tracker-c232-uniform-section-panels-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
