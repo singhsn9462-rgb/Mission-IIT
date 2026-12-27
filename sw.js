@@ -1,5 +1,5 @@
-/* StudyOrbit IIT C 2.33 — HUMAN NEXT tricolour glass theme. */
-const CACHE_NAME = 'studyorbit-tracker-c233-human-next-tricolor-glass-v1';
+/* StudyOrbit IIT C 2.34 — refined HUMAN NEXT glass theme. */
+const CACHE_NAME = 'studyorbit-tracker-c234-human-next-glass-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',

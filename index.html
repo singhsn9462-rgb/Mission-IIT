@@ -1358,24 +1358,25 @@ input:focus,select:focus,textarea:focus{border-color:#ff2d95!important;box-shado
 
 
 <style id="human-next-tricolor-glass-finish">
-/* HUMAN NEXT C2.33 — shared Jet Black / Cerulean / Neon Rose glass finish.
+/* HUMAN NEXT C2.34 — refined translucent Jet Black / Cerulean / Neon Rose glass finish.
    Paint-only layer: does not alter layout, sizing, markup, data, events or calculations. */
 :root{
   --hn-jet:#0a0a0a;
   --hn-blue:#007ab7;
   --hn-rose:#ff2d95;
-  --hn-blue-glow:rgba(0,122,183,.22);
-  --hn-rose-glow:rgba(255,45,149,.20);
-  --hn-glass:radial-gradient(135% 155% at 0% 0%,rgba(0,122,183,.24),transparent 47%),radial-gradient(135% 155% at 100% 100%,rgba(255,45,149,.22),transparent 49%),linear-gradient(128deg,#111821 0%,#0a0a0e 51%,#180c16 100%);
-  --hn-glass-soft:linear-gradient(108deg,rgba(0,122,183,.17) 0%,rgba(0,122,183,.07) 32%,rgba(91,34,83,.12) 66%,rgba(255,45,149,.17) 100%),linear-gradient(145deg,#11151c,#0b0b10 56%,#160d15);
-  --hn-glass-band:linear-gradient(105deg,#075477 0%,#007ab7 30%,#442449 64%,#a51d62 100%);
-  --hn-glass-line:linear-gradient(90deg,#007ab7 0%,#32b8e9 34%,#74336f 67%,#ff2d95 100%);
-  --hn-border:rgba(137,105,151,.48);
+  --hn-blue-glow:rgba(0,122,183,.27);
+  --hn-rose-glow:rgba(255,45,149,.25);
+  /* Every glass surface stays translucent so the blue / violet / rose reflections remain visible. */
+  --hn-glass:radial-gradient(ellipse 96% 150% at 0% 0%,rgba(0,122,183,.25),transparent 58%),radial-gradient(ellipse 96% 150% at 100% 100%,rgba(255,45,149,.24),transparent 58%),linear-gradient(118deg,rgba(8,20,30,.88) 0%,rgba(10,10,15,.77) 48%,rgba(28,10,24,.88) 100%);
+  --hn-glass-soft:radial-gradient(140% 150% at 0% 0%,rgba(0,122,183,.17),transparent 56%),radial-gradient(140% 150% at 100% 100%,rgba(255,45,149,.18),transparent 57%),linear-gradient(115deg,rgba(10,21,31,.79) 0%,rgba(13,13,20,.73) 50%,rgba(30,12,27,.79) 100%);
+  --hn-glass-band:linear-gradient(105deg,rgba(0,122,183,.90) 0%,rgba(29,127,176,.88) 22%,rgba(83,70,139,.89) 49%,rgba(172,54,128,.89) 76%,rgba(255,45,149,.90) 100%);
+  --hn-glass-line:linear-gradient(90deg,#007ab7 0%,#22a9d6 22%,#6a548e 50%,#ba438b 77%,#ff2d95 100%);
+  --hn-border:rgba(158,108,165,.61);
 }
 html{color-scheme:dark!important;scrollbar-color:#9b347d #0a0a0e!important}
 body{background-color:#08080b!important;color:#f3f6fb!important}
 body:before{
-  background-image:linear-gradient(180deg,rgba(3,4,9,.84),rgba(3,4,9,.91)),radial-gradient(ellipse 78% 55% at 0% 8%,rgba(0,122,183,.15),transparent 72%),radial-gradient(ellipse 78% 55% at 100% 88%,rgba(255,45,149,.13),transparent 72%),url("./studyorbit-background.png")!important;
+  background-image:linear-gradient(180deg,rgba(3,4,9,.79),rgba(3,4,9,.86)),radial-gradient(ellipse 78% 55% at 0% 8%,rgba(0,122,183,.19),transparent 72%),radial-gradient(ellipse 78% 55% at 100% 88%,rgba(255,45,149,.17),transparent 72%),url("./studyorbit-background.png")!important;
   background-size:cover,cover,cover,cover!important;
   background-position:center, left top, right bottom, center 38%!important;
 }
@@ -1389,7 +1390,8 @@ body:before{
 .orb-test-panel,.orb-test-select-drawer,.orbit-content,.orbit-inside,.drawerbody{
   background:var(--hn-glass)!important;
   border-color:var(--hn-border)!important;
-  box-shadow:0 10px 28px rgba(0,0,0,.58),0 0 15px var(--hn-blue-glow),0 0 16px var(--hn-rose-glow),inset 0 1px rgba(255,255,255,.075)!important;
+  background-blend-mode:screen,screen,normal!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.58),0 0 17px var(--hn-blue-glow),0 0 18px var(--hn-rose-glow),inset 1px 0 rgba(0,122,183,.15),inset -1px 0 rgba(255,45,149,.15),inset 0 1px rgba(255,255,255,.09)!important;
   color:#f0f5fb!important;
 }
 main:not(.orbit-focus-mode)>section.card.accordion-section,
@@ -1400,7 +1402,8 @@ main:not(.orbit-focus-mode)>section.card.orbit-section#orbAnalysisSection{
   background:var(--hn-glass)!important;
   border-color:var(--hn-border)!important;
   border-top-color:rgba(111,105,157,.78)!important;
-  box-shadow:0 7px 22px rgba(0,0,0,.62),0 0 14px var(--hn-blue-glow),0 0 14px var(--hn-rose-glow),inset 0 1px rgba(255,255,255,.08)!important;
+  background-blend-mode:screen,screen,normal!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.62),0 0 16px var(--hn-blue-glow),0 0 16px var(--hn-rose-glow),inset 1px 0 rgba(0,122,183,.15),inset -1px 0 rgba(255,45,149,.15),inset 0 1px rgba(255,255,255,.09)!important;
 }
 .card:nth-of-type(odd),.card:nth-of-type(even),.orbit-section:nth-of-type(odd),.orbit-section:nth-of-type(even),
 .accordion-section:nth-of-type(odd),.accordion-section:nth-of-type(even){border-top-color:rgba(135,83,145,.72)!important}
@@ -1421,9 +1424,10 @@ main.orbit-focus-mode>section.orbit-focused>.orbit-focus-heading-row,
 main.orbit-focus-mode>section.orbit-focused>.qb-title-row,
 main.orbit-focus-mode>section.orbit-focused>.orbit-focus-heading-row>.qb-title-row{
   background:var(--hn-glass-band)!important;
-  background-image:linear-gradient(105deg,rgba(0,122,183,.45) 0%,rgba(0,122,183,.22) 30%,rgba(91,34,83,.34) 65%,rgba(255,45,149,.48) 100%),linear-gradient(135deg,#101721,#100d15)!important;
-  border-color:rgba(135,105,157,.65)!important;
-  box-shadow:inset 0 1px rgba(255,255,255,.12),0 0 12px rgba(0,122,183,.12),0 0 13px rgba(255,45,149,.13)!important;
+  background-image:linear-gradient(105deg,rgba(0,122,183,.72) 0%,rgba(29,127,176,.70) 22%,rgba(83,70,139,.73) 49%,rgba(172,54,128,.73) 76%,rgba(255,45,149,.74) 100%),linear-gradient(135deg,rgba(11,18,26,.78),rgba(14,10,18,.78))!important;
+  background-blend-mode:screen,normal!important;
+  border-color:rgba(154,110,167,.74)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.16),inset 1px 0 rgba(0,122,183,.2),inset -1px 0 rgba(255,45,149,.2),0 0 14px rgba(0,122,183,.17),0 0 15px rgba(255,45,149,.17)!important;
 }
 .drawerhead h3,.orbit-drawer>summary,.orbit-analysis-category>summary,.stage-menu>summary,
 main:not(.orbit-focus-mode)>section.card.accordion-section>h2,
@@ -1465,7 +1469,7 @@ main.orbit-focus-mode>section.orbit-focused>.orbit-focus-heading-row h2,
 #summary .summary-tap-hint{color:#ff9aca!important}
 .bar{background:linear-gradient(90deg,#101c27,#17101a)!important;border:1px solid rgba(130,102,151,.55)!important;box-shadow:inset 0 1px rgba(255,255,255,.07)!important}
 .bar>div{background:var(--hn-glass-line)!important;box-shadow:0 0 8px rgba(0,122,183,.52),0 0 12px rgba(255,45,149,.40)!important}
-.orbit-mini-plan-title{color:#b9eaff!important}.orbit-mini-plan-list{color:#e9edf5!important}
+.orbit-mini-plan-title{color:#e5d9eb!important;text-shadow:0 0 7px rgba(0,122,183,.24),0 0 8px rgba(255,45,149,.22)!important}.orbit-mini-plan-list{color:#e9edf5!important}
 
 /* Fields, unit inputs, selectors, check rows and stage pickers. */
 .grid>.field,.field,.check,.orbit-check,.orbit-lock,.orb-intel-controls .field,
@@ -1474,7 +1478,7 @@ main.orbit-focus-mode>section.orbit-focused>.orbit-focus-heading-row h2,
   background:var(--hn-glass-soft)!important;border-color:rgba(125,102,150,.48)!important;color:#edf3fa!important;
 }
 .field label,.field>label,.check label,.orbit-form-table th,.orbit-form-table th label,
-.orbit-data-table thead th,.orb-intel-controls label{color:#d6eaff!important;text-shadow:0 0 7px rgba(0,122,183,.16),0 0 7px rgba(255,45,149,.12)!important}
+.orbit-data-table thead th,.orb-intel-controls label{color:#e6e0ed!important;text-shadow:0 0 7px rgba(0,122,183,.17),0 0 8px rgba(255,45,149,.17)!important}
 input:not([type=checkbox]):not([type=radio]),select,textarea,.text-input,.orbit-text-open,.todo-add input,
 #orbLeaveSection .orb-leave-row>input,#orbLeaveSection .orb-leave-row>select{
   background:linear-gradient(105deg,rgba(0,122,183,.12),#0b0f16 42%,rgba(91,34,83,.11) 72%,rgba(255,45,149,.12))!important;
@@ -1529,7 +1533,7 @@ table,.orbit-data-table,.orb-intel-overview-table,.orb-qb-record-table{color:#ed
 thead th,table th,.orbit-data-table th,.orbit-form-table thead th,
 .orbit-daily-entry-table thead th,.orbit-daily-entry-table .orbit-daily-total-row th,
 .orbit-daily-entry-table .orbit-daily-total-row td,.orb-intel-overview-table th,.orb-qb-record-table th{
-  background:linear-gradient(100deg,#075477 0%,#007ab7 30%,#442449 65%,#a51d62 100%)!important;
+  background:var(--hn-glass-band)!important;
   color:#f7f9ff!important;border-color:rgba(166,112,165,.58)!important;
   text-shadow:0 1px 5px rgba(0,0,0,.48),0 0 8px rgba(255,255,255,.10)!important;
 }
@@ -1567,14 +1571,14 @@ tbody tr:hover,.orbit-data-table tbody tr:hover,.orb-intel-overview-table tbody 
 .orbit-readings-close,.orbit-point-chooser-close{background:var(--hn-glass-soft)!important;border-color:#c04b98!important;color:#ff9aca!important}
 .orbit-readings-footer{border-top-color:rgba(159,100,157,.58)!important}
 .orbit-marking-swatch{box-shadow:0 0 7px rgba(0,122,183,.22),0 0 7px rgba(255,45,149,.20)!important}
-.orbit-study-summary-strip .orbit-data-table th,.orbit-graph-summary-strip .orbit-data-table th,.orbit-data-modal .orbit-data-table thead th{background:linear-gradient(100deg,#075477 0%,#007ab7 30%,#442449 65%,#a51d62 100%)!important}
+.orbit-study-summary-strip .orbit-data-table th,.orbit-graph-summary-strip .orbit-data-table th,.orbit-data-modal .orbit-data-table thead th{background:var(--hn-glass-band)!important}
 
 /* Chapter Performance Intelligence and nested practice-history details. */
 .orb-chapter-intelligence{background:var(--hn-glass)!important;border-color:var(--hn-border)!important}
 .orb-chapter-intelligence>h2{background:linear-gradient(105deg,rgba(0,122,183,.42),rgba(0,122,183,.20) 31%,rgba(80,31,79,.30) 66%,rgba(255,45,149,.4))!important;color:#f5f8ff!important;border-color:rgba(139,99,157,.62)!important}
 .orb-intel-controls .field select{background:linear-gradient(105deg,rgba(0,122,183,.12),#0b0f16 48%,rgba(255,45,149,.12))!important;color:#f4f7fb!important;border-color:rgba(128,112,151,.62)!important}
-.orb-intel-table-caption,.orb-intel-major-heading,.orb-intel-detail-heading h3{color:#cdeeff!important;text-shadow:0 0 8px rgba(0,122,183,.20),0 0 8px rgba(255,45,149,.17)!important}
-.orb-intel-chapter-button{color:#a9e5ff!important}.orb-intel-chapter-button:hover{color:#ff9aca!important}
+.orb-intel-table-caption,.orb-intel-major-heading,.orb-intel-detail-heading h3{color:#e5dff0!important;text-shadow:0 0 8px rgba(0,122,183,.22),0 0 9px rgba(255,45,149,.2)!important}
+.orb-intel-chapter-button{color:#d6e8f2!important;text-shadow:0 0 7px rgba(0,122,183,.19),0 0 7px rgba(255,45,149,.12)!important}.orb-intel-chapter-button:hover{color:#ff9aca!important}
 .orb-intel-subject-heading,.orb-intel-detail h4{color:#ffacd1!important;text-shadow:0 0 8px rgba(255,45,149,.20)!important}
 .orb-intel-detail{border-top-color:rgba(142,101,155,.58)!important}
 .orb-intel-card{background:var(--hn-glass-soft)!important;border-color:rgba(127,105,153,.56)!important}
