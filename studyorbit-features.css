@@ -365,3 +365,18 @@ body.orbit-page-modal-open{overflow:hidden!important}
 .orbit-unit-input input:focus{border:0!important;box-shadow:none!important;outline:none!important}
 .orbit-unit-suffix{flex:0 0 auto;padding:0 10px 0 4px;color:#aeb8ca;font-size:12px;font-weight:800;white-space:nowrap;pointer-events:none}
 .orbit-daily-entry-table .orbit-unit-input{min-height:38px}
+
+/* C2.37 — repeated-question picker, compact chapter list, stronger premium neon accents. */
+.orb-repeat-modal{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#03050bd9;backdrop-filter:blur(7px);padding:12px}
+.orb-repeat-dialog{width:min(94vw,520px);max-height:78vh;overflow:auto;border:1px solid #007ab7aa;border-radius:16px;background:linear-gradient(145deg,#0b1520,#111018 65%,#1a0c18);padding:14px;box-shadow:0 0 18px #007ab744,0 0 26px #ff2d9522,inset 0 0 14px #007ab711}
+.orb-repeat-dialog h3{margin:0 0 5px;color:#eaf8ff;text-shadow:0 0 10px #007ab766}.orb-repeat-dialog p{font-size:12px;color:#b8c7dc;margin:0 0 10px}
+.orb-repeat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.orb-repeat-grid button{padding:7px 2px;font-size:11px;border:1px solid #3d536b;border-radius:7px;background:#0c111a;color:#cbd8e9}
+.orb-repeat-grid button.selected{border-color:#ff2d95;background:linear-gradient(130deg,#007ab744,#6c2a7a66,#ff2d9544);color:#fff;box-shadow:0 0 8px #007ab766,0 0 10px #ff2d9544}
+.orb-intel-repeated{display:flex;flex-direction:column;gap:5px;padding:7px 9px;margin:5px 0 8px;border:1px solid #007ab755;border-radius:9px;background:#080d14}
+.orb-intel-repeat-row{display:flex;align-items:flex-start;gap:8px;font-size:11px;line-height:1.5}.orb-intel-repeat-row strong{flex:0 0 34%;color:#81dfff}.orb-intel-repeat-row span{color:#e6edf8}
+.orb-intel-repeat-q{display:inline-flex;align-items:center;gap:2px;color:#ff8fc5!important}.orb-intel-repeated.editing .orb-intel-repeat-q{border:1px solid #ff2d9566;border-radius:5px;padding:1px 3px}
+.orb-intel-repeat-remove{border:0!important;background:transparent!important;color:#ff2d95!important;font-weight:900;font-size:12px;padding:0 2px!important;box-shadow:0 0 5px #ff2d9555}
+.orb-chapter-intelligence{box-shadow:0 0 18px #007ab722,0 0 14px #ff2d9512!important}
+.orb-chapter-intelligence>h2{text-shadow:0 0 14px #007ab766,0 0 12px #ff2d9533!important}
+.orb-intel-chapter-button{text-shadow:0 0 9px #007ab755!important}
