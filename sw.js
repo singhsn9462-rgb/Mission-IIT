@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C 2.37.1 — reattempt intelligence and CPI corrections. */
-const CACHE_NAME = 'studyorbit-tracker-c2371-reattempt-intelligence-v1';
+/* StudyOrbit IIT C 2.34 — refined HUMAN NEXT glass theme. */
+const CACHE_NAME = 'studyorbit-tracker-c236-human-next-professional-glass-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c237-reattempt-intelligence',
-  './studyorbit-features.css?v=c237-reattempt-intelligence',
+  './studyorbit-features.js?v=c231-time-units-hours-history',
+  './studyorbit-features.css?v=c231-time-units-hours-history',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];
