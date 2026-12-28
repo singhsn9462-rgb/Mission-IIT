@@ -336,7 +336,7 @@ body .motivation-toast,body .note,body .status,body pre{font-weight:400!importan
 /* StudyOrbit IIT brand assets */
 .studyorbit-logo{display:block;width:min(140px,42vw);height:auto;max-height:150px;margin:0 auto 12px;object-fit:contain;position:relative;z-index:1}
 body:before{background-image:linear-gradient(180deg,rgba(4,9,20,.70),rgba(5,12,25,.82)),url("./studyorbit-background.png");background-size:cover;background-position:center;background-repeat:no-repeat}
-</style><link rel="stylesheet" href="./studyorbit-features.css?v=c231-time-units-hours-history"><link rel="stylesheet" href="./studyorbit-todo.css?v=c224-human-next-neon-theme"><style id="orbit-architect-credit-style">
+</style><link rel="stylesheet" href="./studyorbit-features.css?v=c237-graph-legend-fix"><link rel="stylesheet" href="./studyorbit-todo.css?v=c224-human-next-neon-theme"><style id="orbit-architect-credit-style">
 .orbit-architect-credit{position:relative;z-index:2;box-sizing:border-box;width:fit-content;max-width:100%;margin:13px auto 1px;padding:10px 17px;text-align:center;border:2px solid #f8c75b;border-radius:11px;background:rgba(6,15,34,.55);box-shadow:0 0 5px #ffcf64,0 0 14px #ffc24a88,inset 0 0 8px #e5b44b22;color:#d7ecf4;font-size:clamp(11px,2.7vw,14px);line-height:1.6;overflow-wrap:anywhere}.orbit-model-label{position:absolute;top:5px;right:5px;z-index:4;font-size:9px;line-height:1;color:#d7c9a3;opacity:.82;white-space:nowrap;pointer-events:none}.hero{position:relative}
 .orbit-architect-credit strong{font-weight:850!important;color:#e0f6ff!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
 </style><style>
@@ -951,7 +951,7 @@ if("serviceWorker" in navigator){
   }).catch(error=>console.error("StudyOrbit service worker registration failed:",error));
  });
 }
-</script><script src="./studyorbit-features.js?v=c231-time-units-hours-history"></script><script src="./studyorbit-todo.js?v=c23"></script><script>
+</script><script src="./studyorbit-features.js?v=c237-repeat-table-scope"></script><script src="./studyorbit-todo.js?v=c23"></script><script>
 (()=>{'use strict';
  const completedCard=document.querySelector('#summary .stat:has(#completedCount)');
  const totalCard=document.querySelector('#summary .stat:has(#totalChapters)');
@@ -2079,6 +2079,14 @@ hr,.orbit-divider,.orbit-page-footer{border-color:rgba(116,66,143,.44)!important
 a,.orbit-link{ text-decoration-color:rgba(255,45,149,.65)!important}
 :focus-visible{outline-color:#a96ac0!important;box-shadow:0 0 0 2px rgba(0,122,183,.20),0 0 0 4px rgba(255,45,149,.16)!important}
 
+
+/* C2.37: restore the stronger HUMAN NEXT brand colours and readable graph legends. */
+.hero h1{background:linear-gradient(90deg,#f6fbff 2%,#66d7ff 36%,#8c63b5 68%,#ff55aa 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;text-shadow:none!important}
+.orbit-architect-credit{border-color:rgba(0,122,183,.88)!important;background:linear-gradient(110deg,rgba(0,122,183,.20),rgba(116,66,143,.24) 50%,rgba(255,45,149,.20)),rgba(8,10,16,.92)!important;box-shadow:0 0 7px rgba(0,122,183,.30),0 0 13px rgba(255,45,149,.28),inset 0 0 12px rgba(255,255,255,.045)!important;color:#e5f4ff!important}
+.orbit-architect-credit strong{color:#ff8ac5!important;text-shadow:0 0 7px rgba(255,45,149,.34)!important}
+.orbit-legend-item{display:inline-flex!important;align-items:center!important;gap:6px!important;padding:0!important;min-height:24px!important;background:transparent!important;border:0!important;color:var(--legend-color)!important;box-shadow:none!important;text-shadow:none!important}
+.orbit-legend-dot{display:inline-block!important;width:8px!important;height:8px!important;flex:0 0 8px!important;border-radius:50%!important;background:var(--legend-color)!important}
+.orbit-legend-label{color:var(--legend-color)!important}
 </style>
 
 </body></html>
