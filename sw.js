@@ -1,12 +1,12 @@
 /* StudyOrbit IIT C 2.34 — refined HUMAN NEXT glass theme. */
-const CACHE_NAME = 'studyorbit-tracker-c237-retry-table-legend-brand-fix-v1';
+const CACHE_NAME = 'studyorbit-tracker-c239-cpi-repeated-question-list-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c237-repeat-table-scope',
-  './studyorbit-features.css?v=c237-graph-legend-fix',
+  './studyorbit-features.js?v=c239-cpi-repeated-question-list',
+  './studyorbit-features.css?v=c239-cpi-repeated-question-list',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];
