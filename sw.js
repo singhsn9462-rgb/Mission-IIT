@@ -1,11 +1,11 @@
-/* StudyOrbit IIT C 2.34 — refined HUMAN NEXT glass theme. */
-const CACHE_NAME = 'studyorbit-tracker-c240-repeat-question-selection-polish-v1';
+/* StudyOrbit IIT C 2.45 — section-scoped graph cleanup and consistent CPI axis ticks. */
+const CACHE_NAME = 'studyorbit-tracker-c245-scoped-performance-even-cpi-axis-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c240-repeat-question-selection-polish',
+  './studyorbit-features.js?v=c245-scoped-performance-even-cpi-axis',
   './studyorbit-features.css?v=c240-repeat-question-selection-polish',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
