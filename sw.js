@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C 2.50 — compact CPI exercise comparison table. */
-const CACHE_NAME = 'studyorbit-tracker-c250-cpi-table-compact-v1';
+/* StudyOrbit IIT C 2.51 — IQB automatic Answered and CPI table adjustment. */
+const CACHE_NAME = 'studyorbit-tracker-c251-iqb-auto-answered-cpi-tune-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c250-cpi-table-compact',
-  './studyorbit-features.css?v=c250-cpi-table-compact',
+  './studyorbit-features.js?v=c251-iqb-auto-answered-cpi-tune',
+  './studyorbit-features.css?v=c251-iqb-auto-answered-cpi-tune',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];

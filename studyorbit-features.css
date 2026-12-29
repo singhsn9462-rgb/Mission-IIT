@@ -406,11 +406,11 @@ body.orbit-page-modal-open{overflow:hidden!important}
 .orb-intel-wrong-label{color:#f7d36d}
 .orb-intel-wrong-id{display:inline-flex;align-items:center;justify-content:center;min-width:27px;padding:3px 6px;border:1px solid rgba(250,204,21,.60);border-radius:6px;background:rgba(250,204,21,.14);color:#ffec9c;font-size:10px;font-weight:800;line-height:1.2}
 
-/* C2.50 — compact Exercise / Stage comparison table. Scoped to CPI only. */
+/* C2.50/C2.51 — compact CPI Exercise / Stage comparison table; slight zoom-in and smaller headings. */
 .orb-intel-exercise-scroll{margin-top:7px;margin-bottom:14px;-webkit-overflow-scrolling:touch}
-.orb-intel-exercise-table{zoom:.93;min-width:730px;width:100%;table-layout:fixed;font-size:11px}
+.orb-intel-exercise-table{zoom:.96;min-width:730px;width:100%;table-layout:fixed;font-size:11px}
 .orb-intel-exercise-table th,.orb-intel-exercise-table td{padding:6px 5px;text-align:center;vertical-align:middle;line-height:1.2}
-.orb-intel-exercise-table thead th{white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;font-size:10.5px;line-height:1.12}
+.orb-intel-exercise-table thead th{white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;font-size:9.5px;line-height:1.12}
 .orb-intel-exercise-table thead th span{display:block}
 .orb-intel-exercise-table tbody td{white-space:nowrap;font-size:10.5px}
 .orb-intel-exercise-table th:first-child,.orb-intel-exercise-table td:first-child{width:115px;text-align:left}

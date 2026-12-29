@@ -1,0 +1,12 @@
+StudyOrbit IIT C2.51 — Changed Files
+Base: StudyOrbit-C2.50-CPI-Table-Compact.zip.
+
+Changed:
+- studyorbit-features.js — removed the manual Question Answered field; reordered the IQB inputs to Practice Date, Questions Taken, Reattempt/Repeated Questions, Unanswered Questions, Wrong Questions, Total Solving Time, Theory Reading Time. Answered is now calculated as Questions Taken minus the selected/legacy Unanswered count and stored in the existing answered property so downstream calculations continue receiving the same field. Updated edit loading and input clearing for the removed control.
+- studyorbit-features.css — CPI comparison table zoom adjusted from 0.93 to 0.96, and CPI header font reduced from 10.5px to 9.5px.
+- index.html — cache-busting asset query updated to C2.51.
+- sw.js — service-worker cache name and cached asset query updated to C2.51.
+- StudyOrbit-C2.51-Changed-Files.txt — this change record.
+- StudyOrbit-C2.51-Validation.txt — validation record.
+
+Deleted: None.

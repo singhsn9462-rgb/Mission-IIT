@@ -1,0 +1,19 @@
+StudyOrbit IIT C2.51 — Validation Notes
+
+Verified by static checks:
+- The IQB form no longer renders or references the manual orbQBAnswered input.
+- Field sequence is Practice Date, Questions Taken, Reattempt/Repeated Questions, Unanswered Questions, Wrong Questions, Total Solving Time (minutes), Theory Reading Time (minutes).
+- On save, answered is derived as solved - unansweredSelected; the value is still written to entry.answered, preserving the existing downstream data contract for qbCounts, accuracy, attempting rate, CPI, analysis summaries, and My Entries.
+- Wrong count validation still requires Wrong <= derived Answered and prevents overlap with Unanswered IDs.
+- Existing-record edit loading reconstructs the saved unanswered count (identified IDs plus legacy count), so derived Answered remains equal to the prior stored value when edited without changing that selection.
+- Clear/reset logic no longer expects the removed input.
+- CPI comparison table zoom changed from 0.93 to 0.96; its heading font changed from 10.5px to 9.5px. Styling remains scoped to .orb-intel-exercise-table.
+- index.html and sw.js use the C2.51 cache-busting identifier.
+
+Automated checks:
+- Node syntax check passed for studyorbit-features.js.
+- Node syntax check passed for sw.js.
+- Static form-template check confirms the requested input order and no Question Answered input.
+- Static source scan confirms no remaining orbQBAnswered DOM references.
+- Saved-entry property `answered` remains present and is sourced from the derived value.
+- Browser runtime/visual test could not be run: the available Chromium environment blocked both file:// and localhost navigation (ERR_BLOCKED_BY_ADMINISTRATOR).
