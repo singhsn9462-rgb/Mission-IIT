@@ -1,0 +1,29 @@
+StudyOrbit IIT C2.52 — Validation Notes
+
+Verified by static integration checks:
+- PASS: Wrong selector reads Unanswered IDs.
+- PASS: Unanswered selector reads Wrong IDs.
+- PASS: Wrong click handler blocks conflicting question.
+- PASS: Unanswered click handler blocks conflicting question.
+- PASS: Wrong save handler validates overlap.
+- PASS: Unanswered save handler validates overlap.
+- PASS: Reattempt handler kept.
+- PASS: Per-entry draft key includes entryId.
+- PASS: Final save overlap validation retained.
+- PASS: Conflict-disabled visual style exists.
+- PASS: C2.52 cache version in index and SW.
+
+Behaviour specified by the patch:
+- In the current IQB entry, a question ID can be selected in Wrong Questions or Unanswered Questions, but not both. It may remain in neither.
+- Selecting an ID in one selector disables that ID in the other selector. The unavailable tile is visually dimmed and cannot be clicked.
+- A selected ID in its own selector remains enabled so it can be deselected, including for resolving any legacy overlapping selection during edit.
+- Both selector save handlers re-check the opposite selector before persisting. Existing final IQB save validation also rejects any overlap.
+- The selection key remains class + subject + chapter + exercise + date + entry ID (or new-entry draft), so this restriction is scoped to the particular entry.
+- Reattempt/Repeated Questions logic and storage are not modified or cross-restricted.
+- No stored entries are migrated, deleted, or rewritten by this patch.
+
+Automated checks:
+- Node JavaScript syntax check passed for studyorbit-features.js.
+- Node JavaScript syntax check passed for sw.js.
+- ZIP integrity check passed.
+- Browser runtime/visual testing was not available in this environment.

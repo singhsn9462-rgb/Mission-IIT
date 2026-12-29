@@ -1,0 +1,12 @@
+StudyOrbit IIT C2.52 — Changed Files
+Base: StudyOrbit-C2.51-IQB-Auto-Answered-CPI-Tuning.zip.
+
+Changed:
+- studyorbit-features.js — Wrong Questions and Unanswered Questions selectors now enforce mutually exclusive question IDs within the current entry. A question may be in either selector or neither; selecting it in one makes it unavailable in the other. Existing selected IDs can still be deselected when editing. Save handlers re-check conflicts as a final safeguard. The Reattempt/Repeated selector and its draft/data path are unchanged.
+- studyorbit-features.css — Adds a visually disabled style for question IDs already selected in the opposite outcome selector. Existing selected-yellow styling remains unchanged.
+- index.html — Updated JS/CSS cache-busting query to C2.52.
+- sw.js — Updated service-worker cache name and app asset query to C2.52.
+- StudyOrbit-C2.52-Changed-Files.txt — This change record.
+- StudyOrbit-C2.52-Validation.txt — Validation record.
+
+Deleted: None.

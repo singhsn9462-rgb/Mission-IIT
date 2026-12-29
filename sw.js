@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C 2.51 — IQB automatic Answered and CPI table adjustment. */
-const CACHE_NAME = 'studyorbit-tracker-c251-iqb-auto-answered-cpi-tune-v1';
+/* StudyOrbit IIT C 2.52 — Per-entry Wrong / Unanswered exclusivity. */
+const CACHE_NAME = 'studyorbit-tracker-c252-entry-outcome-exclusive-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c251-iqb-auto-answered-cpi-tune',
-  './studyorbit-features.css?v=c251-iqb-auto-answered-cpi-tune',
+  './studyorbit-features.js?v=c252-entry-outcome-exclusive',
+  './studyorbit-features.css?v=c252-entry-outcome-exclusive',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];
