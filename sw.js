@@ -1,11 +1,11 @@
-/* StudyOrbit IIT C 2.45 — section-scoped graph cleanup and consistent CPI axis ticks. */
-const CACHE_NAME = 'studyorbit-tracker-c245-scoped-performance-even-cpi-axis-v1';
+/* StudyOrbit IIT C 2.46 — stable CPI dual-axis layout when Accuracy series is hidden. */
+const CACHE_NAME = 'studyorbit-tracker-c246-cpi-accuracy-toggle-axis-fix-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c245-scoped-performance-even-cpi-axis',
+  './studyorbit-features.js?v=c246-cpi-accuracy-toggle-axis-fix',
   './studyorbit-features.css?v=c240-repeat-question-selection-polish',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
