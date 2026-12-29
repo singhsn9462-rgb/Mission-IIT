@@ -1,0 +1,22 @@
+StudyOrbit IIT — C2.48 validation notes
+
+Static validation completed
+- `node --check studyorbit-features.js` — passed.
+- `node --check sw.js` — passed.
+- Static source checks confirmed the new IQB form has Question Answered followed by Wrong Questions and no manual Correct input.
+- Static source checks confirmed new saves persist wrongQuestionIds and calculated Correct, while legacy entries without wrongQuestionIds continue using their previous stored Correct value.
+- Static source checks confirmed IQB My Entries renders one row per stored entry, ordered by exercise/stage sequence, then date descending, then creation time descending.
+- Static source checks confirmed the Main Analysis Correct v/s Wrong Que graph filters to dates with at least one answered question and calls the graph renderer with connectGaps=false and equalEntrySpacing=true.
+- A calculation check on the supplied 5-entry example reproduced 23 Taken, 11 Repeated selections, 12 inferred Unique Taken, 16 explicitly specified Answered across entries 1–4, 6 Wrong and 10 Correct across entries 1–4. Entry 5 Answered was not specified and was not included in those Answered/Correct/Wrong totals.
+- The example's repeated question IDs occur 11 times across 6 distinct IDs; the wrong selections occur 6 times across 5 distinct IDs.
+
+Compatibility and data safety
+- No existing IQB entries are bulk-rewritten.
+- Historical entries without question IDs retain their aggregate legacy Wrong count and their stored Correct value. Chapter Intelligence labels those as legacy aggregate records rather than inventing question identities.
+- New Wrong IDs are stored per independent IQB entry, so the same question can be counted as wrong more than once across sessions.
+- Existing attempt-based Accuracy, Avg Time/Q, Attempt Rate, and Solving Time formulas were left unchanged.
+
+Important modelling limitation
+- The proposed per-question formula `Answered Count = Repeated Count + 1` cannot be assumed exact for every entry in the supplied example: Entry 4 selects three Repeated IDs but has Question Answered = 2. At least one of those three selected repeated questions therefore cannot be proven to have been answered in that entry.
+- Also, the identities of the first entry's 8 Taken questions (and 6 Answered questions) are intentionally unknown. The app stores confirmed repeated/wrong identities and exact aggregate session totals, but must not invent identities or claim exact per-question Answered/Correct counts for questions whose attempt identity is not captured.
+- The graph and selector implementation received syntax/source-level validation. A full interactive browser test could not be completed in this environment, so please verify the selectors and entry edit/save flow on the installed app before relying on a live study session.

@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C 2.46 — stable CPI dual-axis layout when Accuracy series is hidden. */
-const CACHE_NAME = 'studyorbit-tracker-c246-cpi-accuracy-toggle-axis-fix-v1';
+/* StudyOrbit IIT C 2.48 — IQB wrong-question history and equal-spaced activity graph. */
+const CACHE_NAME = 'studyorbit-tracker-c248-iqb-wrong-question-history-equal-graph-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c246-cpi-accuracy-toggle-axis-fix',
-  './studyorbit-features.css?v=c240-repeat-question-selection-polish',
+  './studyorbit-features.js?v=c248-iqb-wrong-question-history-equal-graph',
+  './studyorbit-features.css?v=c248-iqb-wrong-question-yellow-selection',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];

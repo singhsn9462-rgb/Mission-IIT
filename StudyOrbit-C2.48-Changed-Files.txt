@@ -1,0 +1,29 @@
+StudyOrbit IIT — C2.48
+Change summary
+
+Changed files
+1. index.html
+   - Updated the StudyOrbit feature CSS and JS cache-busting query versions to C2.48.
+   - No existing page structure, visual theme, or other feature markup was intentionally redesigned.
+
+2. studyorbit-features.js
+   - Added a Wrong Questions selector directly after Question Answered, using the existing question-ID selector interaction pattern.
+   - Removed the manual Correct field from the IQB entry form.
+   - New Correct value is calculated as Question Answered minus selected Wrong Question IDs (including preserved legacy wrong counts where applicable).
+   - Saved Wrong Question IDs on each IQB entry and surfaced repeated/wrong ID occurrence history in Chapter Performance Intelligence.
+   - Preserved legacy records that have only aggregate Correct/Wrong values; no destructive bulk migration was performed.
+   - Changed My Entries to show each stored IQB entry separately, sorted by exercise/stage order first, date newest-first second, then creation time.
+   - Changed only the Main Analysis Correct v/s Wrong Que chart to omit dates without answered question activity and use equal spacing between plotted active dates.
+
+3. studyorbit-features.css
+   - Selected tiles in both Reattempted/Repeated and Wrong Questions selectors now have a clearly visible yellow state.
+   - Added scoped styling for selected Wrong input values and wrong-ID history labels.
+
+4. sw.js
+   - Updated the cache version and core asset references to C2.48 so the browser can request the revised feature assets.
+
+Added files
+5. StudyOrbit-C2.48-Changed-Files.txt
+6. StudyOrbit-C2.48-Validation.txt
+
+Deleted files: None.
