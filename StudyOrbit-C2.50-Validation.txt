@@ -1,0 +1,15 @@
+StudyOrbit IIT C2.50 — Validation Notes
+
+Verified:
+- JavaScript syntax check passes for studyorbit-features.js.
+- Service-worker JavaScript syntax check passes for sw.js.
+- CPI Exercise / Stage-wise Comparison column order is exactly: Exercise / Stage, Accuracy, Avg Time /Q, Attempt Rate, Unique Taken, Unique Attempted, Reattempted Questions (2nd time), Correct, Wrong, Unanswered, Solving Time.
+- Multi-word CPI headings render as stacked header lines; row-value order matches the new header order.
+- Compact styling is scoped to .orb-intel-exercise-table and does not alter other Analysis/CPI tables.
+- The Chapter Dashboard total-Taken metric is unchanged; only its card label now reads “Practice Q (Repetition included)”.
+- Existing CPI identity metrics and attempt-based performance formulas are unchanged.
+- HTML and service-worker cache-busting URLs point to C2.50.
+- ZIP integrity test passes.
+
+Not performed:
+- Full interactive browser/PWA visual testing was not available in this build environment.

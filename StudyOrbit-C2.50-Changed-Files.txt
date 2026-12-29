@@ -1,0 +1,12 @@
+StudyOrbit IIT C2.50 — Changed Files
+Base: StudyOrbit-C2.49-IQB-CPI-Identity-Engine.zip.
+
+Changed:
+- studyorbit-features.js — reorder only the CPI Exercise / Stage-wise Comparison columns to the requested order; render multi-word column headings on two lines; relabel the chapter dashboard total-Taken card as “Practice Q (Repetition included)” without changing its value or calculation.
+- studyorbit-features.css — add CPI-specific compact table styling, narrower column widths, smaller cell typography/padding, and a slight 0.93 zoom-out. Other tables are not targeted.
+- index.html — update JS/CSS cache-busting URLs to C2.50.
+- sw.js — bump service-worker cache name and update cached JS/CSS URLs to C2.50.
+- StudyOrbit-C2.50-Changed-Files.txt — this change record.
+- StudyOrbit-C2.50-Validation.txt — validation record.
+
+Deleted: None.

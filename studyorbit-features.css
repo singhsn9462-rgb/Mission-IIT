@@ -405,3 +405,23 @@ body.orbit-page-modal-open{overflow:hidden!important}
 .orb-intel-question-label{margin:6px 0 4px;color:#9fc9e2;font-size:10px;font-weight:800;letter-spacing:.02em}
 .orb-intel-wrong-label{color:#f7d36d}
 .orb-intel-wrong-id{display:inline-flex;align-items:center;justify-content:center;min-width:27px;padding:3px 6px;border:1px solid rgba(250,204,21,.60);border-radius:6px;background:rgba(250,204,21,.14);color:#ffec9c;font-size:10px;font-weight:800;line-height:1.2}
+
+/* C2.50 — compact Exercise / Stage comparison table. Scoped to CPI only. */
+.orb-intel-exercise-scroll{margin-top:7px;margin-bottom:14px;-webkit-overflow-scrolling:touch}
+.orb-intel-exercise-table{zoom:.93;min-width:730px;width:100%;table-layout:fixed;font-size:11px}
+.orb-intel-exercise-table th,.orb-intel-exercise-table td{padding:6px 5px;text-align:center;vertical-align:middle;line-height:1.2}
+.orb-intel-exercise-table thead th{white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;font-size:10.5px;line-height:1.12}
+.orb-intel-exercise-table thead th span{display:block}
+.orb-intel-exercise-table tbody td{white-space:nowrap;font-size:10.5px}
+.orb-intel-exercise-table th:first-child,.orb-intel-exercise-table td:first-child{width:115px;text-align:left}
+.orb-intel-exercise-table td:first-child{white-space:normal;overflow-wrap:anywhere}
+.orb-intel-exercise-table th:nth-child(2),.orb-intel-exercise-table td:nth-child(2){width:62px}
+.orb-intel-exercise-table th:nth-child(3),.orb-intel-exercise-table td:nth-child(3){width:68px}
+.orb-intel-exercise-table th:nth-child(4),.orb-intel-exercise-table td:nth-child(4){width:65px}
+.orb-intel-exercise-table th:nth-child(5),.orb-intel-exercise-table td:nth-child(5){width:62px}
+.orb-intel-exercise-table th:nth-child(6),.orb-intel-exercise-table td:nth-child(6){width:72px}
+.orb-intel-exercise-table th:nth-child(7),.orb-intel-exercise-table td:nth-child(7){width:108px}
+.orb-intel-exercise-table th:nth-child(8),.orb-intel-exercise-table td:nth-child(8){width:52px}
+.orb-intel-exercise-table th:nth-child(9),.orb-intel-exercise-table td:nth-child(9){width:48px}
+.orb-intel-exercise-table th:nth-child(10),.orb-intel-exercise-table td:nth-child(10){width:66px}
+.orb-intel-exercise-table th:nth-child(11),.orb-intel-exercise-table td:nth-child(11){width:70px}
