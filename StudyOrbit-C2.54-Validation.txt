@@ -1,0 +1,42 @@
+StudyOrbit IIT — C2.54 Validation
+Base: uploaded Mission-IIT-main.zip (C2.53)
+
+PASS — JavaScript syntax
+- All JavaScript files in the uploaded project, including inline0.js–inline3.js, studyorbit-features.js, studyorbit-todo.js, and sw.js.
+
+PASS — CPI Exercise / Stage-wise Comparison
+- Headers are exactly: Exercise / Stage, Accuracy, Avg Time / Q, Attempt Rate, Unique Attempted, Que Solve multiple time, Solving Time.
+- Removed columns: Unique Taken, Correct, Wrong, Unanswered.
+- Dynamic empty-state colspan follows the new seven-column count.
+
+PASS — chronological Question Identity History logic
+- Initial Wrong and Unanswered IDs are recorded.
+- A repeated question still selected as Wrong remains Wrong.
+- A previously Wrong question selected as Unanswered remains Wrong.
+- A previously Unanswered question selected as Wrong becomes Wrong.
+- A repeated question selected as neither Wrong nor Unanswered becomes Correct and is removed from the unresolved lists.
+- An earlier Wrong / Unanswered identity with no reattempt marker is not silently cleared or reclassified.
+- Cross-date tests confirm that grouped identity snapshots preserve unresolved questions from earlier dates and only an explicit reattempt transitions their status.
+- Test scenario: 13 unique questions; first session Wrong Q3/Q10/Q13 and Unanswered Q1/Q8; later reattempt Q1/Q8/Q10/Q13, with Wrong Q8 and Unanswered Q1/Q10. Final status: Wrong Q3/Q8/Q10, Unanswered Q1; Q13 is cleared as Correct. Unique Taken 13, Unique Attempted 12, Reattempted IDs 4. Q3 remains Wrong because it was never reattempted.
+
+PASS — grouped past-date edit data calculations
+- Same-exercise/same-date rows remain grouped when Edit mode is enabled.
+- Group editor loads summed Taken, Repeated, Wrong, Unanswered, Solving Time, and Theory Time; Answered remains derived as Taken minus Unanswered and Correct as Answered minus Wrong.
+- Aggregate entry produces the same additive QB totals as its source records in the targeted fixture.
+- Per-question repeat, wrong, and unanswered count maps preserve duplicate attempts across repeated aggregate edit/reopen cycles.
+- Removing a selected question from a grouped selector removes that question’s mapped count without zeroing unrelated legacy/additional counts.
+- Original source sessions are retained in groupedSourceEntries when a grouped edit is saved.
+- Today's rows remain ungrouped and use the individual edit branch.
+- Group delete removes the displayed past-date group as one unit; a grouped aggregate's archived source history is removed with that group.
+
+PASS — static integration
+- manifest.json parses successfully.
+- Both project CSS files pass CSS parsing.
+- index.html parses, and all local src/href assets resolve.
+- index.html and sw.js use the C2.54 feature JS/CSS URLs.
+- Service Worker cache name is unique to C2.54.
+- No app source files were deleted.
+
+LIMITATIONS
+- A full interactive Chromium/mobile/PWA test could not be certified in this environment. Static checks and targeted logic harnesses passed; test the combined Edit modal, selector interactions, and save/reopen flow on GitHub Pages after deployment.
+- No real user tracker data was seeded, transformed, migrated, or reset during validation.

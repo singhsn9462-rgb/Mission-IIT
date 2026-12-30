@@ -1,0 +1,34 @@
+StudyOrbit IIT — C2.54 Changed Files
+Base: uploaded Mission-IIT-main.zip (C2.53)
+
+Modified
+1. studyorbit-features.js
+   - Past-date My Entries rows remain grouped in Edit mode by exercise + date.
+   - Edit opens the grouped aggregate values in one editor; today's entries remain individual.
+   - Saving a past-date grouped edit stores one active aggregate entry while retaining the original individual sessions inside groupedSourceEntries for data recovery/audit. Existing additive practice totals (Taken, Answered, Wrong, Unanswered, Repeated, Solving Time, Theory Time) are preserved.
+   - Grouped edit computes a chronological identityHistory snapshot so subsequent reattempts continue from the correct per-question state.
+   - Question Identity History now displays the final Wrong / Unanswered state rather than counting every historical selection. A previously Wrong question remains Wrong when its reattempt is marked Unanswered; a previously Unanswered question changes to Wrong if its reattempt is marked Wrong; a reattempt with neither Wrong nor Unanswered clears the old unresolved state as Correct.
+   - Repeated question IDs remain listed, with per-question repeat frequency retained across grouped edits. Per-question Wrong / Unanswered event counts are also preserved so editing a selector does not accidentally erase repeated attempts or unrelated aggregate counts. Selector tiles retain their mapped multiplicity when other question IDs are added or removed.
+   - CPI Exercise / Stage-wise Comparison removes Unique Taken, Correct, Wrong, and Unanswered columns; “Reattempted Questions (2nd time)” becomes “Que Solve multiple time”. Unique Attempted and all remaining columns are retained.
+   - CPI Saved Sessions count uses the preserved original session count for grouped records.
+2. index.html
+   - Feature JS/CSS cache-busting query changed to C2.54.
+3. sw.js
+   - Service Worker cache identity and feature asset URLs updated to C2.54.
+4. README.md
+   - Added C2.54 release notes and data-preservation details.
+5. CODEBASE-MAP.md
+   - Added C2.54 runtime behavior and edited-file map.
+
+Added
+6. StudyOrbit-C2.54-Changed-Files.txt
+7. StudyOrbit-C2.54-Validation.txt
+
+Deleted
+None.
+
+Data / compatibility note
+- Existing ungrouped records are not migrated or rewritten at startup.
+- A past-date group is consolidated only when the user explicitly edits and saves that grouped row. The original source records are kept inside groupedSourceEntries on the active aggregate record.
+- Today's entries continue to be edited individually.
+- No localStorage key, tracker reset, or bulk data migration is introduced.

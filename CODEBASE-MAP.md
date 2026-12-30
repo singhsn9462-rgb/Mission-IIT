@@ -1,3 +1,16 @@
+# StudyOrbit IIT — Current code map (C2.54)
+
+This release is based on the uploaded C2.53 ZIP. Current changes:
+
+- `studyorbit-features.js`: grouped past-date My Entries edit/save, preserved source session history and per-question attempt-frequency counts, chronological question identity status, CPI Exercise / Stage-wise Comparison column refinement, and grouped-session count retention.
+- `index.html`: C2.54 feature asset cache-busting URLs.
+- `sw.js`: C2.54 cache identity and aligned feature asset URLs.
+- `StudyOrbit-C2.54-Changed-Files.txt` and `StudyOrbit-C2.54-Validation.txt`: release scope and checks.
+
+The previous C2.1 and earlier sections below are retained as historical map notes; they are not the current runtime release description.
+
+---
+
 # StudyOrbit IIT C 2.1 — Codebase & UI Map
 
 This map documents C 2.1, based on the uploaded C 2.0 codebase. Earlier S7.x/C1.x/C2.0 details are historical lineage. It is a navigation guide, not a substitute for testing live GitHub Pages deployment.

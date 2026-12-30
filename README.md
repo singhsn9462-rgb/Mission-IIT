@@ -1,3 +1,11 @@
+# StudyOrbit IIT — Current release C 2.54
+
+C2.54 is based on the uploaded C2.53 project. It keeps same-date past IQB sessions grouped while editing, preserves their original records when a grouped edit is saved, recalculates the final per-question Wrong / Unanswered state using chronological reattempt identity, preserves per-question attempt-frequency counts through aggregate edits, and refines the CPI Exercise / Stage-wise Comparison columns. Today's IQB entries remain individually editable. No bulk migration or data reset is performed.
+
+See `StudyOrbit-C2.54-Validation.txt` for targeted checks and browser-test limitations, and `StudyOrbit-C2.54-Changed-Files.txt` for the exact changed-file list. The older C2.1 section below is historical documentation retained from the project archive.
+
+---
+
 # StudyOrbit IIT — C 2.1 (Subject Consistency + Integrity)
 
 C 2.1 is based on the uploaded C 2.0 codebase. It adds a subject-wise 28-day Subject Consistency Index, integrates the C 2.0 85:15 overall consistency model, tightens historical-record handling and 24-hour validation, and restores the thinner summary metric graph strokes. Existing tracker storage keys and saved records are retained.

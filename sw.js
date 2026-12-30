@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C 2.53 — Physics SQB, free-count IQB, and history presentation updates. */
-const CACHE_NAME = 'studyorbit-tracker-c253-sqb-free-count-history-ui-v1';
+/* StudyOrbit IIT C 2.54 — combined past-date IQB edit, final question identity history, and CPI table refinement. */
+const CACHE_NAME = 'studyorbit-tracker-c254-iqb-combined-edit-identity-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c253-sqb-free-count-history-ui',
-  './studyorbit-features.css?v=c253-sqb-free-count-history-ui',
+  './studyorbit-features.js?v=c254-iqb-combined-edit-identity',
+  './studyorbit-features.css?v=c254-iqb-combined-edit-identity',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];
