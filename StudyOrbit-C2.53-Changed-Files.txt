@@ -1,0 +1,34 @@
+StudyOrbit IIT — C2.53 Changed Files
+Base: StudyOrbit C2.52 IQB Wrong/Unanswered Exclusive
+
+Modified
+1. studyorbit-features.js
+   - Physics Additional Material is presented as "SQB(year long rivision)" while preserving the existing internal category key.
+   - Physics SQB now follows the fixed-total, one-time lock flow for all non-Race chapters.
+   - Theory, JEE MAIN Booklet ©, Extra Source, and non-Physics Additional Material keep free-count behaviour with numeric-only Reattempted, Unanswered, and Wrong inputs.
+   - Numeric counts continue to save through the existing repeatLegacyCount, legacyUnansweredCount, and legacyWrongCount properties; existing Answered/Correct and downstream calculations continue to consume the same entry fields.
+   - My Entries display groups same-exercise/same-date entries only after that date is in the past. Current-date entries remain separately displayed. Edit mode always shows each saved record independently. Stored records are never merged or rewritten by this display grouping.
+   - CPI Question Identity History renders only known repeated, wrong, and unanswered question IDs and omits empty category placeholders.
+   - CPI Complete Practice History is collapsed by default with a Show control.
+   - Exercise labels for Physics SQB are consistent in My Entries and CPI history/comparison.
+   - Fractional values in numeric-only count fields are rejected by existing integer validation rather than silently rounded down.
+2. studyorbit-features.css
+   - Calendar-style icon for fixed question-ID selector fields; icon hidden for numeric-only free-count fields.
+   - Numeric-only input presentation.
+   - Question Identity History drawer styling and CPI Exercise/Stage numeric cell typography refinement.
+3. index.html
+   - Updated StudyOrbit feature JS/CSS cache-busting query version to C2.53.
+4. sw.js
+   - Updated service-worker cache name, core asset query versions, and version comment to C2.53.
+
+Added
+5. StudyOrbit-C2.53-Changed-Files.txt
+6. StudyOrbit-C2.53-Validation.txt
+
+Deleted
+None.
+
+Storage/data note
+- Each IQB session remains an independent saved entry.
+- The date grouping is presentation-only and calculates combined display metrics from the unchanged underlying entries.
+- Legacy count values are retained in the same existing numeric properties; no data reset or destructive migration is performed.

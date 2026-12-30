@@ -373,8 +373,8 @@ body.orbit-page-modal-open{overflow:hidden!important}
 .orb-repeat-count-input.has-wrong-selection{border-color:#eab308!important;background:linear-gradient(110deg,rgba(250,204,21,.17),rgba(234,179,8,.10))!important;color:#fff7c2!important;font-weight:800!important;box-shadow:inset 0 0 0 1px rgba(250,204,21,.22),0 0 8px rgba(250,204,21,.15)!important;}
 .orb-repeat-count-input::placeholder{color:#aebdce!important;opacity:1}
 .orb-repeat-count-input:disabled{cursor:not-allowed!important;opacity:.55}
-.orb-repeat-question-modal{z-index:14000!important;background:rgba(2,3,8,.88)!important;backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
-.orb-repeat-question-modal .orbit-data-modal-card{width:min(90vw,620px)!important;height:min(68vh,690px)!important;max-height:82vh!important;min-height:280px!important;padding:15px 12px 11px!important;border-color:#007ab7!important;background:linear-gradient(145deg,#111e2a,#0c1017 65%,#1a0e1b)!important;box-shadow:0 12px 40px #000c,0 0 18px #007ab733,0 0 16px #ff2d9522!important}
+.orb-repeat-question-modal{z-index:14000!important;background:rgba(2,3,8,.42)!important;backdrop-filter:blur(1.5px)!important;-webkit-backdrop-filter:blur(1.5px)!important;pointer-events:none!important}
+.orb-repeat-question-modal .orbit-data-modal-card{pointer-events:auto!important;width:min(84vw,560px)!important;height:min(58vh,560px)!important;max-height:72vh!important;min-height:240px!important;padding:13px 11px 10px!important;border-color:#007ab7!important;background:linear-gradient(145deg,#111e2a,#0c1017 65%,#1a0e1b)!important;box-shadow:0 12px 34px #000b,0 0 14px #007ab733,0 0 12px #ff2d9522!important}
 .orb-repeat-question-modal .orbit-data-modal-card h3{color:#eaf2ff!important;margin:3px 48px 6px 0!important}
 .orb-repeat-question-meta{flex:0 0 auto;margin:0 48px 9px 0;color:#bcd2e5;font-size:12px}
 .orb-repeat-question-modal .orbit-data-modal-body{min-height:0;overflow:auto!important;padding:2px 2px 7px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -388,7 +388,7 @@ body.orbit-page-modal-open{overflow:hidden!important}
 .orb-repeat-question-footer .actions{display:flex;justify-content:flex-end;gap:7px;margin:0}
 .orb-repeat-question-footer button{min-width:74px;min-height:34px;padding:6px 11px;font-size:12px}
 .orb-repeat-question-footer button[hidden]{display:none!important}
-@media(max-width:520px){.orb-repeat-question-modal .orbit-data-modal-card{width:89vw!important;height:64vh!important;max-height:80vh!important;padding:13px 9px 9px!important}.orb-repeat-question-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.orb-repeat-question-chip{min-height:34px;font-size:10px}.orb-repeat-question-footer button{min-width:66px;padding:5px 9px;font-size:11px}}
+@media(max-width:520px){.orb-repeat-question-modal .orbit-data-modal-card{width:86vw!important;height:56vh!important;max-height:70vh!important;min-height:220px!important;padding:12px 9px 9px!important}.orb-repeat-question-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.orb-repeat-question-chip{min-height:34px;font-size:10px}.orb-repeat-question-footer button{min-width:66px;padding:5px 9px;font-size:11px}}
 
 
 /* C2.39 - compact exercise-wise question-ID list in Chapter Performance Intelligence. */
@@ -411,9 +411,9 @@ body.orbit-page-modal-open{overflow:hidden!important}
 .orb-intel-exercise-scroll{margin-top:7px;margin-bottom:14px;-webkit-overflow-scrolling:touch}
 .orb-intel-exercise-table{zoom:.96;min-width:730px;width:100%;table-layout:fixed;font-size:11px}
 .orb-intel-exercise-table th,.orb-intel-exercise-table td{padding:6px 5px;text-align:center;vertical-align:middle;line-height:1.2}
-.orb-intel-exercise-table thead th{white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;font-size:9.5px;line-height:1.12}
+.orb-intel-exercise-table thead th{white-space:normal;overflow-wrap:normal;word-break:normal;text-align:center;font-size:8.6px;line-height:1.1}
 .orb-intel-exercise-table thead th span{display:block}
-.orb-intel-exercise-table tbody td{white-space:nowrap;font-size:10.5px}
+.orb-intel-exercise-table tbody td{white-space:nowrap}.orb-intel-exercise-table tbody td:not(:first-child){font-size:11.2px}
 .orb-intel-exercise-table th:first-child,.orb-intel-exercise-table td:first-child{width:115px;text-align:left}
 .orb-intel-exercise-table td:first-child{white-space:normal;overflow-wrap:anywhere}
 .orb-intel-exercise-table th:nth-child(2),.orb-intel-exercise-table td:nth-child(2){width:62px}
@@ -426,3 +426,17 @@ body.orbit-page-modal-open{overflow:hidden!important}
 .orb-intel-exercise-table th:nth-child(9),.orb-intel-exercise-table td:nth-child(9){width:48px}
 .orb-intel-exercise-table th:nth-child(10),.orb-intel-exercise-table td:nth-child(10){width:66px}
 .orb-intel-exercise-table th:nth-child(11),.orb-intel-exercise-table td:nth-child(11){width:70px}
+
+
+/* C2.53: IQB fixed-question selector glyphs, numeric free-stage inputs, and compact CPI history drawer. */
+.orb-question-picker-wrap{position:relative;width:100%;min-width:0}
+.orb-question-picker-wrap>.orb-repeat-count-input{width:100%;box-sizing:border-box;padding-right:38px!important}
+.orb-question-picker-icon{position:absolute;right:10px;top:50%;width:17px;height:17px;transform:translateY(-50%);display:grid;place-items:center;pointer-events:none;color:#dce9f6}
+.orb-question-picker-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.orb-question-picker-wrap.is-numeric .orb-question-picker-icon{display:none}
+.orb-question-picker-wrap.is-numeric>.orb-repeat-count-input{padding-right:9px!important;cursor:text!important;text-align:left!important}
+.orb-repeat-count-input.orb-qb-numeric-count{cursor:text!important;text-align:left!important;background:rgba(10,20,32,.58)!important;border-color:#55718c!important;color:#eef5fc!important;font-weight:600!important}
+.orb-repeat-count-input.orb-qb-numeric-count:focus{border-color:#66b9e8!important;box-shadow:0 0 0 2px rgba(75,170,220,.16)!important}
+.orb-intel-history-drawer{margin:4px 0 12px!important;border-color:rgba(120,160,195,.30)!important;background:rgba(11,22,35,.46)!important}
+.orb-intel-history-drawer>summary{display:list-item!important;width:max-content;min-width:52px;margin:0!important;padding:4px 10px!important;text-align:left!important;font-size:11px!important;line-height:1.2!important;color:#cfe5f6!important;background:rgba(20,43,64,.72)!important;border-radius:6px!important;cursor:pointer}
+.orb-intel-history-drawer>.orbit-inside{padding:8px!important}

@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C 2.52 — Per-entry Wrong / Unanswered exclusivity. */
-const CACHE_NAME = 'studyorbit-tracker-c252-entry-outcome-exclusive-v1';
+/* StudyOrbit IIT C 2.53 — Physics SQB, free-count IQB, and history presentation updates. */
+const CACHE_NAME = 'studyorbit-tracker-c253-sqb-free-count-history-ui-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c252-entry-outcome-exclusive',
-  './studyorbit-features.css?v=c252-entry-outcome-exclusive',
+  './studyorbit-features.js?v=c253-sqb-free-count-history-ui',
+  './studyorbit-features.css?v=c253-sqb-free-count-history-ui',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];

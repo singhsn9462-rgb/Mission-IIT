@@ -1,0 +1,23 @@
+StudyOrbit IIT — C2.53 Validation
+Base: C2.52
+
+Checks passed
+- JavaScript syntax check: studyorbit-features.js
+- JavaScript syntax check: sw.js
+- Physics ADDITIONAL MATERIAL resolves to fixed-count (not free-count).
+- Maths/non-Physics Additional Material remains free-count.
+- Theory, JEE MAIN Booklet ©, and Extra Source remain free-count.
+- Standard exercises and Physics Race remain fixed-count behavior.
+- Non-QB/revision mode is not affected by the QB free-stage rule.
+- Free-count entry example (Taken 11, Repeated 3, Unanswered 3, Wrong 2) stores Answered 8, Correct 6, and preserves numeric Repeat/Wrong/Unanswered values in existing legacy count fields with empty ID arrays.
+- Existing total/performance aggregation reads those saved fields as Taken 11, Answered 8, Correct 6, Wrong 2, Unanswered 3, Repeated 3, Solving Time 90 minutes.
+- My Entries display test: past same-exercise/same-date records group; today's records remain independent; other exercises remain separate; edit mode returns all records individually.
+- Question Identity History test: known repeat/wrong IDs render; empty categories and exercises without known IDs are omitted; no placeholder text is generated; Physics SQB display label is applied.
+- CPI Complete Practice History uses a closed <details> drawer with Show summary.
+- Exercise/Stage table numerical styling targets non-first-column cells only.
+- Index and service worker cache references use C2.53.
+
+Validation scope / limitations
+- Static logic tests were executed against the current source functions.
+- Full interactive visual/browser and installed PWA testing could not be completed in this environment. Verify the fixed-total SQB setup and all input/edit flows in the deployed app before relying on the new UI.
+- No user records were seeded, transformed, migrated, or reset during the validation tests.
