@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C 2.54 — combined past-date IQB edit, final question identity history, and CPI table refinement. */
-const CACHE_NAME = 'studyorbit-tracker-c254-iqb-combined-edit-identity-v1';
+/* StudyOrbit IIT C 2.56 — refined subject-wise daily-hour glow and smooth curve. */
+const CACHE_NAME = 'studyorbit-tracker-c256-subject-daily-bars-glow-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c254-iqb-combined-edit-identity',
-  './studyorbit-features.css?v=c254-iqb-combined-edit-identity',
+  './studyorbit-features.js?v=c256-subject-daily-bars-glow',
+  './studyorbit-features.css?v=c256-subject-daily-bars-glow',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];

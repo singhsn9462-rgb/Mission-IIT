@@ -1,8 +1,8 @@
-# StudyOrbit IIT — Current release C 2.54
+# StudyOrbit IIT — Current release C 2.56
 
-C2.54 is based on the uploaded C2.53 project. It keeps same-date past IQB sessions grouped while editing, preserves their original records when a grouped edit is saved, recalculates the final per-question Wrong / Unanswered state using chronological reattempt identity, preserves per-question attempt-frequency counts through aggregate edits, and refines the CPI Exercise / Stage-wise Comparison columns. Today's IQB entries remain individually editable. No bulk migration or data reset is performed.
+C2.56 is based on C2.55 and only refines the Subject-wise Daily Study Hours chart finish: bars now use a restrained luminous yellow gradient/glow while retaining their black outlines, and the white connector uses a smooth monotone cubic curve through each bar-top centre instead of a visibly angular join. Chart size, date axis, subject colours, independent controls, source data, Daily Log values, averages, consistency calculations, and all other graphs remain unchanged.
 
-See `StudyOrbit-C2.54-Validation.txt` for targeted checks and browser-test limitations, and `StudyOrbit-C2.54-Changed-Files.txt` for the exact changed-file list. The older C2.1 section below is historical documentation retained from the project archive.
+See `StudyOrbit-C2.56-Validation.txt` and `StudyOrbit-C2.56-Changed-Files.txt` for the current release scope and checks. C2.55 and older release history remains below.
 
 ---
 

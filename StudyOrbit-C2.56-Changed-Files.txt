@@ -1,0 +1,29 @@
+StudyOrbit IIT — C2.56 Changed Files
+===================================
+Base: C2.55-Subject-Daily-Study-Hour-Bar-Charts-Release.zip
+Scope: Only the visual finish of Analysis → Main Analysis → Daily Study Hours → Subject-wise Daily Study Hours.
+
+MODIFIED EXISTING FILES (5)
+1. studyorbit-features.js
+   - Changed the bars to a restrained luminous yellow gradient with a subtle gold glow.
+   - Preserved crisp black bar outlines.
+   - Replaced the previous curve construction with monotone cubic Bézier interpolation through each bar-top centre; this creates continuous rounded joins without overshooting between readings.
+   - Kept graph data, dimensions, axes, range/zoom controls, horizontal scrolling, subject labels, and tap readings unchanged.
+2. index.html
+   - Updated the feature asset cache-busting identifier to C2.56.
+3. sw.js
+   - Updated Service Worker cache identity and matching feature asset URLs.
+4. README.md
+   - Added C2.56 release description.
+5. CODEBASE-MAP.md
+   - Updated current release map.
+
+ADDED FILES (2)
+- StudyOrbit-C2.56-Changed-Files.txt
+- StudyOrbit-C2.56-Validation.txt
+
+DELETED FILES
+- None.
+
+NO DATA OR CALCULATION CHANGES
+- No localStorage keys, stored records, Daily Log inputs, subject-hour aggregation, averages, consistency calculations, or unrelated graphs were changed.

@@ -1,0 +1,23 @@
+StudyOrbit IIT — C2.56 Validation
+=================================
+Base: C2.55 Subject-wise Daily Study Hour Bar Charts
+
+PASSED
+- JavaScript syntax check for all JavaScript files.
+- manifest.json parses as valid JSON.
+- CSS parsing check; stylesheet is byte-for-byte unchanged from C2.55.
+- All local src/href targets in index.html resolve within the package.
+- index.html and sw.js use aligned C2.56 feature JS/CSS URLs.
+- Service Worker cache name is updated to C2.56.
+- Focused source audit confirms yellow gradient + restrained glow, black outline, cubic Bézier interpolation, and no lineTo connector between bar centres.
+- Five separate subject graph definitions and independent Overall/Current, Zoom, horizontal-scroll and tap-reading handlers remain present.
+- ZIP integrity test completed after packaging.
+- `studyorbit-features.css` and all unrelated runtime files remain byte-for-byte unchanged from C2.55.
+- No existing files deleted.
+
+NOT VERIFIED
+- Full interactive browser/mobile visual test was not completed in this environment. Verify glow intensity, curve appearance, and touch scrolling on the deployed GitHub Pages build.
+
+SCOPE
+- Only subject-wise daily study-hour graph rendering/styling and release cache/documentation were changed.
+- No study-hour source values, averages, consistency formulas, storage records, or unrelated graphs were edited.

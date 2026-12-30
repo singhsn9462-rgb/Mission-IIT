@@ -1,4 +1,4 @@
-/* StudyOrbit IIT features C 2.54. Combined past-date IQB edit + chronological question identity history + CPI table refinement. */
+/* StudyOrbit IIT features C 2.56. Refined glowing subject-wise bars and smooth curve. */
 (()=>{'use strict';
 const $=id=>document.getElementById(id), today=()=>localISODate(), num=v=>Number.isFinite(Number(v))?Number(v):0;
 const iso=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d+'T12:00:00'));
@@ -342,6 +342,11 @@ function subjectConsistency(subject,asOf=today()){
 function windowStudyRecords(window){const start=window==='Last 7 days'?addDays(today(),-6):window==='Last 30 days'?addDays(today(),-29):(firstDate()||'0000-01-01');return studyRecords().filter(r=>r.date>=start&&r.date<=today());}
 function studyConsistency(window){const trend=overallConsistencyTrend(studyRecords(),o.daily||{});if(!trend.length)return 100;const start=window==='Last 7 days'?addDays(today(),-6):window==='Last 30 days'?addDays(today(),-29):(firstDate()||'0000-01-01');const inWindow=trend.filter(item=>item.date>=start&&item.date<=today());if(inWindow.length)return inWindow[inWindow.length-1].score;const prior=trend.filter(item=>item.date<start);return prior.length?prior[prior.length-1].score:100;}
 function statsText(series,label,unit='',withConsistency=true,scoreOverride=null){const valid=series.filter(x=>Number.isFinite(x.value));if(!valid.length)return `<div class="note">${esc(label)}: N/A (no recorded data yet)</div>`;const mean=valid.reduce((n,x)=>n+x.value,0)/valid.length;if(!withConsistency)return `<div class="note">${esc(label)} · Avg ${fmt(mean,2)}${unit}</div>`;const score=Number.isFinite(scoreOverride)?scoreOverride:consistency(valid);return `<div class="note">${esc(label)} · Avg ${fmt(mean,2)}${unit} · Consistency ${fmt(score,1)}%</div>`}
+function subjectDailyHoursGraphs(labels,series){
+ if(!labels.length)return '<div class="note">Subject-wise Daily Study Hours: No working-day data yet.</div>';
+ const charts=series.map(item=>({name:item.name,color:item.color,values:item.values}));
+ return `<div class="orbit-graph orbit-subject-daily-set"><div class="orbit-graph-title">Subject-wise Daily Study Hours</div><div class="orbit-subject-daily-list">${charts.map(item=>`<div class="orbit-subject-daily-chart"><div class="orbit-subject-daily-head"><strong style="--subject-color:${esc(item.color)}">${esc(item.name)}</strong><span class="orbit-subject-daily-axis-label">↑ Hours · → Days</span><div class="orbit-subject-daily-range"><button type="button" data-subject-range="overall" class="selected" aria-pressed="true">Overall</button><button type="button" data-subject-range="current" aria-pressed="false">Current</button></div><div class="orbit-subject-daily-tools"><button type="button" data-subject-zoom="out" aria-label="Zoom out ${esc(item.name)} graph">−</button><span>Zoom</span><button type="button" data-subject-zoom="in" aria-label="Zoom in ${esc(item.name)} graph">+</button></div></div><div class="orbit-subject-daily-scroll" data-scale="1"><canvas height="58" data-subject-daily="${encodeURIComponent(JSON.stringify({labels,values:item.values,name:item.name,color:item.color}))}"></canvas><div class="orbit-subject-hour-tip" hidden></div></div></div>`).join('')}</div></div>`;
+}
 function graph(title,labels,series,unit='',type='line',connectGaps=false,equalEntrySpacing=false,axisConfig=null){
  if(!labels.length)return `<div class="note">${esc(title)}: No working-day data yet.</div>`;
  const id='chart'+safeID().replace(/[^a-z0-9]/gi,'');
@@ -392,7 +397,7 @@ function openPointChooser(canvas,points,clientX,clientY){
  points.forEach(point=>{const item=data.series[point.seriesIndex],btn=document.createElement('button');btn.type='button';btn.className='orbit-point-choice';const color=item?.color||['#45d8a2','#ff788f','#7ebcff','#eac574','#c5a3ff'][point.seriesIndex%5];btn.style.setProperty('--point-color',color);btn.textContent=`${point.name} · ${pointDateText(point.label)} · ${pointReadingText(point.value,data,item,graphEl.querySelector('.orbit-graph-title')?.textContent||'')}`;btn.onclick=()=>togglePinnedPoint(canvas,point);list.appendChild(btn)});
  popup.appendChild(list);graphEl.appendChild(popup);const gr=graphEl.getBoundingClientRect(),localX=clientX-gr.left,localY=clientY-gr.top;const w=Math.min(graphEl.clientWidth*.72,295),h=Math.min(Math.max(78,points.length*32+35),Math.max(78,window.innerHeight*.14));popup.style.width=w+'px';popup.style.maxHeight=h+'px';const left=Math.max(5,Math.min(graphEl.clientWidth-w-5,localX-w/2)),top=Math.max(40,Math.min(graphEl.clientHeight-h-5,localY-h/2));popup.style.left=left+'px';popup.style.top=top+'px';pointChooser=popup;pointChooserCanvas=canvas;
 }
-function drawGraphs(host){host.querySelectorAll('.orbit-graph').forEach(g=>{if(g.querySelector('.orbit-graph-controls'))return;const row=document.createElement('div');row.className='orbit-graph-controls';const title=g.querySelector('.orbit-graph-title')?.textContent||'Graph';const isMainAnalysis=!!g.closest('#orbAnalysisSection .orbit-analysis-category');if(!isMainAnalysis){const tableBtn=document.createElement('button');tableBtn.type='button';tableBtn.className='orbit-open-table';tableBtn.textContent='Open data table';tableBtn.onclick=()=>openGraphTable(g,title);row.appendChild(tableBtn)}const markBtn=document.createElement('button');markBtn.type='button';markBtn.className='orbit-show-marking';markBtn.textContent='Show Readings';markBtn.onclick=()=>openMarkingSelector(g);row.appendChild(markBtn);g.appendChild(row)});host.querySelectorAll('canvas[data-graph]').forEach(canvas=>{
+function drawGraphs(host){host.querySelectorAll('.orbit-graph').forEach(g=>{if(g.classList.contains('orbit-subject-daily-set')||g.querySelector('.orbit-graph-controls'))return;const row=document.createElement('div');row.className='orbit-graph-controls';const title=g.querySelector('.orbit-graph-title')?.textContent||'Graph';const isMainAnalysis=!!g.closest('#orbAnalysisSection .orbit-analysis-category');if(!isMainAnalysis){const tableBtn=document.createElement('button');tableBtn.type='button';tableBtn.className='orbit-open-table';tableBtn.textContent='Open data table';tableBtn.onclick=()=>openGraphTable(g,title);row.appendChild(tableBtn)}const markBtn=document.createElement('button');markBtn.type='button';markBtn.className='orbit-show-marking';markBtn.textContent='Show Readings';markBtn.onclick=()=>openMarkingSelector(g);row.appendChild(markBtn);g.appendChild(row)});host.querySelectorAll('canvas[data-graph]').forEach(canvas=>{
  if(!canvas.getClientRects().length)return;
  const p=JSON.parse(decodeURIComponent(canvas.dataset.graph)),labels=p.labels,allSeries=p.series,hidden=new Set((canvas.dataset.hiddenSeries||'').split(',').filter(Boolean).map(Number)),marked=new Set((canvas.dataset.markedSeries||'').split(',').filter(Boolean).map(Number)),hiddenReadings=new Set((canvas.dataset.hiddenReadings||'').split(',').filter(Boolean)),pinned=JSON.parse(canvas.dataset.pinnedPoints||'[]'),series=allSeries.map((z,i)=>({...z,__seriesIndex:i})).filter((_,i)=>!hidden.has(i)),scroller=canvas.parentNode,scale=Number(scroller.dataset.scale)||1;
  const mode=scroller.dataset.range||'overall';let visible=(mode==='current'&&p.isDates)?labels.map((d,i)=>d.slice(0,7)===today().slice(0,7)?i:-1).filter(i=>i>=0):labels.map((_,i)=>i);while(visible.length&&series.every(z=>!Number.isFinite(z.values[visible[0]])))visible.shift();const plottedLabels=visible.map(i=>labels[i]);const plottedSeries=series.map(z=>({...z,values:visible.map(i=>z.values[i])}));const monthMode=p.isDates&&!p.equalEntrySpacing&&mode==='overall'&&scale<.85,pointStep=monthMode?16:42;const px=Math.max(scroller.clientWidth,Math.min(16000,plottedLabels.length*pointStep*scale+110)),h=290,dpr=devicePixelRatio||1;
@@ -451,7 +456,84 @@ function drawGraphs(host){host.querySelectorAll('.orbit-graph').forEach(g=>{if(g
  canvas.onclick=ev=>{if(ev.target.closest?.('.orbit-point-chooser'))return;const rect=canvas.getBoundingClientRect(),cx=(ev.clientX-rect.left)*px/rect.width,cy=(ev.clientY-rect.top)*h/rect.height,candidates=[];plottedSeries.forEach(item=>item.values.forEach((v,i)=>{if(!Number.isFinite(v))return;const xx=x(i),yy=(item.axis==='right'?yr:y)(v),dist=Math.hypot(cx-xx,cy-yy);if(dist<24)candidates.push({dist,seriesIndex:item.__seriesIndex,name:item.name,value:v,label:plottedLabels[i],pointIndex:visible[i],xx,yy})}));if(!candidates.length)return;candidates.sort((a,b)=>a.dist-b.dist);const close=candidates.filter((point,i)=>point.dist<=Math.min(24,candidates[0].dist+7));if(close.length>1){openPointChooser(canvas,close,ev.clientX,ev.clientY);return}togglePinnedPoint(canvas,candidates[0]);};
 
  scroller.parentNode.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{scroller.dataset.scale=Math.max(.4,Math.min(6,scale*(b.dataset.zoom==='in'?1.4:1/1.4)));drawGraphs(scroller.parentNode)});
- });}
+ });drawSubjectDailyHoursGraphs(host);}
+function drawSubjectDailyHoursGraphs(host){
+ if(!host?.querySelectorAll)return;
+ host.querySelectorAll('.orbit-subject-daily-scroll canvas[data-subject-daily]').forEach(canvas=>{
+  const scroller=canvas.parentNode;if(!canvas.getClientRects().length||!scroller.clientWidth)return;
+  let data;try{data=JSON.parse(decodeURIComponent(canvas.dataset.subjectDaily));}catch(_){return;}
+  const allLabels=Array.isArray(data.labels)?data.labels:[],allValues=Array.isArray(data.values)?data.values:[],allCount=Math.min(allLabels.length,allValues.length);if(!allCount)return;
+  const mode=scroller.dataset.range||'overall',visible=allLabels.map((label,index)=>index).filter(index=>mode!=='current'||String(allLabels[index]).slice(0,7)===today().slice(0,7));
+  const labels=visible.map(index=>allLabels[index]),values=visible.map(index=>allValues[index]),n=labels.length;
+  const scale=Number(scroller.dataset.scale)||1,viewWidth=scroller.clientWidth,left=31,rightPad=6;
+  const baseStep=Math.max(33,Math.min(40,(viewWidth-left-rightPad)/Math.max(1,n))),step=Math.max(32,Math.min(100,baseStep*scale)),barWidth=Math.max(30,Math.min(48,step-2));
+  const width=Math.max(viewWidth,Math.ceil(left+n*step+rightPad)),height=58,dpr=window.devicePixelRatio||1;
+  canvas.style.width=width+'px';canvas.style.height=height+'px';canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  const ctx=canvas.getContext('2d');if(!ctx)return;ctx.scale(dpr,dpr);ctx.clearRect(0,0,width,height);
+  const chart=scroller.closest('.orbit-subject-daily-chart');
+  chart?.querySelectorAll('[data-subject-range]').forEach(button=>{button.classList.toggle('selected',button.dataset.subjectRange===mode);button.setAttribute('aria-pressed',String(button.dataset.subjectRange===mode));button.onclick=()=>{scroller.dataset.range=button.dataset.subjectRange;scroller.dataset.positioned='no';drawSubjectDailyHoursGraphs(chart.parentNode.parentNode);};});
+  chart?.querySelectorAll('[data-subject-zoom]').forEach(button=>{button.onclick=()=>{const current=Number(scroller.dataset.scale)||1;scroller.dataset.scale=Math.max(.8,Math.min(2.6,current*(button.dataset.subjectZoom==='in'?1.25:.8)));drawSubjectDailyHoursGraphs(chart.parentNode.parentNode);};});
+  const tip=scroller.querySelector('.orbit-subject-hour-tip');if(tip)tip.hidden=true;
+  if(!n){ctx.fillStyle='#b9c9dc';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText('No recorded study hours in the current month',viewWidth/2,33);scroller.dataset.positioned='yes';return;}
+  const top=6,bottom=40,finite=values.filter(v=>Number.isFinite(v)&&v>=0),rawMax=Math.max(1,...finite),tick=rawMax<=1?.25:rawMax<=2?.5:rawMax<=5?1:Math.ceil(rawMax/4),max=Math.max(tick,Math.ceil(rawMax/tick)*tick);
+  const x=i=>left+i*step+step/2,y=v=>bottom-(v/max)*(bottom-top);
+  ctx.font='9px sans-serif';ctx.textAlign='right';ctx.textBaseline='middle';ctx.lineWidth=1;
+  [0,max/2,max].forEach(v=>{const yy=y(v);ctx.strokeStyle='#71809655';ctx.beginPath();ctx.moveTo(left-2,yy);ctx.lineTo(width-rightPad,yy);ctx.stroke();ctx.fillStyle='#b9c9dc';ctx.fillText(fmt(v,v<1?2:1)+'h',left-6,yy);});
+  ctx.strokeStyle='#aab9c8';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,bottom);ctx.lineTo(width-rightPad,bottom);ctx.stroke();
+  const points=[];
+  for(let i=0;i<n;i++){
+   const value=values[i];if(!Number.isFinite(value)||value<0){points.push(null);continue;}
+   const cx=x(i),cy=y(value),barHeight=Math.max(0,bottom-cy),barX=cx-barWidth/2;
+   if(value>0){
+    // Warm neon-yellow fill with a restrained gold halo, matching the app's existing glow language.
+    const barGradient=ctx.createLinearGradient(barX,cy,barX,Math.max(cy+1,bottom));
+    barGradient.addColorStop(0,'#fff27a');barGradient.addColorStop(.42,'#ffe32e');barGradient.addColorStop(1,'#f5c400');
+    ctx.save();ctx.fillStyle=barGradient;ctx.shadowColor='rgba(255,218,48,.70)';ctx.shadowBlur=9;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;ctx.fillRect(barX,cy,barWidth,barHeight);ctx.restore();
+    // Keep the requested crisp black outline separate from the glow.
+    ctx.save();ctx.strokeStyle='#050505';ctx.lineWidth=1.8;ctx.shadowBlur=0;ctx.strokeRect(barX,cy,barWidth,barHeight);ctx.restore();
+   }
+   points.push({x:cx,y:cy});
+  }
+  // Draw a genuinely smooth, interpolating cubic curve through each bar-top centre.
+  // Monotone Hermite tangents avoid sharp joins and prevent overshoot between adjacent readings.
+  let segment=[];const drawCurve=()=>{
+   if(!segment.length)return;
+   ctx.save();ctx.strokeStyle='#ffffff';ctx.lineWidth=2.25;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='rgba(255,255,255,.78)';ctx.shadowBlur=4.5;ctx.beginPath();
+   if(segment.length===1){ctx.arc(segment[0].x,segment[0].y,1.25,0,Math.PI*2);ctx.fillStyle='#ffffff';ctx.fill();}
+   else{
+    const slopes=segment.map((point,index)=>{
+     if(index===0)return (segment[1].y-point.y)/(segment[1].x-point.x);
+     if(index===segment.length-1)return (point.y-segment[index-1].y)/(point.x-segment[index-1].x);
+     const left=(point.y-segment[index-1].y)/(point.x-segment[index-1].x),right=(segment[index+1].y-point.y)/(segment[index+1].x-point.x);
+     if(!Number.isFinite(left)||!Number.isFinite(right)||left===0||right===0||Math.sign(left)!==Math.sign(right))return 0;
+     return 2*left*right/(left+right);
+    });
+    ctx.moveTo(segment[0].x,segment[0].y);
+    for(let i=0;i<segment.length-1;i++){
+     const a=segment[i],b=segment[i+1],dx=b.x-a.x,secant=(b.y-a.y)/dx;
+     let m0=slopes[i],m1=slopes[i+1];
+     if(!Number.isFinite(secant)||secant===0){m0=0;m1=0;}
+     else{
+      if(Math.sign(m0)!==Math.sign(secant))m0=0;
+      if(Math.sign(m1)!==Math.sign(secant))m1=0;
+      const limit=3*Math.abs(secant);m0=Math.sign(m0)*Math.min(Math.abs(m0),limit);m1=Math.sign(m1)*Math.min(Math.abs(m1),limit);
+     }
+     const c1x=a.x+dx/3,c1y=a.y+m0*dx/3,c2x=b.x-dx/3,c2y=b.y-m1*dx/3;
+     ctx.bezierCurveTo(c1x,c1y,c2x,c2y,b.x,b.y);
+    }
+   }
+   if(segment.length>1)ctx.stroke();ctx.restore();segment=[];
+  };
+  points.forEach(point=>{if(!point){drawCurve();return;}segment.push(point)});drawCurve();
+  ctx.font='9px sans-serif';ctx.fillStyle='#b9c9dc';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  const labelStride=Math.max(1,Math.ceil(48/step));
+  for(let i=0;i<n;i+=labelStride){const label=String(labels[i]||''),day=/^\d{4}-\d{2}-\d{2}$/.test(label)?label.slice(8,10):label.slice(0,4);ctx.fillText(day,x(i),55);}
+  canvas.title=`${data.name||'Subject'} · Daily study hours · ${mode==='current'?'Current month':'Overall'}`;
+  canvas.onclick=ev=>{const rect=canvas.getBoundingClientRect(),localX=(ev.clientX-rect.left)*(width/Math.max(1,rect.width)),index=Math.floor((localX-left)/step);if(index<0||index>=n)return;const value=values[index],label=String(labels[index]||'');const reading=scroller.querySelector('.orbit-subject-hour-tip');if(!reading)return;reading.textContent=`${displayDate(label)} · ${Number.isFinite(value)?fmt(value,2)+' h':'No entry'}`;reading.hidden=false;const tipWidth=Math.min(190,scroller.clientWidth-8);reading.style.maxWidth=tipWidth+'px';reading.style.left=Math.max(scroller.scrollLeft+4,Math.min(scroller.scrollLeft+scroller.clientWidth-tipWidth-4,localX-tipWidth/2))+'px';};
+  scroller.onscroll=()=>{const reading=scroller.querySelector('.orbit-subject-hour-tip');if(reading)reading.hidden=true;};
+  if(scroller.dataset.positioned!=='yes'){scroller.scrollLeft=Math.max(0,scroller.scrollWidth-scroller.clientWidth);scroller.dataset.positioned='yes';}
+ });
+}
 document.addEventListener('toggle',event=>{if(event.target instanceof HTMLDetailsElement&&event.target.matches('.orbit-drawer,.orbit-analysis-category'))clearGraphTransientState(event.target,event.target.open?event.target:null);},true);
 // S7.6: blank visible numeric inputs are normalized to zero at save time; text/date/select stay semantically typed.
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!/(save|update|confirm|lock)/i.test((b.id||'')+' '+(b.textContent||'')))return;const root=b.closest('section,.orbit-content,.orbit-inside')||document;root.querySelectorAll('input[type=number]:not([disabled])').forEach(i=>{if(i.offsetParent!==null){i.dataset.blankAtSave=i.value.trim()===''?'true':'false';if(i.value.trim()==='')i.value='0'}})},true);
@@ -525,7 +607,7 @@ function renderSmartDiagnosis(windowDays){
 }
 function renderAnalysis(){const window=$('orbWindow').value,days=effectiveDates(window),rows=dataFor(days),q=rows.filter(x=>x.kind==='qb'||x.kind==='rev'),hour=points(days,x=>x.kind==='hours',x=>x.hours),attempt=points(days,x=>x.kind==='qb'||x.kind==='rev',x=>num(x.solved)),correct=points(days,x=>x.kind==='qb'||x.kind==='rev',x=>num(x.correct)),wrong=points(days,x=>x.kind==='qb'||x.kind==='rev',x=>num(x.wrong)),selectedStudyRecords=windowStudyRecords(window),selectedConsistency=studyConsistency(window),consistencyHistory=overallConsistencyTrend(studyRecords(),o.daily||{});const cumulative=arr=>{let n=0;return arr.map(x=>{if(!Number.isFinite(x.value))return null;n+=x.value;return n})};const labels=days;
  const totalHours=hour.reduce((n,x)=>n+(Number.isFinite(x.value)?x.value:0),0),recordedHourDays=hour.filter(x=>Number.isFinite(x.value)).length,recordedQuestionDays=attempt.filter(x=>Number.isFinite(x.value)).length,qTotals=qbTotals(q),totalAttempt=qTotals.taken,totalAnswered=qTotals.answered,totalCorrect=qTotals.correct,totalTime=qTotals.time;$('orbAnalysisOverview').innerHTML=`<div class="orbit-metrics"><div class="stat"><span>Effective Working Days</span><strong>${days.length}</strong></div><div class="stat"><span>Study Hours / Day</span><strong>${recordedHourDays?fmt(totalHours/recordedHourDays,2):'N/A'}</strong></div><div class="stat"><span>Questions / Day</span><strong>${recordedQuestionDays?fmt(totalAttempt/recordedQuestionDays,2):'N/A'}</strong></div><div class="stat"><span>Accuracy</span><strong>${totalAnswered?fmtPct(ratioPct(totalCorrect,totalAnswered))+'%':'N/A'}</strong></div><div class="stat"><span>Avg Time / Question</span><strong>${totalAttempt?fmt(totalTime/totalAttempt,2)+' min':'N/A'}</strong></div><div class="stat"><span>Consistency Meter</span><strong>${consistencyHistory.length?fmt(selectedConsistency,1)+'%':'N/A'}</strong><small>Study-hour consistency · selected window</small></div></div>`;renderSmartDiagnosis(days);
- const subjectHourKey=({'Maths':'Maths','Physics':'Physics','Physical Chemistry':'PC','Organic Chemistry':'OC','Inorganic Chemistry':'IOC'});const subjectHourSeries=Object.fromEntries(subjects.map(sub=>[sub,points(days,x=>x.kind==='hours',x=>num(x.subjectHours?.[subjectHourKey[sub]]))]));const subjectStats='<div class="note">Subject Consistency Index · 28-day rolling window: 45% study frequency + 30% gap continuity + 25% weekly stability. Questions taken per practice day, answered-based accuracy and subject-test trends use a 50% / 30% / 20% adjustment across consecutive 14-day periods, capped at ±5 points. Accuracy trend is used only when each period has at least 20 Question Answered. Gaps of 3+ consecutive zero or under-15-minute days count as long gaps. Missing Daily Log dates count as zero; legacy total-only dates are not assigned to individual subjects.</div><div class="orbit-study-summary-strip">'+analysisTable(['Subject','Avg Study Hours / Day','Consistency (28d)'],subjects.map(sub=>{const ss=subjectHourSeries[sub],valid=ss.filter(x=>Number.isFinite(x.value)),mean=valid.length?valid.reduce((n,x)=>n+x.value,0)/valid.length:0,score=subjectConsistency(sub);return [sub,valid.length?fmt(mean,2)+' h':'N/A',score===null?'N/A':fmt(score.score,1)+'%'+(score.provisional?' · provisional':'')]}))+'</div>';$('orbStudyCharts').innerHTML=statsText(hour,'Study Hours',' h',true,selectedConsistency)+graph('Daily Study Hours',labels,[{name:'Study hours',values:hour.map(x=>x.value)},{name:'Vacant Time',color:'#facc15',values:days.map(d=>isValidVacantTimeEntry(o.daily[d])?num(o.daily[d].vacantTime):null)}])+graph('Subject-wise Daily Study Hours',labels,[{name:'Maths',color:'#3b82f6',values:subjectHourSeries['Maths'].map(x=>x.value)},{name:'Physics',color:'#ff69b4',values:subjectHourSeries['Physics'].map(x=>x.value)},{name:'PC',color:'#22c55e',values:subjectHourSeries['Physical Chemistry'].map(x=>x.value)},{name:'OC',color:'#facc15',values:subjectHourSeries['Organic Chemistry'].map(x=>x.value)},{name:'IOC',color:'#ef4444',values:subjectHourSeries['Inorganic Chemistry'].map(x=>x.value)}])+subjectStats;
+ const subjectHourKey=({'Maths':'Maths','Physics':'Physics','Physical Chemistry':'PC','Organic Chemistry':'OC','Inorganic Chemistry':'IOC'});const subjectHourSeries=Object.fromEntries(subjects.map(sub=>[sub,points(days,x=>x.kind==='hours',x=>num(x.subjectHours?.[subjectHourKey[sub]]))]));const subjectStats='<div class="note">Subject Consistency Index · 28-day rolling window: 45% study frequency + 30% gap continuity + 25% weekly stability. Questions taken per practice day, answered-based accuracy and subject-test trends use a 50% / 30% / 20% adjustment across consecutive 14-day periods, capped at ±5 points. Accuracy trend is used only when each period has at least 20 Question Answered. Gaps of 3+ consecutive zero or under-15-minute days count as long gaps. Missing Daily Log dates count as zero; legacy total-only dates are not assigned to individual subjects.</div><div class="orbit-study-summary-strip">'+analysisTable(['Subject','Avg Study Hours / Day','Consistency (28d)'],subjects.map(sub=>{const ss=subjectHourSeries[sub],valid=ss.filter(x=>Number.isFinite(x.value)),mean=valid.length?valid.reduce((n,x)=>n+x.value,0)/valid.length:0,score=subjectConsistency(sub);return [sub,valid.length?fmt(mean,2)+' h':'N/A',score===null?'N/A':fmt(score.score,1)+'%'+(score.provisional?' · provisional':'')]}))+'</div>';$('orbStudyCharts').innerHTML=statsText(hour,'Study Hours',' h',true,selectedConsistency)+graph('Daily Study Hours',labels,[{name:'Study hours',values:hour.map(x=>x.value)},{name:'Vacant Time',color:'#facc15',values:days.map(d=>isValidVacantTimeEntry(o.daily[d])?num(o.daily[d].vacantTime):null)}])+subjectDailyHoursGraphs(labels,[{name:'Maths',color:'#3b82f6',values:subjectHourSeries['Maths'].map(x=>x.value)},{name:'Physics',color:'#ff69b4',values:subjectHourSeries['Physics'].map(x=>x.value)},{name:'PC',color:'#22c55e',values:subjectHourSeries['Physical Chemistry'].map(x=>x.value)},{name:'OC',color:'#facc15',values:subjectHourSeries['Organic Chemistry'].map(x=>x.value)},{name:'IOC',color:'#ef4444',values:subjectHourSeries['Inorganic Chemistry'].map(x=>x.value)}])+subjectStats;
  // Daily chart uses the existing date-bucketed QB/revision points, not running sums.
  // The cumulative summary below deliberately uses the entire tracker history through today,
  // independent of the graph's selected 7/30/all-time analysis window.

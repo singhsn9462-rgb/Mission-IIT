@@ -1,13 +1,14 @@
-# StudyOrbit IIT — Current code map (C2.54)
+# StudyOrbit IIT — Current code map (C2.56)
 
-This release is based on the uploaded C2.53 ZIP. Current changes:
+This refinement is based on C2.55. Current changes:
 
-- `studyorbit-features.js`: grouped past-date My Entries edit/save, preserved source session history and per-question attempt-frequency counts, chronological question identity status, CPI Exercise / Stage-wise Comparison column refinement, and grouped-session count retention.
-- `index.html`: C2.54 feature asset cache-busting URLs.
-- `sw.js`: C2.54 cache identity and aligned feature asset URLs.
-- `StudyOrbit-C2.54-Changed-Files.txt` and `StudyOrbit-C2.54-Validation.txt`: release scope and checks.
+- `studyorbit-features.js`: replaces only the Subject-wise Daily Study Hours multi-series line graph with five individually controlled subject bar charts; Daily Log and subject-hour calculations remain unchanged.
+- `index.html`: C2.56 feature JS/CSS cache-busting URLs.
+- `sw.js`: C2.56 cache identity and aligned feature asset URLs.
+- `StudyOrbit-C2.56-Changed-Files.txt` and `StudyOrbit-C2.56-Validation.txt`: C2.56 refinement scope and checks.
+- `studyorbit-features.css`: unchanged from C2.55; the new glow and spline are drawn by the existing chart canvas.
 
-The previous C2.1 and earlier sections below are retained as historical map notes; they are not the current runtime release description.
+The previous C2.54, C2.1 and earlier sections below are retained as historical map notes; they are not the current runtime release description.
 
 ---
 
@@ -132,3 +133,5 @@ At runtime, `studyorbit-features.js` moves existing section nodes into this orde
 - `analysisTable()` and the table-normalization pass ensure numeric readings in percentage-labelled columns display `%`; this is presentation-only and does not alter stored numeric values.
 - Global modal close controls are enlarged while `orbit-focus` Back controls are deliberately untouched.
 - Current runtime query versions are `v=c21`; `inline0.js` and `inline3.js` remain retained reference copies and are not runtime entry points.
+
+- `StudyOrbit-C2.56-Changed-Files.txt` and `StudyOrbit-C2.56-Validation.txt`: C2.56 scope and validation record.

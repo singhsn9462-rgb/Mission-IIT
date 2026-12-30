@@ -440,3 +440,27 @@ body.orbit-page-modal-open{overflow:hidden!important}
 .orb-intel-history-drawer{margin:4px 0 12px!important;border-color:rgba(120,160,195,.30)!important;background:rgba(11,22,35,.46)!important}
 .orb-intel-history-drawer>summary{display:list-item!important;width:max-content;min-width:52px;margin:0!important;padding:4px 10px!important;text-align:left!important;font-size:11px!important;line-height:1.2!important;color:#cfe5f6!important;background:rgba(20,43,64,.72)!important;border-radius:6px!important;cursor:pointer}
 .orb-intel-history-drawer>.orbit-inside{padding:8px!important}
+
+/* C2.55: compact independent subject-wise daily study-hour bar charts. */
+.orbit-subject-daily-set{padding-bottom:7px}
+.orbit-subject-daily-list{display:flex;flex-direction:column;gap:1px}
+.orbit-subject-daily-chart{min-width:0;padding:3px 0 2px;border-bottom:1px solid #71809630}
+.orbit-subject-daily-chart:last-child{border-bottom:0}
+.orbit-subject-daily-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:19px}
+.orbit-subject-daily-head>strong{color:var(--subject-color,#dce5ee);font-size:12px;line-height:1.15;white-space:nowrap}
+.orbit-subject-daily-tools{display:flex;align-items:center;justify-content:flex-end;gap:6px;color:#b9c9dc;font-size:10px;white-space:nowrap}
+.orbit-subject-daily-tools button{min-width:25px;min-height:23px;padding:0 7px;border:1px solid #53657b;border-radius:7px;background:#111b2a;color:#edf5ff;font-size:14px;line-height:1}
+.orbit-subject-daily-scroll{position:relative;width:100%;height:58px;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:#80527f #0d1118}
+.orbit-subject-daily-scroll canvas{display:block;height:58px;max-width:none;touch-action:pan-x pan-y}
+.orbit-subject-hour-tip{position:absolute;top:2px;z-index:3;max-width:190px;padding:3px 7px;border:1px solid #ffffff66;border-radius:6px;background:#101722ed;color:#fff;font-size:10px;white-space:nowrap;pointer-events:none}
+.orbit-subject-hour-tip[hidden]{display:none}
+@media(max-width:520px){.orbit-subject-daily-set{padding-left:7px;padding-right:7px}.orbit-subject-daily-tools{gap:4px;font-size:9px}.orbit-subject-daily-tools button{min-width:23px;min-height:22px;padding:0 6px}}
+
+.orbit-subject-daily-axis-label{color:#aebdcd;font-size:9px;white-space:nowrap}
+@media(max-width:380px){.orbit-subject-daily-axis-label{display:none}}
+
+.orbit-subject-daily-range{display:flex;align-items:center;gap:3px;white-space:nowrap}
+.orbit-subject-daily-range button{min-width:38px;min-height:22px;padding:0 5px;border:1px solid #53657b;border-radius:6px;background:#111b2a;color:#dce8f5;font-size:9px;line-height:1}
+.orbit-subject-daily-range button.selected{border-color:#5db9dc;background:#1b3b53;color:#fff}
+@media(max-width:520px){.orbit-subject-daily-head{gap:5px}.orbit-subject-daily-range{gap:2px}.orbit-subject-daily-range button{min-width:34px;padding:0 4px}.orbit-subject-daily-tools{gap:3px}}
+
