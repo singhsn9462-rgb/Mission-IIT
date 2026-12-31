@@ -1,0 +1,13 @@
+StudyOrbit IIT — C2.66 Consistency Update Synchronization
+
+Base ZIP: StudyOrbit-IIT-C2.65-Consistency-Reward-Tuning.zip
+
+Changes
+- Rebind the Daily Log module to the current tracker state before mutating a date record.
+- Synchronize the Daily Log module after asynchronous IndexedDB recovery replaces the main state object.
+- Reload the selected Daily Log date after restore/reset so form values match the active saved record.
+- Keep same-date updates as replacements; no duplicate daily entries are created.
+- After Save / Update, show the freshly recalculated Overall Consistency to two decimal places in the status line.
+- Bump the service-worker cache identity and feature-script query version so deployed clients request the current app code.
+- Preserve C2.65 scoring: positive SC coefficient 3.2; bonus cap coefficient 3.4; trigger 1.26; slope 1.2; negative SC and Vacant Time penalty curves unchanged.
+- No theme or unrelated feature redesign.

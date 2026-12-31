@@ -1,0 +1,10 @@
+C2.66 Validation
+
+- Confirmed same-date Daily Log save assigns the replacement entry into the active state.orbit.daily object.
+- Confirmed the save routine persists the active state, rerenders app summaries, and recalculates Overall Consistency from current study and Vacant Time records.
+- Confirmed asynchronous IndexedDB state recovery emits a state-replaced event; the Daily Log module rebinds its state reference and reloads the selected date.
+- Confirmed restore/reset also rebinds the module and reloads the selected date.
+- Confirmed the post-save status reports the recomputed Overall Consistency at two-decimal precision.
+- Confirmed C2.65 scoring coefficients remain unchanged: positive SC 3.2, bonus cap 3.4, trigger 1.26, slope 1.2.
+- Service-worker cache and feature-script URL versions advanced to C2.66.
+- Static source assertions passed. Runtime testing in a full browser could not be completed in this environment.

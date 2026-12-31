@@ -1,11 +1,11 @@
-/* StudyOrbit IIT C2.63 — average Study Time consistency reference. */
-const CACHE_NAME = 'studyorbit-tracker-c263-average-study-reference-v1';
+/* StudyOrbit IIT C2.66 — Daily Log consistency update synchronization. */
+const CACHE_NAME = 'studyorbit-tracker-c266-daily-consistency-write-through-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c262-vacant-consistency-conversion',
+  './studyorbit-features.js?v=c266-daily-consistency-write-through',
   './studyorbit-features.css?v=c259-consistency-scoring-curves',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
