@@ -1,13 +1,13 @@
-# StudyOrbit IIT — Current code map (C2.59 review candidate)
+# StudyOrbit IIT — Current code map (C2.60)
 
-C2.59 is a review candidate based on the supplied C2.58 archive. Current candidate changes:
+C2.60 is based on the supplied C2.59 fixed package and implements the two approved scoring updates:
 
-- `index.html`: latest Daily Study Hours reference multipliers; revised Base Vacant Time and Benchmark Extra Vacant Time penalties; 75:25 Overall Consistency weighting; shape-preserving cubic curves in the Summary Consistency, Study Hours, and Vacant Time metric graphs. Underlying graph data and the Overall Progress graph remain unchanged.
-- `sw.js`: C2.59 cache identity and aligned feature asset URLs.
-- `README.md`: C2.59 review-candidate notes.
-- `StudyOrbit-C2.59-Changed-Files.txt` and `StudyOrbit-C2.59-Validation.txt`: candidate change and verification records.
+- `index.html`: latest Daily Study Hours reference multipliers and 75:25 Overall Consistency weighting retained; Base Vacant Time Penalty interpolates through the approved 2h–16h anchors with a −160 cap; SC positive daily reward is `3.6×tanh(1.25r)` plus a continuous bonus above 1.26× Reference Target; the negative SC formula, existing sub-2h vacant curve, extra vacant penalty, benchmark selection, score clamps, and metric graph rendering remain unchanged.
+- `sw.js`: C2.60 cache identity. The existing feature JavaScript/CSS cache URLs remain unchanged because those assets were not edited.
+- `README.md`: C2.60 scoring behaviour and scope.
+- `StudyOrbit-C2.60-Changed-Files.txt` and `StudyOrbit-C2.60-Validation.txt`: exact change list and source-level verification record.
 
-The C2.58 subject-wise daily-hour chart work, two-column five-card grid, IQB/CPI, To-Do, existing tracker state schema, and unrelated UI remain unchanged. The consistency score replay and the existing 0–100.5 VC / 0–100 OC clamps are retained, so clamp saturation can produce flat sections in the score.
+The C2.58 subject-wise daily-hour chart work, IQB/CPI, To-Do, saved tracker schema, theme, and unrelated UI remain unchanged. The existing SC cumulative 0–100 clamp, VC 0–100.5 clamp, and OC 0–100 clamp remain in place.
 
 ---
 

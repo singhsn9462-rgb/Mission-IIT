@@ -1,5 +1,5 @@
-/* StudyOrbit IIT C 2.59 — consistency scoring and summary metric curve refinements. */
-const CACHE_NAME = 'studyorbit-tracker-c259-consistency-scoring-curves-v1';
+/* StudyOrbit IIT C 2.60 — expanded vacant-time base penalty and SC bonus scoring. */
+const CACHE_NAME = 'studyorbit-tracker-c260-vacant-base-sc-and-bonus-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',

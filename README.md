@@ -1,3 +1,15 @@
+# StudyOrbit IIT — C2.60 (Consistency Scoring Update)
+
+C2.60 is based on the supplied C2.59 fixed package and implements the two newly approved scoring changes only. The Base Vacant Time Penalty now interpolates through the approved 2h–16h anchor table and is capped at −160 for 16h and above; the established sub-2h curve remains unchanged. The Benchmark Extra Vacant Time Penalty, lowest-three-of-the-latest-15-prior-days benchmark, and VC aggregation/clamp remain unchanged.
+
+Study Hours Consistency (SC) retains its existing negative daily response, while the positive base reward changes from `3.2×tanh(1.25r)` to `3.6×tanh(1.25r)`. A separate smooth bonus is added when Study Hours exceed 1.26× the Reference Target: `3.5×tanh(1.2×max(0, StudyHours/Reference−1.26))`. There are no fixed reward intervals. The bonus approaches +3.5 asymptotically. The cumulative SC 0–100 clamp and 75:25 SC:VC Overall Consistency weighting remain unchanged.
+
+No IQB/CPI, Daily Log input, saved-record schema, visual theme, or unrelated feature logic was changed. Source-level checks are documented in `StudyOrbit-C2.60-Validation.txt`; no live GitHub Pages or interactive browser deployment test is claimed.
+
+See `StudyOrbit-C2.60-Changed-Files.txt` for the exact file scope.
+
+---
+
 # StudyOrbit IIT — C2.59 (review candidate)
 
 C2.59 is based on the supplied C2.58 archive. It applies the approved scoring revisions: the Daily Study Hours reference multipliers are updated to the latest table; Overall Consistency changes to 75% Study Hours Consistency + 25% Vacant Time Consistency; the revised Base Vacant Time Penalty anchors cap at −80; and the Benchmark Extra Vacant Time Penalty anchors cap at −30. The existing lowest-three-of-the-latest-15-prior-recorded-days benchmark and the existing VC average/clamp aggregation are retained. Base + Extra remains uncapped before aggregation.

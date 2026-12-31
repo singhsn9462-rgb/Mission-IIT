@@ -1,0 +1,24 @@
+StudyOrbit IIT — C2.60 Validation
+=================================
+Base: Uploaded StudyOrbit-IIT-C2.59-Consistency-Scoring-Fixed.zip.
+Scope: Verify the approved Base Vacant Time Penalty table and SC positive-reward/bonus update.
+
+PASSED
+- Source ZIP was extracted successfully before editing.
+- Four inline JavaScript blocks in index.html passed `node --check`.
+- studyorbit-features.js, studyorbit-todo.js, and sw.js passed `node --check`.
+- index.html parsed successfully with Python HTMLParser.
+- All 29 approved Base Vacant Time Penalty anchors from 2h through 16h returned their exact configured values in an executable Node test.
+- Linear interpolation between anchors was verified (including 7.25h = −94.25); 16h and values above 16h return −160.
+- Existing sub-2h curve boundary at 1.3h remains −30; the 1.3h–2h interpolation remains smooth and ends at −30.77.
+- SC positive base reward uses `3.6×tanh(1.25r)`.
+- Additional SC bonus uses `3.5×tanh(1.2×max(0, StudyHours/Reference−1.26))`; the bonus is zero through 1.26× and rises continuously above the threshold without fixed intervals.
+- The positive SC response was sampled from 1.26× through 4× and verified to increase monotonically; the asymptotic positive daily reward approaches +7.1 points (3.6 base + 3.5 bonus).
+- The negative SC formula remains `−15×tanh(1.25×|r|)` and was checked against its existing calculation.
+- Both SC score replay functions in index.html use the same shared daily SC calculation helper.
+- Daily Study Hours reference multiplier table, 75:25 SC:VC weighting, cumulative SC clamp, vacant benchmark selection, Benchmark Extra Vacant Time Penalty, VC/OC clamps, and unrelated features were not changed.
+- Service Worker cache identity updated to a unique C2.60 value so the edited app shell is refreshed.
+
+NOT VERIFIED
+- No live GitHub Pages deployment test or full interactive Chromium/browser session was performed.
+- The user's localStorage/tracker dataset is not part of the ZIP, so personalized historical score examples were not replayed.

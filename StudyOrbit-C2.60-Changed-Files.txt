@@ -1,0 +1,30 @@
+StudyOrbit IIT — C2.60 Changed Files
+===================================
+Base: Uploaded StudyOrbit-IIT-C2.59-Consistency-Scoring-Fixed.zip.
+Scope: Implement only the two approved consistency-scoring changes.
+
+MODIFIED EXISTING FILES (4)
+1. index.html
+   - Updated the Base Vacant Time Penalty anchors from 2h through 16h to the final approved table.
+   - Uses linear interpolation between adjacent approved anchors, preserving smooth changes between listed half-hour values.
+   - Keeps the established sub-2h curve and 1.3h–2h transition unchanged.
+   - Caps Base Vacant Time Penalty at −160 for 16h and all higher values.
+   - Changes the positive SC base reward from 3.2×tanh(1.25r) to 3.6×tanh(1.25r).
+   - Adds a separate continuous bonus: 3.5×tanh(1.2×max(0, StudyHours/Reference−1.26)). It is zero through 1.26× and rises smoothly above that threshold, without fixed intervals.
+   - Keeps the negative SC formula, reference-target multiplier table, cumulative 0–100 SC clamp, 75:25 SC:VC weighting, vacant benchmark, extra vacant penalty, VC aggregation/clamps, and unrelated UI/logic unchanged.
+2. sw.js
+   - Updated the cache identity to C2.60 so clients can pick up the changed index.html.
+3. README.md
+   - Added C2.60 scoring implementation notes and scope.
+4. CODEBASE-MAP.md
+   - Updated the current code map to C2.60.
+
+ADDED FILES (2)
+- StudyOrbit-C2.60-Changed-Files.txt
+- StudyOrbit-C2.60-Validation.txt
+
+DELETED FILES
+- None.
+
+UNCHANGED
+- All other existing files, including studyorbit-features.js, studyorbit-features.css, studyorbit-todo.js, studyorbit-todo.css, manifest/assets, IQB/CPI, To-Do, saved-record schema, theme, and unrelated features.
