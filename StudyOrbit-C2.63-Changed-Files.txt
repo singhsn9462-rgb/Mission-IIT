@@ -1,0 +1,13 @@
+StudyOrbit IIT — C2.63 Changed Files
+===================================
+Base: StudyOrbit-IIT-C2.62-Vacant-Consistency-Fix.zip
+
+Modified:
+- index.html
+  - Study Consistency now uses the prior recorded average Study Time directly as its reference.
+  - The multiplier-based studyReferenceTarget() calculation remains in the code, but is no longer used by the Study Consistency scoring/replay paths.
+  - First recorded Study day retains the existing 4h fallback reference.
+- sw.js
+  - Updated service-worker cache identity to C2.63 so clients do not remain on the previous cached app shell.
+
+No other existing files were intentionally modified or deleted.

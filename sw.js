@@ -1,11 +1,11 @@
-/* StudyOrbit IIT C 2.61 — unified smooth curves across tracker line graphs. */
-const CACHE_NAME = 'studyorbit-tracker-c261-unified-line-curve-v1';
+/* StudyOrbit IIT C2.63 — average Study Time consistency reference. */
+const CACHE_NAME = 'studyorbit-tracker-c263-average-study-reference-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c261-unified-line-curve',
+  './studyorbit-features.js?v=c262-vacant-consistency-conversion',
   './studyorbit-features.css?v=c259-consistency-scoring-curves',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'

@@ -714,7 +714,7 @@ function consistencyTrend(records){
  for(const item of records){
   const hours=Math.max(0,Number(item.hours)||0);
   const average=prior.length?prior.reduce((sum,v)=>sum+v,0)/prior.length:0;
-  const reference=prior.length?studyReferenceTarget(average):4;
+  const reference=prior.length?average:4;
   const change=studyDailyConsistencyChange(hours,reference);
   score=Math.max(0,Math.min(100,score+change));
   out.push({date:item.date,hours,reference,score});prior.push(hours);
@@ -763,12 +763,17 @@ function vacantTimeDelta(value,benchmark=null){
  const extra=benchmark===null?0:Math.max(0,Number(value)-benchmark);
  return base+vacantExtraPenalty(extra);
 }
+// C2.62: convert the historical average penalty across the full approved 0–190 range.
+function vacantPenaltyToConsistency(averagePenalty){
+ const p=Math.min(190,Math.max(0,-(Number(averagePenalty)||0)));
+ return 100*Math.pow(1-p/190,1.9);
+}
 function vacantTimeComponent(daily=state.orbit?.daily||{},until=localISODate()){
  const entries=vacantTimeEntries(daily,until);if(!entries.length)return 100;
  let total=0;
  entries.forEach((item,index)=>{const benchmark=vacantBenchmark(entries.slice(0,index));total+=vacantTimeDelta(item.hours,benchmark);});
- const averageDelta=total/entries.length;
- return Math.max(0,Math.min(100.5,100+averageDelta));
+ const averagePenalty=total/entries.length;
+ return vacantPenaltyToConsistency(averagePenalty);
 }
 function overallConsistencyTrend(records=studyRecords(),daily=state.orbit?.daily||{}){
  const studyByDate=new Map(records.map(item=>[item.date,item]));
@@ -777,9 +782,9 @@ function overallConsistencyTrend(records=studyRecords(),daily=state.orbit?.daily
  let studyScore=100,vacantDeltaTotal=0,vacantCount=0;const prior=[],vacantPrior=[];const out=[];
  for(const date of dates){
   const study=studyByDate.get(date);
-  if(study){const hours=Math.max(0,Number(study.hours)||0),average=prior.length?prior.reduce((sum,v)=>sum+v,0)/prior.length:0,reference=prior.length?studyReferenceTarget(average):4,change=studyDailyConsistencyChange(hours,reference);studyScore=Math.max(0,Math.min(100,studyScore+change));prior.push(hours);}
+  if(study){const hours=Math.max(0,Number(study.hours)||0),average=prior.length?prior.reduce((sum,v)=>sum+v,0)/prior.length:0,reference=prior.length?average:4,change=studyDailyConsistencyChange(hours,reference);studyScore=Math.max(0,Math.min(100,studyScore+change));prior.push(hours);}
   const vacant=vacantByDate.get(date);if(vacant){const benchmark=vacantBenchmark(vacantPrior);vacantDeltaTotal+=vacantTimeDelta(vacant.hours,benchmark);vacantCount++;vacantPrior.push(vacant);}
-  const vacantScore=vacantCount?Math.max(0,Math.min(100.5,100+vacantDeltaTotal/vacantCount)):100;
+  const vacantScore=vacantCount?vacantPenaltyToConsistency(vacantDeltaTotal/vacantCount):100;
   const score=Math.max(0,Math.min(100,0.75*studyScore+0.25*vacantScore));
   out.push({date,studyScore,vacantScore,score});
  }
@@ -998,7 +1003,7 @@ if("serviceWorker" in navigator){
   }).catch(error=>console.error("StudyOrbit service worker registration failed:",error));
  });
 }
-</script><script src="./studyorbit-features.js?v=c261-unified-line-curve"></script><script src="./studyorbit-todo.js?v=c23"></script><script>
+</script><script src="./studyorbit-features.js?v=c262-vacant-consistency-conversion"></script><script src="./studyorbit-todo.js?v=c23"></script><script>
 (()=>{'use strict';
  const completedCard=document.querySelector('#summary .stat:has(#completedCount)');
  const totalCard=document.querySelector('#summary .stat:has(#totalChapters)');

@@ -1,0 +1,18 @@
+StudyOrbit IIT — C2.63 Validation
+================================
+Base: User-provided C2.62 Vacant Consistency Fix ZIP.
+Scope: Change only the Study Consistency reference from multiplier-based expected Study Time to the prior average Study Time.
+
+PASSED
+- Study Consistency history replay uses prior average Study Time directly.
+- Active Overall Consistency replay uses prior average Study Time directly.
+- First recorded Study day retains the existing 4h fallback reference.
+- studyReferenceTarget() and its multiplier tiers remain in the source; they are not used by the two Study Consistency scoring paths.
+- C2.62 Vacant Consistency conversion and penalty/benchmark functions remain unchanged.
+- Overall Consistency 75:25 SC/VC weighting remains unchanged.
+- Service-worker cache identity updated to C2.63.
+- No existing files deleted.
+
+NOT VERIFIED
+- No live GitHub Pages deployment or interactive browser/device session was performed.
+- No personal localStorage records were available for a user-specific score replay.
