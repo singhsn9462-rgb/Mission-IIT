@@ -1,3 +1,11 @@
+# StudyOrbit IIT — C2.58
+
+C2.58 is based on C2.57 and makes only the requested final refinements to Analysis → Main Analysis → Subject-wise Daily Study Hours: bar width is fixed at 14px (slightly narrower, leaving more space between consecutive bars); the subject-coloured curve is reduced to 0.45px with a minimal glow and uses monotone cubic interpolation through each consecutive bar-top centre, preventing the curve from overshooting between readings; and the explanatory “Subject Consistency Index · 28-day rolling window…” paragraph below the charts is removed. OC remains white; Maths, Physics, PC and IOC retain their subject colours.
+
+No study-hour data, aggregation, averages, consistency calculations, card layout, chart controls, or unrelated feature was changed. See `StudyOrbit-C2.58-Changed-Files.txt` and `StudyOrbit-C2.58-Validation.txt` for scope and checks.
+
+---
+
 # StudyOrbit IIT — C2.57
 
 C2.57 is based on C2.56 and refines only Analysis → Main Analysis → Daily Study Hours → Subject-wise Daily Study Hours. The five subject charts are arranged as separate fixed-height cards in a two-column grid (Maths/Physics, PC/OC, IOC in the final left-hand card). Each card retains independent Overall/Current and zoom controls. Each default viewport is sized for at least 15 date slots; the timeline extends horizontally as more dates accumulate. Bars use a constant 17px width, and the thin smooth curve follows each bar-top centre in the subject colour (OC remains white).

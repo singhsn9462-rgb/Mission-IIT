@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C 2.57 — two-column subject-wise daily-hour chart cards. */
-const CACHE_NAME = 'studyorbit-tracker-c257-subject-daily-grid-cards-v1';
+/* StudyOrbit IIT C 2.58 — fixed-width bars and thin monotone subject curves. */
+const CACHE_NAME = 'studyorbit-tracker-c258-subject-bar-polish-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c257-subject-daily-grid-cards',
-  './studyorbit-features.css?v=c257-subject-daily-grid-cards',
+  './studyorbit-features.js?v=c258-subject-bar-polish',
+  './studyorbit-features.css?v=c258-subject-bar-polish',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];

@@ -1,0 +1,34 @@
+StudyOrbit IIT — C2.58 Changed Files
+===================================
+Base: StudyOrbit-C2.57-Subject-Daily-Study-Hours-Grid.zip
+Scope: Only the requested refinements to Analysis → Main Analysis → Subject-wise Daily Study Hours.
+
+MODIFIED EXISTING FILES (5)
+1. studyorbit-features.js
+   - Reduced fixed bar width from 17px to 14px; slot/timeline spacing is unchanged, so the gap between consecutive bars increases.
+   - Reduced the curve stroke from 1.35px to 0.45px and reduced its glow to a minimal blur.
+   - Replaced the overshooting cardinal spline with monotone cubic interpolation (PCHIP-style tangents). The curve passes through every consecutive valid bar-top centre and stays between the two readings on each interval, rather than rising above/below them.
+   - Removed only the explanatory “Subject Consistency Index · 28-day rolling window…” paragraph below the subject graphs.
+   - Retained the Subject/Avg Study Hours/Consistency summary table and all calculations.
+2. index.html
+   - Updated feature asset cache-busting version to C2.58.
+3. sw.js
+   - Updated Service Worker cache identity and matching feature asset URLs to C2.58.
+4. README.md
+   - Added C2.58 release notes.
+5. CODEBASE-MAP.md
+   - Updated current release scope and file map.
+
+ADDED FILES (2)
+- StudyOrbit-C2.58-Changed-Files.txt
+- StudyOrbit-C2.58-Validation.txt
+
+DELETED FILES
+- None.
+
+UNCHANGED
+- studyorbit-features.css and all other CSS files.
+- Five-card, two-column chart layout, card dimensions, date axis and 15-slot default timeline.
+- Independent Overall/Current and Zoom controls, horizontal scrolling and tap-to-read interaction.
+- Daily Log inputs and records, subject-hour aggregation, averages, Subject Consistency calculations, local storage and schema.
+- All other Analysis graphs, IQB/CPI, To-Do, icons, images, manifest and unrelated runtime code.

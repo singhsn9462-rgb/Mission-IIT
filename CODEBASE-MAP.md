@@ -1,14 +1,14 @@
-# StudyOrbit IIT — Current code map (C2.57)
+# StudyOrbit IIT — Current code map (C2.58)
 
-This refinement is based on C2.56. Current changes:
+This refinement is based on C2.57. Current release changes:
 
-- `studyorbit-features.js`: replaces only the Subject-wise Daily Study Hours multi-series line graph with five individually controlled subject bar charts; Daily Log and subject-hour calculations remain unchanged.
-- `index.html`: C2.57 feature JS/CSS cache-busting URLs.
-- `sw.js`: C2.57 cache identity and aligned feature asset URLs.
-- `StudyOrbit-C2.57-Changed-Files.txt` and `StudyOrbit-C2.57-Validation.txt`: C2.57 refinement scope and checks.
-- `studyorbit-features.css`: two-column fixed-height card grid, 17px fixed bar width and independently scrollable chart boxes.
+- `studyorbit-features.js`: subject-wise daily-hour bars are now 14px wide; the connecting subject-coloured curve is 0.45px and uses monotone cubic interpolation through consecutive bar-top centres; the explanatory Subject Consistency Index paragraph below the subject charts is removed.
+- `index.html`: C2.58 feature JS/CSS cache-busting URLs.
+- `sw.js`: C2.58 cache identity and aligned feature asset URLs.
+- `README.md`: C2.58 release notes.
+- `StudyOrbit-C2.58-Changed-Files.txt` and `StudyOrbit-C2.58-Validation.txt`: C2.58 scope and verification records.
 
-The previous C2.54, C2.1 and earlier sections below are retained as historical map notes; they are not the current runtime release description.
+The two-column five-card chart grid and its layout styles remain as introduced in C2.57; `studyorbit-features.css` is unchanged in C2.58. No Daily Log data, subject-hour aggregation, averages, consistency calculations, storage logic, IQB/CPI, To-Do, or unrelated Analysis graph code was changed.
 
 ---
 

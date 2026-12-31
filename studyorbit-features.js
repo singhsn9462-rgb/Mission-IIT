@@ -1,4 +1,4 @@
-/* StudyOrbit IIT features C 2.56. Refined glowing subject-wise bars and smooth curve. */
+/* StudyOrbit IIT features C 2.58. Refined subject-hour bars and monotone thin curves. */
 (()=>{'use strict';
 const $=id=>document.getElementById(id), today=()=>localISODate(), num=v=>Number.isFinite(Number(v))?Number(v):0;
 const iso=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d+'T12:00:00'));
@@ -468,7 +468,7 @@ function drawSubjectDailyHoursGraphs(host){
   const scale=Number(scroller.dataset.scale)||1,viewWidth=scroller.clientWidth,left=29,rightPad=7;
   // At 1x, the viewport is divided into at least 15 date slots. Slot spacing may grow/shrink with zoom,
   // but each bar keeps the same physical width for the entire history.
-  const baseStep=Math.max(8,(viewWidth-left-rightPad)/15),step=Math.max(8,baseStep*scale),barWidth=17;
+  const baseStep=Math.max(8,(viewWidth-left-rightPad)/15),step=Math.max(8,baseStep*scale),barWidth=14;
   const width=Math.max(viewWidth,Math.ceil(left+n*step+rightPad)),height=190,dpr=window.devicePixelRatio||1;
   canvas.style.width=width+'px';canvas.style.height=height+'px';canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
   const ctx=canvas.getContext('2d');if(!ctx)return;ctx.scale(dpr,dpr);ctx.clearRect(0,0,width,height);
@@ -494,21 +494,41 @@ function drawSubjectDailyHoursGraphs(host){
    }
    points.push({x:cx,y:cy});
   }
-  // A thin, subject-coloured cardinal spline passes through every bar-top centre.
-  // The longer tangents create a visibly flowing curve rather than a near-straight connector.
+  // A very thin subject-coloured monotone cubic curve passes through every bar-top centre.
+  // PCHIP-style tangents keep each interval between its two readings (no forced overshoot).
   const curveColor=data.name==='OC'?'#f8f8ff':(data.color||'#dce8f5');
   let segment=[];const drawCurve=()=>{
    if(!segment.length)return;
-   ctx.save();ctx.strokeStyle=curveColor;ctx.lineWidth=1.35;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=curveColor;ctx.shadowBlur=4;ctx.beginPath();
-   if(segment.length===1){ctx.arc(segment[0].x,segment[0].y,1,0,Math.PI*2);ctx.fillStyle=curveColor;ctx.fill();}
+   ctx.save();ctx.strokeStyle=curveColor;ctx.lineWidth=.45;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=curveColor;ctx.shadowBlur=.8;ctx.beginPath();
+   if(segment.length===1){ctx.arc(segment[0].x,segment[0].y,.55,0,Math.PI*2);ctx.fillStyle=curveColor;ctx.fill();}
    else{
+    const count=segment.length,intervals=[],slopes=[],tangents=new Array(count).fill(0);
+    for(let i=0;i<count-1;i++){
+     const dx=Math.max(.001,segment[i+1].x-segment[i].x);
+     intervals.push(dx);slopes.push((segment[i+1].y-segment[i].y)/dx);
+    }
+    const endpointSlope=(h0,h1,d0,d1)=>{
+     let m=((2*h0+h1)*d0-h0*d1)/(h0+h1);
+     if(d0===0||Math.sign(m)!==Math.sign(d0))return 0;
+     if(d1!==0&&Math.sign(d0)!==Math.sign(d1)&&Math.abs(m)>Math.abs(3*d0))m=3*d0;
+     return m;
+    };
+    if(count===2){tangents[0]=tangents[1]=slopes[0];}
+    else{
+     tangents[0]=endpointSlope(intervals[0],intervals[1],slopes[0],slopes[1]);
+     for(let i=1;i<count-1;i++){
+      const before=slopes[i-1],after=slopes[i];
+      if(before===0||after===0||Math.sign(before)!==Math.sign(after)){tangents[i]=0;continue;}
+      const w1=2*intervals[i]+intervals[i-1],w2=intervals[i]+2*intervals[i-1];
+      tangents[i]=(w1+w2)/(w1/before+w2/after);
+     }
+     tangents[count-1]=endpointSlope(intervals[count-2],intervals[count-3],slopes[count-2],slopes[count-3]);
+    }
     ctx.moveTo(segment[0].x,segment[0].y);
-    for(let i=0;i<segment.length-1;i++){
-     const a=segment[i],b=segment[i+1],prev=segment[Math.max(0,i-1)],next=segment[Math.min(segment.length-1,i+2)];
-     const tension=1.25;
-     let c1x=a.x+(b.x-prev.x)*tension/6,c1y=a.y+(b.y-prev.y)*tension/6;
-     let c2x=b.x-(next.x-a.x)*tension/6,c2y=b.y-(next.y-a.y)*tension/6;
-     c1y=Math.max(top-2,Math.min(bottom+1,c1y));c2y=Math.max(top-2,Math.min(bottom+1,c2y));
+    for(let i=0;i<count-1;i++){
+     const a=segment[i],b=segment[i+1],dx=intervals[i];
+     const c1x=a.x+dx/3,c1y=a.y+tangents[i]*dx/3;
+     const c2x=b.x-dx/3,c2y=b.y-tangents[i+1]*dx/3;
      ctx.bezierCurveTo(c1x,c1y,c2x,c2y,b.x,b.y);
     }
    }
@@ -597,7 +617,7 @@ function renderSmartDiagnosis(windowDays){
 }
 function renderAnalysis(){const window=$('orbWindow').value,days=effectiveDates(window),rows=dataFor(days),q=rows.filter(x=>x.kind==='qb'||x.kind==='rev'),hour=points(days,x=>x.kind==='hours',x=>x.hours),attempt=points(days,x=>x.kind==='qb'||x.kind==='rev',x=>num(x.solved)),correct=points(days,x=>x.kind==='qb'||x.kind==='rev',x=>num(x.correct)),wrong=points(days,x=>x.kind==='qb'||x.kind==='rev',x=>num(x.wrong)),selectedStudyRecords=windowStudyRecords(window),selectedConsistency=studyConsistency(window),consistencyHistory=overallConsistencyTrend(studyRecords(),o.daily||{});const cumulative=arr=>{let n=0;return arr.map(x=>{if(!Number.isFinite(x.value))return null;n+=x.value;return n})};const labels=days;
  const totalHours=hour.reduce((n,x)=>n+(Number.isFinite(x.value)?x.value:0),0),recordedHourDays=hour.filter(x=>Number.isFinite(x.value)).length,recordedQuestionDays=attempt.filter(x=>Number.isFinite(x.value)).length,qTotals=qbTotals(q),totalAttempt=qTotals.taken,totalAnswered=qTotals.answered,totalCorrect=qTotals.correct,totalTime=qTotals.time;$('orbAnalysisOverview').innerHTML=`<div class="orbit-metrics"><div class="stat"><span>Effective Working Days</span><strong>${days.length}</strong></div><div class="stat"><span>Study Hours / Day</span><strong>${recordedHourDays?fmt(totalHours/recordedHourDays,2):'N/A'}</strong></div><div class="stat"><span>Questions / Day</span><strong>${recordedQuestionDays?fmt(totalAttempt/recordedQuestionDays,2):'N/A'}</strong></div><div class="stat"><span>Accuracy</span><strong>${totalAnswered?fmtPct(ratioPct(totalCorrect,totalAnswered))+'%':'N/A'}</strong></div><div class="stat"><span>Avg Time / Question</span><strong>${totalAttempt?fmt(totalTime/totalAttempt,2)+' min':'N/A'}</strong></div><div class="stat"><span>Consistency Meter</span><strong>${consistencyHistory.length?fmt(selectedConsistency,1)+'%':'N/A'}</strong><small>Study-hour consistency · selected window</small></div></div>`;renderSmartDiagnosis(days);
- const subjectHourKey=({'Maths':'Maths','Physics':'Physics','Physical Chemistry':'PC','Organic Chemistry':'OC','Inorganic Chemistry':'IOC'});const subjectHourSeries=Object.fromEntries(subjects.map(sub=>[sub,points(days,x=>x.kind==='hours',x=>num(x.subjectHours?.[subjectHourKey[sub]]))]));const subjectStats='<div class="note">Subject Consistency Index · 28-day rolling window: 45% study frequency + 30% gap continuity + 25% weekly stability. Questions taken per practice day, answered-based accuracy and subject-test trends use a 50% / 30% / 20% adjustment across consecutive 14-day periods, capped at ±5 points. Accuracy trend is used only when each period has at least 20 Question Answered. Gaps of 3+ consecutive zero or under-15-minute days count as long gaps. Missing Daily Log dates count as zero; legacy total-only dates are not assigned to individual subjects.</div><div class="orbit-study-summary-strip">'+analysisTable(['Subject','Avg Study Hours / Day','Consistency (28d)'],subjects.map(sub=>{const ss=subjectHourSeries[sub],valid=ss.filter(x=>Number.isFinite(x.value)),mean=valid.length?valid.reduce((n,x)=>n+x.value,0)/valid.length:0,score=subjectConsistency(sub);return [sub,valid.length?fmt(mean,2)+' h':'N/A',score===null?'N/A':fmt(score.score,1)+'%'+(score.provisional?' · provisional':'')]}))+'</div>';$('orbStudyCharts').innerHTML=statsText(hour,'Study Hours',' h',true,selectedConsistency)+graph('Daily Study Hours',labels,[{name:'Study hours',values:hour.map(x=>x.value)},{name:'Vacant Time',color:'#facc15',values:days.map(d=>isValidVacantTimeEntry(o.daily[d])?num(o.daily[d].vacantTime):null)}])+subjectDailyHoursGraphs(labels,[{name:'Maths',color:'#3b82f6',values:subjectHourSeries['Maths'].map(x=>x.value)},{name:'Physics',color:'#ff69b4',values:subjectHourSeries['Physics'].map(x=>x.value)},{name:'PC',color:'#22c55e',values:subjectHourSeries['Physical Chemistry'].map(x=>x.value)},{name:'OC',color:'#facc15',values:subjectHourSeries['Organic Chemistry'].map(x=>x.value)},{name:'IOC',color:'#ef4444',values:subjectHourSeries['Inorganic Chemistry'].map(x=>x.value)}])+subjectStats;
+ const subjectHourKey=({'Maths':'Maths','Physics':'Physics','Physical Chemistry':'PC','Organic Chemistry':'OC','Inorganic Chemistry':'IOC'});const subjectHourSeries=Object.fromEntries(subjects.map(sub=>[sub,points(days,x=>x.kind==='hours',x=>num(x.subjectHours?.[subjectHourKey[sub]]))]));const subjectStats='<div class="orbit-study-summary-strip">'+analysisTable(['Subject','Avg Study Hours / Day','Consistency (28d)'],subjects.map(sub=>{const ss=subjectHourSeries[sub],valid=ss.filter(x=>Number.isFinite(x.value)),mean=valid.length?valid.reduce((n,x)=>n+x.value,0)/valid.length:0,score=subjectConsistency(sub);return [sub,valid.length?fmt(mean,2)+' h':'N/A',score===null?'N/A':fmt(score.score,1)+'%'+(score.provisional?' · provisional':'')]}))+'</div>';$('orbStudyCharts').innerHTML=statsText(hour,'Study Hours',' h',true,selectedConsistency)+graph('Daily Study Hours',labels,[{name:'Study hours',values:hour.map(x=>x.value)},{name:'Vacant Time',color:'#facc15',values:days.map(d=>isValidVacantTimeEntry(o.daily[d])?num(o.daily[d].vacantTime):null)}])+subjectDailyHoursGraphs(labels,[{name:'Maths',color:'#3b82f6',values:subjectHourSeries['Maths'].map(x=>x.value)},{name:'Physics',color:'#ff69b4',values:subjectHourSeries['Physics'].map(x=>x.value)},{name:'PC',color:'#22c55e',values:subjectHourSeries['Physical Chemistry'].map(x=>x.value)},{name:'OC',color:'#facc15',values:subjectHourSeries['Organic Chemistry'].map(x=>x.value)},{name:'IOC',color:'#ef4444',values:subjectHourSeries['Inorganic Chemistry'].map(x=>x.value)}])+subjectStats;
  // Daily chart uses the existing date-bucketed QB/revision points, not running sums.
  // The cumulative summary below deliberately uses the entire tracker history through today,
  // independent of the graph's selected 7/30/all-time analysis window.

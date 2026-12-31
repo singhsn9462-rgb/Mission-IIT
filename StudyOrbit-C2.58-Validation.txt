@@ -1,0 +1,28 @@
+StudyOrbit IIT — C2.58 Validation
+================================
+Base: C2.57
+
+PASSED
+- node --check: studyorbit-features.js.
+- node --check: sw.js.
+- manifest.json parses as valid JSON.
+- index.html parses with Python HTMLParser.
+- studyorbit-features.css and studyorbit-todo.css parse with tinycss2 without stylesheet-level errors.
+- index.html feature JS/CSS cache query versions match the Service Worker CORE URLs.
+- C2.58 Service Worker cache identity is present.
+- The bar renderer uses a fixed 14px bar width; date slot spacing remains unchanged.
+- The curve renderer uses a 0.45px stroke, minimal shadow blur, and monotone cubic interpolation through consecutive bar-top centres.
+- Targeted interpolation harness sampled 24 adjacent intervals across rising, falling, peak, valley and flat-step patterns; no interval overshot either endpoint reading.
+- The explanatory Subject Consistency Index paragraph is absent from the rendered subject chart area; the summary strip/table remains present.
+- Compared against C2.57, exactly 5 existing files changed: studyorbit-features.js, index.html, sw.js, README.md and CODEBASE-MAP.md.
+- All other existing files are byte-identical; no existing files deleted.
+- ZIP archive integrity check passed after packaging.
+
+NOT VERIFIED
+- Full Chromium screenshot / interactive browser test was not completed in this environment; final tablet-rendered appearance and touch interaction are not certified.
+- Live GitHub Pages deployment was not tested.
+
+SCOPE / DATA SAFETY
+- This is a chart presentation/rendering refinement only.
+- No Daily Log input, stored record, localStorage key, subject-hour aggregation, average formula, Subject Consistency formula, IQB/CPI logic, To-Do logic or unrelated Analysis graph code was changed.
+- The Subject Consistency summary table remains; only the explanatory paragraph above it was removed.
