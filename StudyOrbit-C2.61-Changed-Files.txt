@@ -1,0 +1,33 @@
+StudyOrbit IIT — C2.61 Changed Files
+===================================
+Base: Uploaded StudyOrbit-IIT-C2.60-Consistency-Scoring-Update.zip.
+Scope: Apply one unified, restrained curve treatment to all tracker line graphs. No scoring or data changes.
+
+MODIFIED EXISTING FILES (5)
+1. studyorbit-features.js
+   - Adds shared traceOrbitMonotoneCurve() using shape-preserving monotone cubic interpolation and a 1.12 curve gain.
+   - Applies it to all shared line-graph series, including Dashboard/Analysis, Testing, Speed & Accuracy, and Chapter Intelligence graphs.
+   - Applies the same curve treatment to the thin overlay curve in Subject-wise Daily Study Hours; the chart's bars and exact readings remain unchanged.
+   - Preserves original data points, point markers, colors, axes, values, missing-data gaps, holiday breaks, and connectGaps behavior.
+2. index.html
+   - Updates all Summary metric-history line graphs to use a 1.12 curve gain, including Consistency Meter.
+   - Slightly increases Consistency Meter curve gain from 1.08 to 1.12 and applies the same treatment to other metric-history line graphs.
+   - Updates the active feature-JavaScript query version to c261-unified-line-curve.
+3. sw.js
+   - Updates cache identity to C2.61 and points CORE to the matching feature-JavaScript version.
+4. README.md
+   - Adds C2.61 graph behavior, compatibility and scope notes.
+5. CODEBASE-MAP.md
+   - Updates the current code map for C2.61 graph rendering.
+
+ADDED FILES (2)
+- StudyOrbit-C2.61-Changed-Files.txt
+- StudyOrbit-C2.61-Validation.txt
+
+DELETED FILES
+- None.
+
+NOT CHANGED
+- C2.60 scoring formulas, including Vacant Time — Base Penalty and SC bonus.
+- IQB/CPI calculations, Daily Log, saved record schema, theme, To-Do logic, and unrelated UI.
+- Bar chart values/geometry, graph data, axes, scale rules, point labels, thresholds, legends, and graph interactions.

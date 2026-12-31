@@ -1,11 +1,11 @@
-/* StudyOrbit IIT C 2.60 — expanded vacant-time base penalty and SC bonus scoring. */
-const CACHE_NAME = 'studyorbit-tracker-c260-vacant-base-sc-and-bonus-v1';
+/* StudyOrbit IIT C 2.61 — unified smooth curves across tracker line graphs. */
+const CACHE_NAME = 'studyorbit-tracker-c261-unified-line-curve-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c259-consistency-scoring-curves',
+  './studyorbit-features.js?v=c261-unified-line-curve',
   './studyorbit-features.css?v=c259-consistency-scoring-curves',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'

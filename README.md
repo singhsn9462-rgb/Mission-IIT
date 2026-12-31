@@ -1,3 +1,15 @@
+# StudyOrbit IIT — C2.61 (Unified Line-Graph Curves)
+
+C2.61 is based on C2.60 and changes only line-graph presentation. All shared Analysis/Testing/Chapter-Intelligence line graphs now use a restrained shape-preserving cubic curve with a common 1.12 curve gain. The Summary metric-history graphs (including Consistency Meter) use the same 1.12 gain; this slightly increases the Consistency Meter curve from 1.08. Subject-wise Daily Study Hours retains its bar columns and exact bar-top readings, while its thin overlay curve uses the same curve gain.
+
+Curves pass through the existing data points and are shape-preserving to avoid overshoot. Missing-data gaps, holiday breaks and each graph's existing `connectGaps` behavior are preserved. Point markers, displayed values, series/legend colours, axes, scales, thresholds, labels, chart interactions and all underlying calculations remain unchanged. Bar charts and non-line visualizations are not altered.
+
+The shared graph renderer is in `studyorbit-features.js`; Summary metric-history curves are in `index.html`; `sw.js` and the feature-script query version are updated so clients fetch the new graph code. C2.60 scoring behaviour, including the −160 Base Vacant Time Penalty cap and the revised SC positive reward/bonus, is retained unchanged.
+
+No tracker data, IQB/CPI calculations, Daily Log inputs, theme, or unrelated feature logic was changed. Static validation is recorded in `StudyOrbit-C2.61-Validation.txt`; no live GitHub Pages or interactive browser deployment test is claimed. See `StudyOrbit-C2.61-Changed-Files.txt` for the exact file scope.
+
+---
+
 # StudyOrbit IIT — C2.60 (Consistency Scoring Update)
 
 C2.60 is based on the supplied C2.59 fixed package and implements the two newly approved scoring changes only. The Base Vacant Time Penalty now interpolates through the approved 2h–16h anchor table and is capped at −160 for 16h and above; the established sub-2h curve remains unchanged. The Benchmark Extra Vacant Time Penalty, lowest-three-of-the-latest-15-prior-days benchmark, and VC aggregation/clamp remain unchanged.

@@ -364,6 +364,50 @@ function graph(title,labels,series,unit='',type='line',connectGaps=false,equalEn
  const plotted=series.map(item=>({...item,values:useEntryAxis?entryIndexes.map(i=>item.values[i]):(isDates?chartLabels.map(d=>isLeave(d)?null:indexed.has(d)?item.values[indexed.get(d)]:null):item.values)}));
  return `<div class="orbit-graph"><div class="orbit-graph-title">${esc(title)}</div><div class="orbit-axis-label">${series.some(z=>z.axis==='right')?'<span style="color:#facc15">↑ Avg time (min/Q)</span> / <span style="color:#22c55e">↑ Acc Percentage (%)</span>':`↑ ${esc(yAxis)}`} <span>→ ${esc(xAxis)}</span></div>${isDates?'<div class="orbit-range-modes"><button type="button" data-range="overall" class="selected">Overall</button><button type="button" data-range="current">Current</button></div>':''}<div class="orbit-graph-tools"><button type="button" data-zoom="out">−</button><span>Zoom / horizontal slide</span><button type="button" data-zoom="in">+</button></div><div class="orbit-graph-scroll" data-unit="${esc(unit)}" data-scale="${isTestAnalysisGraph?'.4':'1'}"><canvas id="${id}" height="290" data-graph="${encodeURIComponent(JSON.stringify({labels:chartLabels,series:plotted,unit,type,isDates,xAxis,yAxis,connectGaps,equalEntrySpacing:useEntryAxis,...(axisConfig&&Number.isFinite(axisConfig.leftAxisMax)?{leftAxisMin:axisConfig.leftAxisMin,leftAxisMax:axisConfig.leftAxisMax,leftAxisStep:axisConfig.leftAxisStep}: {})}))}"></canvas></div><div class="orbit-legend">${series.map((item,i)=>{const legendColor=item.color||['#45d8a2','#ff788f','#7ebcff','#eac574','#c5a3ff'][i%5];return `<button type="button" class="orbit-legend-item" data-series="${i}" aria-pressed="true" style="--legend-color:${legendColor}"><span class="orbit-legend-dot" aria-hidden="true"></span><span class="orbit-legend-label">${esc(item.name)}</span></button>`}).join(' ')}${isDates?'<span style="color:#ef4444">H = Holiday (line break)</span>':''}${type==='status'?'<span style="color:#ef4444">NR = Not Recorded (red dotted)</span>':''}</div></div>`;
 }
+// C2.61: one restrained, shape-preserving curve treatment for every line graph.
+// The curve passes through the original readings, keeps missing-data gaps, and avoids overshoot.
+const ORBIT_LINE_CURVE_GAIN=1.12;
+function traceOrbitMonotoneCurve(ctx,points,gain=ORBIT_LINE_CURVE_GAIN){
+ if(!points.length)return;
+ ctx.moveTo(points[0].x,points[0].y);
+ if(points.length<2)return;
+ const count=points.length,intervals=[],slopes=[];let tangents=new Array(count).fill(0);
+ for(let i=0;i<count-1;i++){
+  const dx=Math.max(.001,points[i+1].x-points[i].x);
+  intervals.push(dx);slopes.push((points[i+1].y-points[i].y)/dx);
+ }
+ const endpointSlope=(h0,h1,d0,d1)=>{
+  let m=((2*h0+h1)*d0-h0*d1)/(h0+h1);
+  if(d0===0||Math.sign(m)!==Math.sign(d0))return 0;
+  if(d1!==0&&Math.sign(d0)!==Math.sign(d1)&&Math.abs(m)>Math.abs(3*d0))m=3*d0;
+  return m;
+ };
+ if(count===2){tangents[0]=tangents[1]=slopes[0];}
+ else{
+  tangents[0]=endpointSlope(intervals[0],intervals[1],slopes[0],slopes[1]);
+  for(let i=1;i<count-1;i++){
+   const before=slopes[i-1],after=slopes[i];
+   if(before===0||after===0||Math.sign(before)!==Math.sign(after)){tangents[i]=0;continue;}
+   const w1=2*intervals[i]+intervals[i-1],w2=intervals[i]+2*intervals[i-1];
+   tangents[i]=(w1+w2)/(w1/before+w2/after);
+  }
+  tangents[count-1]=endpointSlope(intervals[count-2],intervals[count-3],slopes[count-2],slopes[count-3]);
+ }
+ tangents=tangents.map(value=>value*gain);
+ // Keep every cubic monotone between its two real readings, even after the mild curve gain.
+ for(let i=0;i<slopes.length;i++){
+  const slope=slopes[i];
+  if(slope===0){tangents[i]=0;tangents[i+1]=0;continue;}
+  if(tangents[i]*slope<0)tangents[i]=0;
+  if(tangents[i+1]*slope<0)tangents[i+1]=0;
+  const alpha=tangents[i]/slope,beta=tangents[i+1]/slope,norm=alpha*alpha+beta*beta;
+  if(norm>9){const factor=3/Math.sqrt(norm);tangents[i]*=factor;tangents[i+1]*=factor;}
+ }
+ for(let i=0;i<count-1;i++){
+  const a=points[i],b=points[i+1],dx=intervals[i];
+  ctx.bezierCurveTo(a.x+dx/3,a.y+tangents[i]*dx/3,b.x-dx/3,b.y-tangents[i+1]*dx/3,b.x,b.y);
+ }
+}
 function itemIsPercent(name,title,unit){const label=String(name||'')+' '+String(title||'');const dualAxisSpeed=/time|speed/i.test(String(name||''))&&/accuracy/i.test(String(title||''));if(dualAxisSpeed)return false;return unit==='%'||/accuracy|percentage|efficiency|score\s*%|percentile|attempt(?:ing)?\s*rate|contribution in total/i.test(label)||(/revision|hw|tasks/i.test(title)&&!(/time/i.test(name)))}
 function isPreciseRateMetric(name){return /accuracy|attempt(?:ing)?\s*rate/i.test(String(name||''))}
 function pointReadingText(value,p,item,title){
@@ -426,7 +470,7 @@ function drawGraphs(host){host.querySelectorAll('.orbit-graph').forEach(g=>{if(g
  plottedLabels.forEach((lab,i)=>{if(p.isDates&&isLeave(lab)){ctx.fillStyle='#ef4444';ctx.font='900 16px sans-serif';ctx.fillText('H',x(i)-6,242);return}const spacing=monthMode?Math.max(1,Math.ceil(90/(16*scale))):Math.max(1,Math.ceil(85/(42*scale)));if(p.type!=='bar'&&i%spacing!==0&&i!==plottedLabels.length-1)return;ctx.fillStyle='#b9c9dc';ctx.font='11px sans-serif';const display=monthMode?new Date(lab+'T12:00:00').toLocaleString('en-US',{month:'short'}):p.isDates?(lab.slice(8,10)+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(lab.slice(5,7))-1]):String(lab).slice(0,13);ctx.textAlign=p.type==='bar'?'center':'left';ctx.fillText(display,p.type==='bar'?x(i):Math.max(plotLeft,Math.min(px-95,x(i)-18)),242);ctx.textAlign='left'});
  plottedSeries.forEach((item,si)=>{ctx.strokeStyle=item.color||['#45d8a2','#ff788f','#7ebcff','#eac574','#c5a3ff'][si%5];ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=1.44;
  if(p.type==='bar'){const gw=Math.max(6,Math.min(48,(right-left)/Math.max(1,plottedLabels.length)*.75))*(/efficiency index/i.test(p.yAxis+' '+canvas.closest('.orbit-graph').querySelector('.orbit-graph-title').textContent)?.72:1),bw=gw/plottedSeries.length;item.values.forEach((v,i)=>{if(Number.isFinite(v)&&v>0){ctx.fillStyle=item.colors?.[i]||ctx.strokeStyle;ctx.fillRect(x(i)-gw/2+si*bw,y(v),bw,Math.max(0,bottom-y(v)))}})}
- else{const yValue=item.axis==='right'?yr:y;ctx.beginPath();let lastFinite=-1;item.values.forEach((v,i)=>{if(!Number.isFinite(v)){const holiday=p.isDates&&isLeave(plottedLabels[i]);if(!p.connectGaps||holiday)lastFinite=-1;return}if(lastFinite<0)ctx.moveTo(x(i),yValue(v));else ctx.lineTo(x(i),yValue(v));lastFinite=i});ctx.stroke();for(let i=1;i<item.values.length;i++){if(!Number.isFinite(item.values[i]))continue;let prev=i-1;while(prev>=0&&!Number.isFinite(item.values[prev])&&p.isDates&&isLeave(plottedLabels[prev]))prev--;if(prev>=0&&prev<i-1&&Number.isFinite(item.values[prev])&&plottedLabels.slice(prev+1,i).every(d=>isLeave(d))){ctx.save();ctx.strokeStyle='#ffffff';ctx.lineWidth=1.25;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(x(prev),yValue(item.values[prev]));ctx.lineTo(x(i),yValue(item.values[i]));ctx.stroke();ctx.restore()}}item.values.forEach((v,i)=>{if(!Number.isFinite(v))return;ctx.beginPath();ctx.arc(x(i),yValue(v),plottedLabels.length<=35?2.6:1.8,0,Math.PI*2);ctx.fill()})}
+ else{const yValue=item.axis==='right'?yr:y;let segment=[];const drawSegment=()=>{if(segment.length>1){ctx.beginPath();traceOrbitMonotoneCurve(ctx,segment);ctx.stroke();}segment=[];};item.values.forEach((v,i)=>{if(!Number.isFinite(v)){const holiday=p.isDates&&isLeave(plottedLabels[i]);if(!p.connectGaps||holiday)drawSegment();return}segment.push({x:x(i),y:yValue(v)});});drawSegment();for(let i=1;i<item.values.length;i++){if(!Number.isFinite(item.values[i]))continue;let prev=i-1;while(prev>=0&&!Number.isFinite(item.values[prev])&&p.isDates&&isLeave(plottedLabels[prev]))prev--;if(prev>=0&&prev<i-1&&Number.isFinite(item.values[prev])&&plottedLabels.slice(prev+1,i).every(d=>isLeave(d))){ctx.save();ctx.strokeStyle='#ffffff';ctx.lineWidth=1.25;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(x(prev),yValue(item.values[prev]));ctx.lineTo(x(i),yValue(item.values[i]));ctx.stroke();ctx.restore()}}item.values.forEach((v,i)=>{if(!Number.isFinite(v))return;ctx.beginPath();ctx.arc(x(i),yValue(v),plottedLabels.length<=35?2.6:1.8,0,Math.PI*2);ctx.fill()})}
  });
  const annotationMap=new Map();
  plottedSeries.filter(item=>marked.has(item.__seriesIndex)).forEach(item=>item.values.forEach((v,i)=>{if(!Number.isFinite(v))return;const pointIndex=visible[i],key=`${item.__seriesIndex}|${pointIndex}`;if(hiddenReadings.has(key))return;annotationMap.set(key,{seriesIndex:item.__seriesIndex,pointIndex,label:plottedLabels[i],name:item.name,value:v,x:x(i),y:(item.axis==='right'?yr:y)(v),color:item.color||['#45d8a2','#ff788f','#7ebcff','#eac574','#c5a3ff'][item.__seriesIndex%5]})}));
@@ -494,45 +538,14 @@ function drawSubjectDailyHoursGraphs(host){
    }
    points.push({x:cx,y:cy});
   }
-  // A very thin subject-coloured monotone cubic curve passes through every bar-top centre.
-  // PCHIP-style tangents keep each interval between its two readings (no forced overshoot).
+  // The same shape-preserving curve gain is used across tracker line graphs.
   const curveColor=data.name==='OC'?'#f8f8ff':(data.color||'#dce8f5');
   let segment=[];const drawCurve=()=>{
    if(!segment.length)return;
-   ctx.save();ctx.strokeStyle=curveColor;ctx.lineWidth=.45;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=curveColor;ctx.shadowBlur=.8;ctx.beginPath();
-   if(segment.length===1){ctx.arc(segment[0].x,segment[0].y,.55,0,Math.PI*2);ctx.fillStyle=curveColor;ctx.fill();}
-   else{
-    const count=segment.length,intervals=[],slopes=[],tangents=new Array(count).fill(0);
-    for(let i=0;i<count-1;i++){
-     const dx=Math.max(.001,segment[i+1].x-segment[i].x);
-     intervals.push(dx);slopes.push((segment[i+1].y-segment[i].y)/dx);
-    }
-    const endpointSlope=(h0,h1,d0,d1)=>{
-     let m=((2*h0+h1)*d0-h0*d1)/(h0+h1);
-     if(d0===0||Math.sign(m)!==Math.sign(d0))return 0;
-     if(d1!==0&&Math.sign(d0)!==Math.sign(d1)&&Math.abs(m)>Math.abs(3*d0))m=3*d0;
-     return m;
-    };
-    if(count===2){tangents[0]=tangents[1]=slopes[0];}
-    else{
-     tangents[0]=endpointSlope(intervals[0],intervals[1],slopes[0],slopes[1]);
-     for(let i=1;i<count-1;i++){
-      const before=slopes[i-1],after=slopes[i];
-      if(before===0||after===0||Math.sign(before)!==Math.sign(after)){tangents[i]=0;continue;}
-      const w1=2*intervals[i]+intervals[i-1],w2=intervals[i]+2*intervals[i-1];
-      tangents[i]=(w1+w2)/(w1/before+w2/after);
-     }
-     tangents[count-1]=endpointSlope(intervals[count-2],intervals[count-3],slopes[count-2],slopes[count-3]);
-    }
-    ctx.moveTo(segment[0].x,segment[0].y);
-    for(let i=0;i<count-1;i++){
-     const a=segment[i],b=segment[i+1],dx=intervals[i];
-     const c1x=a.x+dx/3,c1y=a.y+tangents[i]*dx/3;
-     const c2x=b.x-dx/3,c2y=b.y-tangents[i+1]*dx/3;
-     ctx.bezierCurveTo(c1x,c1y,c2x,c2y,b.x,b.y);
-    }
-   }
-   if(segment.length>1)ctx.stroke();ctx.restore();segment=[];
+   ctx.save();ctx.strokeStyle=curveColor;ctx.lineWidth=.45;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=curveColor;ctx.shadowBlur=.8;
+   if(segment.length===1){ctx.beginPath();ctx.arc(segment[0].x,segment[0].y,.55,0,Math.PI*2);ctx.fillStyle=curveColor;ctx.fill();}
+   else{ctx.beginPath();traceOrbitMonotoneCurve(ctx,segment);ctx.stroke();}
+   ctx.restore();segment=[];
   };
   points.forEach(point=>{if(!point){drawCurve();return;}segment.push(point)});drawCurve();
   ctx.font='9px sans-serif';ctx.fillStyle='#c2cedb';ctx.textAlign='center';ctx.textBaseline='alphabetic';

@@ -1,13 +1,14 @@
-# StudyOrbit IIT — Current code map (C2.60)
+# StudyOrbit IIT — Current code map (C2.61)
 
-C2.60 is based on the supplied C2.59 fixed package and implements the two approved scoring updates:
+C2.61 is based on C2.60 and standardizes the visual curve treatment across tracker line graphs:
 
-- `index.html`: latest Daily Study Hours reference multipliers and 75:25 Overall Consistency weighting retained; Base Vacant Time Penalty interpolates through the approved 2h–16h anchors with a −160 cap; SC positive daily reward is `3.6×tanh(1.25r)` plus a continuous bonus above 1.26× Reference Target; the negative SC formula, existing sub-2h vacant curve, extra vacant penalty, benchmark selection, score clamps, and metric graph rendering remain unchanged.
-- `sw.js`: C2.60 cache identity. The existing feature JavaScript/CSS cache URLs remain unchanged because those assets were not edited.
-- `README.md`: C2.60 scoring behaviour and scope.
-- `StudyOrbit-C2.60-Changed-Files.txt` and `StudyOrbit-C2.60-Validation.txt`: exact change list and source-level verification record.
+- `studyorbit-features.js`: shared `traceOrbitMonotoneCurve()` draws all shared Analysis, Testing, Speed & Accuracy, and Chapter Intelligence line graphs with a restrained 1.12 curve gain. It passes through actual readings, preserves missing-data/holiday breaks and `connectGaps`, and prevents overshoot. The subject-wise Daily Study Hours bars remain bars; only their existing thin overlay curve uses the shared curve helper.
+- `index.html`: Summary metric-history line graphs (Consistency Meter, Study Hours, Vacant Time, Progress) use the same 1.12 shape-preserving curve gain; Consistency Meter increases slightly from 1.08. Feature JavaScript loads with `v=c261-unified-line-curve`.
+- `sw.js`: C2.61 cache identity and matching versioned feature-JavaScript URL; the unchanged feature CSS and To-Do asset URLs are retained.
+- `README.md`: C2.61 graph behavior and scope.
+- `StudyOrbit-C2.61-Changed-Files.txt` and `StudyOrbit-C2.61-Validation.txt`: exact change list and source-level verification record.
 
-The C2.58 subject-wise daily-hour chart work, IQB/CPI, To-Do, saved tracker schema, theme, and unrelated UI remain unchanged. The existing SC cumulative 0–100 clamp, VC 0–100.5 clamp, and OC 0–100 clamp remain in place.
+C2.60 scoring remains unchanged: Base Vacant Time Penalty retains the approved 2h–16h anchors and −160 cap; SC positive daily reward remains `3.6×tanh(1.25r)` plus the continuous bonus above 1.26× Reference Target; the negative SC formula, 75:25 SC:VC weighting, benchmark and score clamps remain unchanged. IQB/CPI calculations, Daily Log inputs, To-Do, saved tracker schema, visual theme, bar chart geometry, data values, axes, legends, thresholds, labels, and unrelated UI are unchanged.
 
 ---
 

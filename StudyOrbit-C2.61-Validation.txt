@@ -1,0 +1,24 @@
+StudyOrbit IIT — C2.61 Validation
+=================================
+Base: Uploaded StudyOrbit-IIT-C2.60-Consistency-Scoring-Update.zip.
+Scope: Standardize smooth curves across all tracker line graphs; do not alter tracker data or calculations.
+
+PASSED
+- index.html parsed successfully with Python HTMLParser.
+- All 4 non-empty inline JavaScript blocks in index.html passed `node --check`.
+- studyorbit-features.js passed `node --check`.
+- studyorbit-todo.js passed `node --check`.
+- sw.js passed `node --check`.
+- Active feature-JavaScript query version in index.html matches the versioned CORE URL in sw.js; C2.61 service-worker cache name is unique.
+- Shared feature graph renderer uses one shape-preserving cubic curve helper for all line-type series, including Analysis, Testing, Speed & Accuracy, and Chapter Intelligence charts.
+- The Summary metric-history renderer applies the same 1.12 curve gain to all metric line graphs, including Consistency Meter, Study Hours, Vacant Time and Progress. Consistency Meter gain increases slightly from 1.08 to 1.12.
+- Subject-wise Daily Study Hours retains its existing bars and data readings; only its existing thin overlay curve uses the shared curve helper and 1.12 gain.
+- Synthetic rising, falling, reversing, flat and unevenly spaced series passed curve tests: each cubic ends at the exact next data point, remains between adjacent point values, and does not reverse direction within a monotone interval.
+- Point markers, value annotations, axes, scales, labels, threshold rendering, series colours, and holiday dashed-bridge code remain present.
+- Existing `connectGaps` handling remains in place: missing values split paths when disabled; non-holiday missing values may still be bridged when enabled; holiday gaps still break the curve.
+- C2.60 SC formula audit passed: positive reward remains `3.6×tanh(1.25r)` plus the existing continuous bonus above 1.26× Reference; negative reward remains `−15×tanh(1.25×|r|)`.
+- C2.60 Vacant Time — Base Penalty implementation was not changed.
+
+NOT VERIFIED
+- No live GitHub Pages deployment or interactive browser/device session was performed.
+- No user localStorage/tracker data was available for personalized graph rendering checks.
