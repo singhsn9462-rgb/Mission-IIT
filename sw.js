@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C 2.56 — refined subject-wise daily-hour glow and smooth curve. */
-const CACHE_NAME = 'studyorbit-tracker-c256-subject-daily-bars-glow-v1';
+/* StudyOrbit IIT C 2.57 — two-column subject-wise daily-hour chart cards. */
+const CACHE_NAME = 'studyorbit-tracker-c257-subject-daily-grid-cards-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c256-subject-daily-bars-glow',
-  './studyorbit-features.css?v=c256-subject-daily-bars-glow',
+  './studyorbit-features.js?v=c257-subject-daily-grid-cards',
+  './studyorbit-features.css?v=c257-subject-daily-grid-cards',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];

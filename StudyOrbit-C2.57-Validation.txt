@@ -1,0 +1,33 @@
+StudyOrbit IIT — C2.57 Validation
+================================
+Base: C2.56
+
+PASSED
+- `node --check` on studyorbit-features.js.
+- `node --check` on sw.js.
+- manifest.json parses as valid JSON.
+- index.html parses with Python HTMLParser.
+- studyorbit-features.css and studyorbit-todo.css parse with tinycss2 without stylesheet-level errors.
+- index.html feature JS/CSS cache query versions match the Service Worker CORE URLs.
+- C2.57 Service Worker cache identity is present.
+- Local assets referenced in index.html resolve within the package.
+- Two-column CSS grid is present and retains two columns at mobile breakpoints.
+- Five subject graph series remain connected to existing subject-hour data.
+- Bars use a constant 17px width.
+- Initial 1x timeline spacing is calculated to show at least 15 date slots on tablet-sized viewports.
+- Chart card and canvas dimensions are fixed at 250px and 190px respectively.
+- Each chart retains independent Overall/Current and Zoom controls.
+- Smooth Bézier spline uses each subject's assigned colour; OC uses white.
+- Tap-to-read interaction and horizontal scrolling code paths remain present.
+- Compared against C2.56, exactly 6 existing files changed; all other existing files are byte-identical.
+- No existing files deleted.
+- ZIP archive integrity check passed after packaging.
+
+NOT VERIFIED
+- A Chromium headless screenshot attempt timed out, so final browser-rendered appearance and touch behaviour are not certified in this environment.
+- Live GitHub Pages deployment and physical tablet interaction were not tested.
+
+SCOPE / DATA SAFETY
+- This is a chart layout/rendering change only.
+- Daily Log inputs, stored values, localStorage keys, subject-hour aggregation, averages, Subject Consistency Index calculations, and unrelated graphs were not edited.
+- No data migration or stored-data schema change was introduced.

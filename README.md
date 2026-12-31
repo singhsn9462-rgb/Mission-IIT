@@ -1,3 +1,9 @@
+# StudyOrbit IIT — C2.57
+
+C2.57 is based on C2.56 and refines only Analysis → Main Analysis → Daily Study Hours → Subject-wise Daily Study Hours. The five subject charts are arranged as separate fixed-height cards in a two-column grid (Maths/Physics, PC/OC, IOC in the final left-hand card). Each card retains independent Overall/Current and zoom controls. Each default viewport is sized for at least 15 date slots; the timeline extends horizontally as more dates accumulate. Bars use a constant 17px width, and the thin smooth curve follows each bar-top centre in the subject colour (OC remains white).
+
+No Daily Log input, stored record, subject-hour aggregation, average, consistency formula, or unrelated graph was changed. See `StudyOrbit-C2.57-Changed-Files.txt` and `StudyOrbit-C2.57-Validation.txt` for release scope and checks.
+
 # StudyOrbit IIT — Current release C 2.56
 
 C2.56 is based on C2.55 and only refines the Subject-wise Daily Study Hours chart finish: bars now use a restrained luminous yellow gradient/glow while retaining their black outlines, and the white connector uses a smooth monotone cubic curve through each bar-top centre instead of a visibly angular join. Chart size, date axis, subject colours, independent controls, source data, Daily Log values, averages, consistency calculations, and all other graphs remain unchanged.

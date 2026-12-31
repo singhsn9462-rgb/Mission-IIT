@@ -345,7 +345,7 @@ function statsText(series,label,unit='',withConsistency=true,scoreOverride=null)
 function subjectDailyHoursGraphs(labels,series){
  if(!labels.length)return '<div class="note">Subject-wise Daily Study Hours: No working-day data yet.</div>';
  const charts=series.map(item=>({name:item.name,color:item.color,values:item.values}));
- return `<div class="orbit-graph orbit-subject-daily-set"><div class="orbit-graph-title">Subject-wise Daily Study Hours</div><div class="orbit-subject-daily-list">${charts.map(item=>`<div class="orbit-subject-daily-chart"><div class="orbit-subject-daily-head"><strong style="--subject-color:${esc(item.color)}">${esc(item.name)}</strong><span class="orbit-subject-daily-axis-label">↑ Hours · → Days</span><div class="orbit-subject-daily-range"><button type="button" data-subject-range="overall" class="selected" aria-pressed="true">Overall</button><button type="button" data-subject-range="current" aria-pressed="false">Current</button></div><div class="orbit-subject-daily-tools"><button type="button" data-subject-zoom="out" aria-label="Zoom out ${esc(item.name)} graph">−</button><span>Zoom</span><button type="button" data-subject-zoom="in" aria-label="Zoom in ${esc(item.name)} graph">+</button></div></div><div class="orbit-subject-daily-scroll" data-scale="1"><canvas height="58" data-subject-daily="${encodeURIComponent(JSON.stringify({labels,values:item.values,name:item.name,color:item.color}))}"></canvas><div class="orbit-subject-hour-tip" hidden></div></div></div>`).join('')}</div></div>`;
+ return `<div class="orbit-graph orbit-subject-daily-set"><div class="orbit-graph-title">Subject-wise Daily Study Hours</div><div class="orbit-subject-daily-list">${charts.map(item=>`<div class="orbit-subject-daily-chart"><div class="orbit-subject-daily-head"><strong style="--subject-color:${esc(item.color)}">${esc(item.name)}</strong><span class="orbit-subject-daily-axis-label">↑ Hours · → Days</span><div class="orbit-subject-daily-range"><button type="button" data-subject-range="overall" class="selected" aria-pressed="true">Overall</button><button type="button" data-subject-range="current" aria-pressed="false">Current</button></div><div class="orbit-subject-daily-tools"><button type="button" data-subject-zoom="out" aria-label="Zoom out ${esc(item.name)} graph">−</button><span>Zoom</span><button type="button" data-subject-zoom="in" aria-label="Zoom in ${esc(item.name)} graph">+</button></div></div><div class="orbit-subject-daily-scroll" data-scale="1"><canvas height="190" data-subject-daily="${encodeURIComponent(JSON.stringify({labels,values:item.values,name:item.name,color:item.color}))}"></canvas><div class="orbit-subject-hour-tip" hidden></div></div></div>`).join('')}</div></div>`;
 }
 function graph(title,labels,series,unit='',type='line',connectGaps=false,equalEntrySpacing=false,axisConfig=null){
  if(!labels.length)return `<div class="note">${esc(title)}: No working-day data yet.</div>`;
@@ -465,71 +465,61 @@ function drawSubjectDailyHoursGraphs(host){
   const allLabels=Array.isArray(data.labels)?data.labels:[],allValues=Array.isArray(data.values)?data.values:[],allCount=Math.min(allLabels.length,allValues.length);if(!allCount)return;
   const mode=scroller.dataset.range||'overall',visible=allLabels.map((label,index)=>index).filter(index=>mode!=='current'||String(allLabels[index]).slice(0,7)===today().slice(0,7));
   const labels=visible.map(index=>allLabels[index]),values=visible.map(index=>allValues[index]),n=labels.length;
-  const scale=Number(scroller.dataset.scale)||1,viewWidth=scroller.clientWidth,left=31,rightPad=6;
-  const baseStep=Math.max(33,Math.min(40,(viewWidth-left-rightPad)/Math.max(1,n))),step=Math.max(32,Math.min(100,baseStep*scale)),barWidth=Math.max(30,Math.min(48,step-2));
-  const width=Math.max(viewWidth,Math.ceil(left+n*step+rightPad)),height=58,dpr=window.devicePixelRatio||1;
+  const scale=Number(scroller.dataset.scale)||1,viewWidth=scroller.clientWidth,left=29,rightPad=7;
+  // At 1x, the viewport is divided into at least 15 date slots. Slot spacing may grow/shrink with zoom,
+  // but each bar keeps the same physical width for the entire history.
+  const baseStep=Math.max(8,(viewWidth-left-rightPad)/15),step=Math.max(8,baseStep*scale),barWidth=17;
+  const width=Math.max(viewWidth,Math.ceil(left+n*step+rightPad)),height=190,dpr=window.devicePixelRatio||1;
   canvas.style.width=width+'px';canvas.style.height=height+'px';canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
   const ctx=canvas.getContext('2d');if(!ctx)return;ctx.scale(dpr,dpr);ctx.clearRect(0,0,width,height);
   const chart=scroller.closest('.orbit-subject-daily-chart');
   chart?.querySelectorAll('[data-subject-range]').forEach(button=>{button.classList.toggle('selected',button.dataset.subjectRange===mode);button.setAttribute('aria-pressed',String(button.dataset.subjectRange===mode));button.onclick=()=>{scroller.dataset.range=button.dataset.subjectRange;scroller.dataset.positioned='no';drawSubjectDailyHoursGraphs(chart.parentNode.parentNode);};});
   chart?.querySelectorAll('[data-subject-zoom]').forEach(button=>{button.onclick=()=>{const current=Number(scroller.dataset.scale)||1;scroller.dataset.scale=Math.max(.8,Math.min(2.6,current*(button.dataset.subjectZoom==='in'?1.25:.8)));drawSubjectDailyHoursGraphs(chart.parentNode.parentNode);};});
   const tip=scroller.querySelector('.orbit-subject-hour-tip');if(tip)tip.hidden=true;
-  if(!n){ctx.fillStyle='#b9c9dc';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText('No recorded study hours in the current month',viewWidth/2,33);scroller.dataset.positioned='yes';return;}
-  const top=6,bottom=40,finite=values.filter(v=>Number.isFinite(v)&&v>=0),rawMax=Math.max(1,...finite),tick=rawMax<=1?.25:rawMax<=2?.5:rawMax<=5?1:Math.ceil(rawMax/4),max=Math.max(tick,Math.ceil(rawMax/tick)*tick);
+  if(!n){ctx.fillStyle='#b9c9dc';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('No recorded study hours in the current month',viewWidth/2,78);scroller.dataset.positioned='yes';return;}
+  const top=17,bottom=155,finite=values.filter(v=>Number.isFinite(v)&&v>=0),rawMax=Math.max(1,...finite),tick=rawMax<=1?.25:rawMax<=2?.5:rawMax<=5?1:Math.ceil(rawMax/4),max=Math.max(tick,Math.ceil(rawMax/tick)*tick);
   const x=i=>left+i*step+step/2,y=v=>bottom-(v/max)*(bottom-top);
-  ctx.font='9px sans-serif';ctx.textAlign='right';ctx.textBaseline='middle';ctx.lineWidth=1;
-  [0,max/2,max].forEach(v=>{const yy=y(v);ctx.strokeStyle='#71809655';ctx.beginPath();ctx.moveTo(left-2,yy);ctx.lineTo(width-rightPad,yy);ctx.stroke();ctx.fillStyle='#b9c9dc';ctx.fillText(fmt(v,v<1?2:1)+'h',left-6,yy);});
-  ctx.strokeStyle='#aab9c8';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,bottom);ctx.lineTo(width-rightPad,bottom);ctx.stroke();
+  ctx.font='10px sans-serif';ctx.textAlign='right';ctx.textBaseline='middle';ctx.lineWidth=1;
+  [0,max/2,max].forEach(v=>{const yy=y(v);ctx.strokeStyle='rgba(125,151,180,.25)';ctx.beginPath();ctx.moveTo(left-1,yy);ctx.lineTo(width-rightPad,yy);ctx.stroke();ctx.fillStyle='#c0ccda';ctx.fillText(fmt(v,v<1?2:1),left-5,yy);});
+  ctx.strokeStyle='rgba(190,205,220,.72)';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(left,bottom);ctx.lineTo(width-rightPad,bottom);ctx.stroke();
   const points=[];
   for(let i=0;i<n;i++){
    const value=values[i];if(!Number.isFinite(value)||value<0){points.push(null);continue;}
    const cx=x(i),cy=y(value),barHeight=Math.max(0,bottom-cy),barX=cx-barWidth/2;
-   if(value>0){
-    // Warm neon-yellow fill with a restrained gold halo, matching the app's existing glow language.
+   if(value>0&&barHeight>0){
     const barGradient=ctx.createLinearGradient(barX,cy,barX,Math.max(cy+1,bottom));
     barGradient.addColorStop(0,'#fff27a');barGradient.addColorStop(.42,'#ffe32e');barGradient.addColorStop(1,'#f5c400');
-    ctx.save();ctx.fillStyle=barGradient;ctx.shadowColor='rgba(255,218,48,.70)';ctx.shadowBlur=9;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;ctx.fillRect(barX,cy,barWidth,barHeight);ctx.restore();
-    // Keep the requested crisp black outline separate from the glow.
-    ctx.save();ctx.strokeStyle='#050505';ctx.lineWidth=1.8;ctx.shadowBlur=0;ctx.strokeRect(barX,cy,barWidth,barHeight);ctx.restore();
+    ctx.save();ctx.fillStyle=barGradient;ctx.shadowColor='rgba(255,218,48,.65)';ctx.shadowBlur=8;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;ctx.fillRect(barX,cy,barWidth,barHeight);ctx.restore();
+    ctx.save();ctx.strokeStyle='#050505';ctx.lineWidth=1.7;ctx.shadowBlur=0;ctx.strokeRect(barX,cy,barWidth,barHeight);ctx.restore();
    }
    points.push({x:cx,y:cy});
   }
-  // Draw a genuinely smooth, interpolating cubic curve through each bar-top centre.
-  // Monotone Hermite tangents avoid sharp joins and prevent overshoot between adjacent readings.
+  // A thin, subject-coloured cardinal spline passes through every bar-top centre.
+  // The longer tangents create a visibly flowing curve rather than a near-straight connector.
+  const curveColor=data.name==='OC'?'#f8f8ff':(data.color||'#dce8f5');
   let segment=[];const drawCurve=()=>{
    if(!segment.length)return;
-   ctx.save();ctx.strokeStyle='#ffffff';ctx.lineWidth=2.25;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='rgba(255,255,255,.78)';ctx.shadowBlur=4.5;ctx.beginPath();
-   if(segment.length===1){ctx.arc(segment[0].x,segment[0].y,1.25,0,Math.PI*2);ctx.fillStyle='#ffffff';ctx.fill();}
+   ctx.save();ctx.strokeStyle=curveColor;ctx.lineWidth=1.35;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=curveColor;ctx.shadowBlur=4;ctx.beginPath();
+   if(segment.length===1){ctx.arc(segment[0].x,segment[0].y,1,0,Math.PI*2);ctx.fillStyle=curveColor;ctx.fill();}
    else{
-    const slopes=segment.map((point,index)=>{
-     if(index===0)return (segment[1].y-point.y)/(segment[1].x-point.x);
-     if(index===segment.length-1)return (point.y-segment[index-1].y)/(point.x-segment[index-1].x);
-     const left=(point.y-segment[index-1].y)/(point.x-segment[index-1].x),right=(segment[index+1].y-point.y)/(segment[index+1].x-point.x);
-     if(!Number.isFinite(left)||!Number.isFinite(right)||left===0||right===0||Math.sign(left)!==Math.sign(right))return 0;
-     return 2*left*right/(left+right);
-    });
     ctx.moveTo(segment[0].x,segment[0].y);
     for(let i=0;i<segment.length-1;i++){
-     const a=segment[i],b=segment[i+1],dx=b.x-a.x,secant=(b.y-a.y)/dx;
-     let m0=slopes[i],m1=slopes[i+1];
-     if(!Number.isFinite(secant)||secant===0){m0=0;m1=0;}
-     else{
-      if(Math.sign(m0)!==Math.sign(secant))m0=0;
-      if(Math.sign(m1)!==Math.sign(secant))m1=0;
-      const limit=3*Math.abs(secant);m0=Math.sign(m0)*Math.min(Math.abs(m0),limit);m1=Math.sign(m1)*Math.min(Math.abs(m1),limit);
-     }
-     const c1x=a.x+dx/3,c1y=a.y+m0*dx/3,c2x=b.x-dx/3,c2y=b.y-m1*dx/3;
+     const a=segment[i],b=segment[i+1],prev=segment[Math.max(0,i-1)],next=segment[Math.min(segment.length-1,i+2)];
+     const tension=1.25;
+     let c1x=a.x+(b.x-prev.x)*tension/6,c1y=a.y+(b.y-prev.y)*tension/6;
+     let c2x=b.x-(next.x-a.x)*tension/6,c2y=b.y-(next.y-a.y)*tension/6;
+     c1y=Math.max(top-2,Math.min(bottom+1,c1y));c2y=Math.max(top-2,Math.min(bottom+1,c2y));
      ctx.bezierCurveTo(c1x,c1y,c2x,c2y,b.x,b.y);
     }
    }
    if(segment.length>1)ctx.stroke();ctx.restore();segment=[];
   };
   points.forEach(point=>{if(!point){drawCurve();return;}segment.push(point)});drawCurve();
-  ctx.font='9px sans-serif';ctx.fillStyle='#b9c9dc';ctx.textAlign='center';ctx.textBaseline='alphabetic';
-  const labelStride=Math.max(1,Math.ceil(48/step));
-  for(let i=0;i<n;i+=labelStride){const label=String(labels[i]||''),day=/^\d{4}-\d{2}-\d{2}$/.test(label)?label.slice(8,10):label.slice(0,4);ctx.fillText(day,x(i),55);}
+  ctx.font='9px sans-serif';ctx.fillStyle='#c2cedb';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  const labelStride=Math.max(1,Math.ceil(19/step));
+  for(let i=0;i<n;i+=labelStride){const label=String(labels[i]||''),day=/^\d{4}-\d{2}-\d{2}$/.test(label)?label.slice(8,10):label.slice(0,4);ctx.fillText(day,x(i),181);}
   canvas.title=`${data.name||'Subject'} · Daily study hours · ${mode==='current'?'Current month':'Overall'}`;
-  canvas.onclick=ev=>{const rect=canvas.getBoundingClientRect(),localX=(ev.clientX-rect.left)*(width/Math.max(1,rect.width)),index=Math.floor((localX-left)/step);if(index<0||index>=n)return;const value=values[index],label=String(labels[index]||'');const reading=scroller.querySelector('.orbit-subject-hour-tip');if(!reading)return;reading.textContent=`${displayDate(label)} · ${Number.isFinite(value)?fmt(value,2)+' h':'No entry'}`;reading.hidden=false;const tipWidth=Math.min(190,scroller.clientWidth-8);reading.style.maxWidth=tipWidth+'px';reading.style.left=Math.max(scroller.scrollLeft+4,Math.min(scroller.scrollLeft+scroller.clientWidth-tipWidth-4,localX-tipWidth/2))+'px';};
+  canvas.onclick=ev=>{const rect=canvas.getBoundingClientRect(),localX=(ev.clientX-rect.left)*(width/Math.max(1,rect.width)),index=Math.round((localX-left-step/2)/step);if(index<0||index>=n)return;const value=values[index],label=String(labels[index]||'');const reading=scroller.querySelector('.orbit-subject-hour-tip');if(!reading)return;reading.textContent=`${displayDate(label)} · ${Number.isFinite(value)?fmt(value,2)+' h':'No entry'}`;reading.hidden=false;const tipWidth=Math.min(190,scroller.clientWidth-8);reading.style.maxWidth=tipWidth+'px';reading.style.left=Math.max(scroller.scrollLeft+4,Math.min(scroller.scrollLeft+scroller.clientWidth-tipWidth-4,localX-tipWidth/2))+'px';};
   scroller.onscroll=()=>{const reading=scroller.querySelector('.orbit-subject-hour-tip');if(reading)reading.hidden=true;};
   if(scroller.dataset.positioned!=='yes'){scroller.scrollLeft=Math.max(0,scroller.scrollWidth-scroller.clientWidth);scroller.dataset.positioned='yes';}
  });

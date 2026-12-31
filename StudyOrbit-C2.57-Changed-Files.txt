@@ -1,0 +1,37 @@
+StudyOrbit IIT — C2.57 Changed Files
+===================================
+Base: StudyOrbit-C2.56-Subject-Daily-Study-Hour-Glow-Smooth-Curve.zip
+Scope: Analysis → Main Analysis → Daily Study Hours → Subject-wise Daily Study Hours only.
+
+MODIFIED EXISTING FILES (6)
+1. studyorbit-features.js
+   - Replaced the vertically stacked subject charts with five individual subject chart cards.
+   - Arranged the cards in a fixed two-column grid: Maths/Physics, PC/OC, then IOC in the final left-hand card.
+   - Increased each graph canvas to 190px within a fixed-height card.
+   - Reserved enough default horizontal timeline width for at least 15 date slots at 1x on tablet-sized viewports.
+   - Fixed every bar at 17px width so the bars do not become thinner as the date history grows.
+   - Kept independent Overall/Current and Zoom controls for every chart.
+   - Updated the smooth interpolating curve to a thinner 1.35px subject-coloured spline; OC remains white.
+   - Kept tap-to-read date/value behaviour and independent horizontal scrolling.
+2. studyorbit-features.css
+   - Added the two-column card grid, fixed card/plot dimensions, and subtle card framing.
+   - Kept the 2-column arrangement rather than reverting to one column at narrow breakpoints.
+3. index.html
+   - Updated feature JS/CSS cache-busting query version to C2.57.
+4. sw.js
+   - Updated Service Worker cache identity and matching feature asset URLs.
+5. README.md
+   - Added C2.57 release notes.
+6. CODEBASE-MAP.md
+   - Updated current release scope and modified-file map.
+
+ADDED FILES (2)
+- StudyOrbit-C2.57-Changed-Files.txt
+- StudyOrbit-C2.57-Validation.txt
+
+DELETED FILES
+- None.
+
+UNCHANGED
+- No Daily Log input fields, stored records, localStorage keys, subject-hour aggregation, average or consistency formula were changed.
+- No unrelated Analysis graph, IQB/CPI logic, To-Do logic, icons, images, manifest, or other runtime files were modified.
