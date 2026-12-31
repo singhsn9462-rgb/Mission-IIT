@@ -1,0 +1,39 @@
+StudyOrbit IIT — C2.59 Validation (Review Candidate)
+====================================================
+Base: StudyOrbit-C2.58-Subject-Daily-Study-Hours-Fine-Polish.zip; C2.59 consistency implementation overlaid from the supplied candidate.
+Status: Fixed release package assembled from the supplied C2.58 base and C2.59 candidate. Focused checks below are source-level checks; live browser deployment was not performed.
+
+PASSED
+- Original supplied ZIP integrity check: passed before editing.
+- JavaScript syntax: all four inline scripts extracted from index.html passed `node --check`.
+- JavaScript syntax: studyorbit-features.js, studyorbit-todo.js and sw.js passed `node --check`.
+- manifest.json parses as valid JSON.
+- index.html parses with Python HTMLParser.
+- studyorbit-features.css and studyorbit-todo.css parse with tinycss2 without stylesheet-level errors.
+- index.html feature JS/CSS cache query versions match the Service Worker CORE URLs; C2.59 cache identity is present.
+- Latest study-hour multiplier table: all 16 tiers checked, including exact 0h fixed target, exactly 0.5h and exactly 7.5h boundaries.
+- Base vacant anchors: all 11 revised anchor points checked; >7h cap checked at −80.
+- Vacant base penalty below 1.3h retains its existing calculation; 1.3–2h now interpolates smoothly from −30 at 1.3h to −30.77 at 2h, avoiding the former abrupt step at the 2h boundary.
+- Extra vacant penalty: all 14 revised anchor points checked; >5h cap checked at −30.
+- Net Base + Extra is not capped before aggregation (7h base with 2h extra above benchmark yields −103.33).
+- Benchmark selects the three lowest Vacant Time values among the latest 15 previous entries and remains unavailable until three previous recorded entries exist.
+- Explicitly recorded 0h Vacant Time remains valid; an ambiguous legacy zero without the explicit marker remains excluded, matching the existing storage rule.
+- Updated 75:25 weighting checked through overallConsistencyTrend(): an 8h first-day Study record with 12h Vacant Time (no prior benchmark yet) gives SC 100, VC 20, and OC 80.
+- Shape-preserving cubic interpolation was sampled across rising, falling, peak/valley, flat, and repeated-value datasets; 2,081 assertions passed with no overshoot between adjacent readings.
+- Overall Progress graph remains on its linear-rendering branch; only Consistency, Study and Vacant Time metric graphs use curves.
+- The C2.58 subject-wise Daily Study Hours implementation and its dependencies were not edited.
+
+CONSISTENCY BEHAVIOUR FOUND IN THE BASE
+- The old source had Base Vacant Time penalties reaching −120 and Extra penalties reaching −50, while VC was clamped to 0–100.5 after averaging net daily adjustments. If the historical average net adjustment is ≤−100, VC is pinned at 0; additional vacant-time changes can then leave the displayed Overall Consistency unchanged until the average rises above that clamp boundary.
+- Study Hours Consistency is a cumulative replay score. Its daily update uses an asymmetric tanh response (−15 on the negative side, +3.2 on the positive side) and is clamped to 0–100. The tanh response saturates, so larger Study Time increases may produce nearly identical increments; the cumulative clamp can also flatten further changes.
+- Therefore the reported flat response is explained by component saturation/averaging in the existing formula, not by Vacant Time being omitted from the Overall Consistency calculation. The approved lower penalty caps should reduce the likelihood/severity of saturation, but the existing VC averaging and clamp have intentionally been retained as requested.
+- The exact user-reported percentages cannot be reproduced from the ZIP alone because the user's browser localStorage/tracker data is not included in the archive.
+
+2H BASE-PENALTY BOUNDARY FIX
+- The previous curve had an abrupt jump at 2h because the old 1.3–2h formula approached −46.15 while the new anchor was −30.77.
+- Fixed the 1.3–2h segment with linear interpolation between −30 at 1.3h and −30.77 at 2h. This preserves the 1.3h starting value, matches the new 2h anchor exactly, and removes the discontinuity.
+
+NOT VERIFIED
+- No full Chromium interactive/browser test or live GitHub Pages deployment test was completed.
+- No user localStorage dataset was available for reproducing the exact example sequence.
+- Final ZIP integrity cannot be reported because final ZIP packaging is intentionally pending user approval.

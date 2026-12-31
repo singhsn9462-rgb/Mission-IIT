@@ -1,3 +1,15 @@
+# StudyOrbit IIT — C2.59 (review candidate)
+
+C2.59 is based on the supplied C2.58 archive. It applies the approved scoring revisions: the Daily Study Hours reference multipliers are updated to the latest table; Overall Consistency changes to 75% Study Hours Consistency + 25% Vacant Time Consistency; the revised Base Vacant Time Penalty anchors cap at −80; and the Benchmark Extra Vacant Time Penalty anchors cap at −30. The existing lowest-three-of-the-latest-15-prior-recorded-days benchmark and the existing VC average/clamp aggregation are retained. Base + Extra remains uncapped before aggregation.
+
+The Summary metric detail graphs for Consistency Meter, Avg. Study hr/Day, and Avg. Vacant Time use restrained shape-preserving cubic curves. Their underlying readings, dates, axes, thresholds, labels, values, and interactions are unchanged. The Overall Progress graph remains unchanged.
+
+The existing score replay and clamp rules are intentionally retained. As a result, a component already at its lower/upper clamp can temporarily appear insensitive to further changes; this is documented in the C2.59 validation notes and is not silently replaced with a different scoring model.
+
+This is a review candidate and has not been packaged as a ZIP pending user approval. See `StudyOrbit-C2.59-Changed-Files.txt` and `StudyOrbit-C2.59-Validation.txt`.
+
+---
+
 # StudyOrbit IIT — C2.58
 
 C2.58 is based on C2.57 and makes only the requested final refinements to Analysis → Main Analysis → Subject-wise Daily Study Hours: bar width is fixed at 14px (slightly narrower, leaving more space between consecutive bars); the subject-coloured curve is reduced to 0.45px with a minimal glow and uses monotone cubic interpolation through each consecutive bar-top centre, preventing the curve from overshooting between readings; and the explanatory “Subject Consistency Index · 28-day rolling window…” paragraph below the charts is removed. OC remains white; Maths, Physics, PC and IOC retain their subject colours.

@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C 2.58 — fixed-width bars and thin monotone subject curves. */
-const CACHE_NAME = 'studyorbit-tracker-c258-subject-bar-polish-v1';
+/* StudyOrbit IIT C 2.59 — consistency scoring and summary metric curve refinements. */
+const CACHE_NAME = 'studyorbit-tracker-c259-consistency-scoring-curves-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c258-subject-bar-polish',
-  './studyorbit-features.css?v=c258-subject-bar-polish',
+  './studyorbit-features.js?v=c259-consistency-scoring-curves',
+  './studyorbit-features.css?v=c259-consistency-scoring-curves',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];

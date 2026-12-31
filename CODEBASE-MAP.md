@@ -1,14 +1,13 @@
-# StudyOrbit IIT — Current code map (C2.58)
+# StudyOrbit IIT — Current code map (C2.59 review candidate)
 
-This refinement is based on C2.57. Current release changes:
+C2.59 is a review candidate based on the supplied C2.58 archive. Current candidate changes:
 
-- `studyorbit-features.js`: subject-wise daily-hour bars are now 14px wide; the connecting subject-coloured curve is 0.45px and uses monotone cubic interpolation through consecutive bar-top centres; the explanatory Subject Consistency Index paragraph below the subject charts is removed.
-- `index.html`: C2.58 feature JS/CSS cache-busting URLs.
-- `sw.js`: C2.58 cache identity and aligned feature asset URLs.
-- `README.md`: C2.58 release notes.
-- `StudyOrbit-C2.58-Changed-Files.txt` and `StudyOrbit-C2.58-Validation.txt`: C2.58 scope and verification records.
+- `index.html`: latest Daily Study Hours reference multipliers; revised Base Vacant Time and Benchmark Extra Vacant Time penalties; 75:25 Overall Consistency weighting; shape-preserving cubic curves in the Summary Consistency, Study Hours, and Vacant Time metric graphs. Underlying graph data and the Overall Progress graph remain unchanged.
+- `sw.js`: C2.59 cache identity and aligned feature asset URLs.
+- `README.md`: C2.59 review-candidate notes.
+- `StudyOrbit-C2.59-Changed-Files.txt` and `StudyOrbit-C2.59-Validation.txt`: candidate change and verification records.
 
-The two-column five-card chart grid and its layout styles remain as introduced in C2.57; `studyorbit-features.css` is unchanged in C2.58. No Daily Log data, subject-hour aggregation, averages, consistency calculations, storage logic, IQB/CPI, To-Do, or unrelated Analysis graph code was changed.
+The C2.58 subject-wise daily-hour chart work, two-column five-card grid, IQB/CPI, To-Do, existing tracker state schema, and unrelated UI remain unchanged. The consistency score replay and the existing 0–100.5 VC / 0–100 OC clamps are retained, so clamp saturation can produce flat sections in the score.
 
 ---
 

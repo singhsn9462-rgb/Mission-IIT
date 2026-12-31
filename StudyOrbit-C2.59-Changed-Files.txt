@@ -1,0 +1,31 @@
+StudyOrbit IIT — C2.59 Changed Files (Review Candidate)
+======================================================
+Base: StudyOrbit-C2.58-Subject-Daily-Study-Hours-Fine-Polish.zip; C2.59 consistency implementation overlaid from the supplied candidate.
+Status: Packaged C2.59 fixed release built from the supplied C2.58 base and candidate implementation.
+
+MODIFIED EXISTING FILES (4)
+1. index.html
+   - Replaced the old Daily Study Hours reference multipliers with the latest user-approved table, retaining a fixed 4h target at exactly 0h.
+   - Changed Overall Consistency weighting from 70:30 to 75:25 (Study Hours Consistency : Vacant Time Consistency).
+   - Replaced Base Vacant Time anchors from 2h through 7h with the approved revised values and changed the above-7h cap from −120 to −80.
+   - Smoothed the 1.3–2h transition to meet the new −30.77 anchor at 2h without an abrupt jump
+   - Replaced Benchmark Extra Vacant Time anchors with the approved schedule and changed the cap from −50 to −30.
+   - Kept Base + Extra uncapped before the existing average and VC clamp.
+   - Preserved the existing benchmark selection: the lowest three values among the latest 15 previous recorded Vacant Time days; the current day is not added until after its benchmark is calculated.
+   - Changed only the Summary detail graphs for Consistency Meter, Avg. Study hr/Day, and Avg. Vacant Time to restrained shape-preserving cubic curves. Consistency curve strength is increased slightly (1.08 tangent factor). Data points, date labels, displayed readings, axes, thresholds, point selection, zoom, and summary text remain unchanged. Overall Progress graph remains linear/unchanged.
+2. sw.js
+   - Updated the Service Worker cache identity and feature asset cache-busting URLs to C2.59.
+3. README.md
+   - Added C2.59 review-candidate notes and documented the known clamp behaviour.
+4. CODEBASE-MAP.md
+   - Updated the current code map to describe the C2.59 review candidate.
+
+ADDED FILES (2)
+- StudyOrbit-C2.59-Changed-Files.txt
+- StudyOrbit-C2.59-Validation.txt
+
+DELETED FILES
+- None.
+
+UNCHANGED
+- All other 82 existing files, including studyorbit-features.js, studyorbit-features.css, studyorbit-todo.js, studyorbit-todo.css, icons, images, manifest, IQB/CPI, To-Do, subject-hour chart rendering, localStorage keys, saved-record schema, and unrelated UI/logic.
