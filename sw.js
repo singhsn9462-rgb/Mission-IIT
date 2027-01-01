@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C2.73 — repaired Study Leave attribution and consistency modal. */
-const CACHE_NAME = 'studyorbit-tracker-c273-study-leave-repair-consistency-modal';
+/* StudyOrbit IIT C2.71-R1 — Dynamic Leave boundary window for Study and VC-only Vacant attribution. */
+const CACHE_NAME = 'studyorbit-tracker-c271-r1-dynamic-leave-window';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c273-study-leave-repair-consistency-modal',
-  './studyorbit-features.css?v=c273-study-leave-repair-consistency-modal',
+  './studyorbit-features.js?v=c271-r1-dynamic-leave-window',
+  './studyorbit-features.css?v=c271-r1-dynamic-leave-window',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];

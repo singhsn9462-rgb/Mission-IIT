@@ -1,30 +1,3 @@
-# StudyOrbit IIT — C2.73 (Study Leave Attribution and Consistency Meter Repair)
-
-C2.73 corrects Study Time Leave attribution and the Consistency Meter calculation path while preserving C2.72's separate Vacant Time treatment. See the C2.73 release notes below for current behavior.
-
-## C2.73 corrective release
-
-- **Study Time:** each contiguous Leave block is pooled and divided equally among the nearest two non-Leave dates before it and two after it. A 30–31 December Leave block therefore credits 28–29 December and 1–2 January. Leave dates do not receive a Study Hours bar or become independent recorded Study days. The same derived series feeds Study averages, overall Study Consistency, the main Daily Study Hours graph, subject-wise attribution/consistency, and weekly/monthly Study totals. Original Daily Log records are retained.
-- **Vacant Time:** C2.72's three separate paths remain unchanged: graphs show original-date readings; averages include original Leave-date readings; VC consistency alone pools the complete Leave block and distributes its net total equally across four non-Leave dates before and four after. The VC benchmark uses that derived consistency series.
-- **Consistency Meter:** the C2.72 Vacant consistency builder called `range()` even though that helper was private to the features-script closure. C2.73 replaces that dependency with a self-contained date-range helper, preventing Leave-period consistency replay from failing. The metric detail panel now opens even if its data builder reports an error, and its summary-card lookup avoids the CSS `:has()` selector dependency.
-- **Boundary dates:** Study attribution no longer stops at the first saved tracker date. The two preceding target dates remain eligible even when no Daily Log row existed on those dates; the Analysis time range includes them.
-- **Unchanged:** the negative Study Consistency response remains `−14.5 × tanh(1.25 × |relative deviation|)`. Positive SC response, extra bonus, 75:25 SC:VC weighting, Vacant penalty anchors, pooled Vacant rule, visual theme, and unrelated tracker features are unchanged.
-
-C2.73 was checked with targeted date-attribution, graph-series, Vacant-series, consistency-replay, syntax, asset-reference, and ZIP-integrity checks. Live GitHub Pages and physical Android-device interaction testing were not available, so those are not claimed.
-
-C2.72 is based on the uploaded C2.71 package. It changes only the Vacant Time input used by Vacant-Time Consistency and the overall SC:VC consistency replay. For each contiguous Leave block, all recorded Vacant Time values within that entire block are added into one net total. That pooled total is divided equally across four non-Leave calendar dates immediately before the block and four non-Leave calendar dates immediately after it. For a 30–31 December Leave block with 6h and 10h recorded, the 16h net total contributes 2h to each of 26, 27, 28, 29 December and 1, 2, 3, 4 January. Future boundary dates retain their allocated share and enter the consistency replay only when their date arrives.
-
-The three Vacant Time treatments are deliberately separate:
-- **Graph:** show each Vacant Time reading on its original Leave or non-Leave date.
-- **Average:** calculate Average Vacant Time from the original-date entries, including Leave dates.
-- **Consistency and its benchmark:** use the derived pooled eight-boundary-date series; do not count the original Leave-date values again. The existing lowest-three-of-the-latest-15 benchmark, penalty anchors, VC conversion, and 75:25 SC:VC weighting are unchanged.
-
-Study Hours redistribution remains the C2.71 rule (up to two non-Leave dates before and two after the contiguous Leave block). No Study Hours, Leave records, or Vacant Time source records are physically moved, rewritten, or deleted. The negative SC response remains `−14.5 × tanh(1.25 × |relative deviation|)`. All unrelated C2.71 behavior is retained.
-
-`index.html` now derives a separate consistency-only Vacant Time series; the existing `vacantTimeEntries()` path remains the source for original-date graphs and averages. `sw.js` receives a new cache identity so browsers fetch the updated calculation. Static syntax, ZIP integrity, asset/cache alignment, and targeted pooled-distribution/data-conservation checks are recorded in `StudyOrbit-C2.72-Validation.txt`. Live GitHub Pages and physical-device verification are not claimed.
-
----
-
 ## C2.70 update
 
 Negative Study Consistency response coefficient is updated from −13.5 to −14.5:
@@ -223,16 +196,19 @@ C 1.3O introduced the graph-readings interaction, section-stage height adjustmen
 - Static syntax, inventory, asset/cache alignment and archive checks are run for C 1.1. This environment may block browser-driven interaction, so real-device/GitHub Pages verification must be done after deployment.
 
 
-## C2.71 — Leave Study/Vacant Time handling
-- Leave-period Study Time and attributed QB/Revision activity use up to two working dates before and two after the contiguous Leave block, with equal weights across the available boundary dates.
-- Vacant Time remains on its original date, including Leave dates; it is not redistributed. Leave-day Vacant Time remains part of Vacant Time averages, benchmarks, and Vacant Consistency inputs.
-- The Daily Study Hours graph uses calendar dates so the Vacant Time series can show readings recorded on Leave dates, while Study Hours remain blank on Leave dates.
-- Negative SC response remains `-14.5 × tanh(1.25 × |r|)` from C2.70.
+## C2.71-R1 — Rebased Leave-handling correction (C2.71 base)
+
+C2.71-R1 is rebuilt directly from the C2.71 package. It does not include C2.72 or C2.73 code. The existing tracker sections, structure, UI, and stored-data schema are retained; only the Leave-related Study/Vacant calculation paths and their cache references are updated.
+
+- **Study Time (3 + 3):** Treat each contiguous Leave period as one pooled Study Time total. Split that total equally across the three nearest non-Leave dates before the entire Leave block and the three nearest non-Leave dates after it. For a 30–31 December Leave period, the six target dates are 27, 28, 29 December and 1, 2, 3 January. Leave dates do not appear as Study records. The same derived Study series feeds Study averages, overall Study Consistency, Daily Study Hours graphs, subject-wise Study Hours graphs, and subject Study Consistency. Subject attribution is split by the saved subject breakdown.
+- **Vacant Time display and average:** Keep every recorded Vacant Time value on its original date, including Leave dates. The Vacant Time graph shows those original-date readings, and Vacant Time averages continue to include the Leave dates. No display or average value is moved to a boundary date.
+- **Vacant Time for VC consistency only (pooled 4 + 4):** Pool all recorded Vacant Time values from the complete contiguous Leave period into one net total. Split that total equally across the four nearest non-Leave dates before the block and four nearest non-Leave dates after it. A 16-hour Leave-period total therefore contributes 2 hours to each of eight dates. These shares are added to any Vacant Time already recorded on each target date. Leave dates are not separate VC observations.
+- **VC benchmark:** The existing lowest-three-of-the-previous-15-observations benchmark uses the VC-only redistributed series. The original-date Vacant Time series remains separate for graphing and averages.
+- **Future target dates:** Each share is calculated using all six Study targets or all eight VC targets, not just the dates that have arrived. A future share enters date-based calculations when that target date arrives; it is not redistributed among earlier dates.
+- **Other activity:** QB/Revision Leave attribution keeps C2.71's existing two-before/two-after handling. Original Daily Log values and Leave records remain unchanged; attribution is derived at calculation time.
+- **Consistency scoring:** The `−14.5 × tanh(1.25 × |relative deviation|)` negative SC response, positive SC response, bonus, 75:25 SC:VC weighting, and Vacant Time penalty curve remain unchanged.
+
+No storage schema migration is introduced. Existing records are retained and recalculated through the derived series. See `StudyOrbit-C2.71-R1-Changed-Files.txt` and `StudyOrbit-C2.71-R1-Validation.txt` for file scope and validation details.
 
 
-## C2.73 — Study Leave attribution and consistency-meter repair
-- Study Time from each contiguous Leave block is pooled and split equally over the nearest two non-Leave dates before and two after. The four boundary dates are not truncated by the first saved Daily Log date; derived analysis windows include earlier allocated dates when needed.
-- Study Hours graphs, subject-hour attribution, recorded-study averages, and Study Consistency use the same derived working-date attribution. Leave dates remain blank for Study Hours graphs and are excluded as independent Study days. Original Daily Log records remain unchanged.
-- Vacant Time remains on original Leave dates in its graph and average. For consistency only, the net Vacant Time across the complete Leave block is pooled and split equally over four non-Leave dates before and four after; its Leave dates are not counted separately in the VC series.
-- Replaced an out-of-scope `range()` dependency in the Vacant consistency builder with a local date enumerator, preventing Leave histories from breaking consistency replay. Summary metric cards now use robust ID-to-card selection, and chart-data errors no longer prevent the consistency detail panel from opening.
-- Negative Study Consistency response remains `−14.5 × tanh(1.25 × |r|)`. Positive response, bonus, 75:25 SC:VC weighting, Vacant penalties, and remaining tracker behavior are unchanged.
+C2.71-R1 dynamic Leave distribution: Daily Study Time and the VC-only Backend/Vacant Time consistency series use `ceil(3 × sqrt(L))` working dates per side, where `L` is the length of one contiguous Leave block. Original-date Vacant Time graph and average records remain unchanged. QB/Revision attribution retains its existing fixed boundary rule.

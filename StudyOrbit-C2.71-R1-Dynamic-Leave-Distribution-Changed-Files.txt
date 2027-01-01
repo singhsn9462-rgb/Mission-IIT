@@ -1,0 +1,26 @@
+StudyOrbit IIT — C2.71-R1 Dynamic Leave Distribution — Changed Files
+=====================================================================
+Base: StudyOrbit-IIT-C2.71-R1-Rebased-Leave-Logic.zip
+Scope: Dynamic boundary-window sizing only for Daily Study Time and the VC-only Backend/Vacant Time consistency series.
+
+Modified existing files (4)
+1. index.html
+   - Added one shared Leave-window function: N(L) = ceil(3 × sqrt(L)).
+   - Applied N(L) symmetrically to the number of working dates before and after each contiguous Leave block, for Study Time and VC-only Backend/Vacant Time.
+   - Daily Study Time continues to pool the complete Leave-block total and distribute it equally across available boundary working dates.
+   - VC-only Backend/Vacant Time continues to pool the complete Leave-block total and distribute it equally across available boundary working dates.
+   - Original-date Vacant Time graph and average series remain unchanged.
+   - QB/Revision attribution retains its existing fixed two-before/two-after rule.
+2. sw.js
+   - Advanced the service-worker cache identity and aligned the feature-bundle cache URL.
+3. README.md
+   - Documented the dynamic Leave boundary rule and preserved original-date Vacant Time reporting.
+4. CODEBASE-MAP.md
+   - Documented the shared dynamic window and the separate Study / VC calculation paths.
+
+Added:
+- StudyOrbit-C2.71-R1-Dynamic-Leave-Distribution-Changed-Files.txt
+- StudyOrbit-C2.71-R1-Dynamic-Leave-Distribution-Validation.txt
+
+Deleted: none.
+No data schema, saved record, storage key, penalty coefficient, benchmark rule, consistency weight, UI layout, or unrelated feature was intentionally changed.

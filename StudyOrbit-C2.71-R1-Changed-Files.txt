@@ -1,0 +1,52 @@
+StudyOrbit IIT — C2.71-R1 Changed Files
+======================================
+
+BASE
+----
+Rebuilt from the uploaded C2.71 package:
+StudyOrbit-IIT-C2.71-Leave-Study-Vacant-Separation.zip
+
+C2.72 and C2.73 were not used as source packages. No C2.72/C2.73 runtime code was carried forward.
+
+MODIFIED FILES
+--------------
+1. index.html
+   - Added shared contiguous Leave-block boundary helpers.
+   - Study Leave-period totals now use three preceding + three following non-Leave dates.
+   - Original-date Vacant Time entries remain the graph/average source.
+   - Added a separate consistency-only Vacant Time series: pool the full Leave-period net sum, then split equally across four preceding + four following non-Leave dates.
+   - Overall VC consistency replay and the standalone Vacant Time component use the consistency-only series.
+   - Preserved the -14.5 negative SC coefficient, positive SC reward, bonus, and 75:25 weighting.
+   - Bumped the feature asset cache query to C2.71-R1.
+
+2. studyorbit-features.js
+   - Daily Study Hours and subject-wise Study Hours activity use the 3+3 Study attribution.
+   - All-time analysis includes earlier derived Study target dates.
+   - Subject consistency now reads the same derived 3+3 subject-hour attribution.
+   - QB/Revision Leave activity retains the C2.71 two-before/two-after attribution.
+
+3. sw.js
+   - Updated the service-worker cache identity and feature-asset query versions to C2.71-R1.
+
+4. README.md
+   - Added the C2.71-R1 rule specification and confirmed C2.71 as the base.
+
+5. CODEBASE-MAP.md
+   - Added the C2.71-R1 runtime code map.
+
+ADDED FILES
+-----------
+- StudyOrbit-C2.71-R1-Changed-Files.txt
+- StudyOrbit-C2.71-R1-Validation.txt
+
+DELETED FILES
+-------------
+None.
+
+DATA SAFETY
+-----------
+No Daily Log, Leave, QB, Revision, chapter, or other saved record is moved, overwritten, or deleted. Attribution is derived at calculation time. No storage schema migration or reset is introduced.
+
+SCOPE
+-----
+The original C2.71 package's other app files and sections are retained unchanged.

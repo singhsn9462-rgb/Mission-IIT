@@ -336,7 +336,7 @@ body .motivation-toast,body .note,body .status,body pre{font-weight:400!importan
 /* StudyOrbit IIT brand assets */
 .studyorbit-logo{display:block;width:min(140px,42vw);height:auto;max-height:150px;margin:0 auto 12px;object-fit:contain;position:relative;z-index:1}
 body:before{background-image:linear-gradient(180deg,rgba(4,9,20,.70),rgba(5,12,25,.82)),url("./studyorbit-background.png");background-size:cover;background-position:center;background-repeat:no-repeat}
-</style><link rel="stylesheet" href="./studyorbit-features.css?v=c273-study-leave-repair-consistency-modal"><link rel="stylesheet" href="./studyorbit-todo.css?v=c224-human-next-neon-theme"><style id="orbit-architect-credit-style">
+</style><link rel="stylesheet" href="./studyorbit-features.css?v=c271-r1-dynamic-leave-window"><link rel="stylesheet" href="./studyorbit-todo.css?v=c224-human-next-neon-theme"><style id="orbit-architect-credit-style">
 .orbit-architect-credit{position:relative;z-index:2;box-sizing:border-box;width:fit-content;max-width:100%;margin:13px auto 1px;padding:10px 17px;text-align:center;border:2px solid #f8c75b;border-radius:11px;background:rgba(6,15,34,.55);box-shadow:0 0 5px #ffcf64,0 0 14px #ffc24a88,inset 0 0 8px #e5b44b22;color:#d7ecf4;font-size:clamp(11px,2.7vw,14px);line-height:1.6;overflow-wrap:anywhere}.orbit-model-label{position:absolute;top:5px;right:5px;z-index:4;font-size:9px;line-height:1;color:#d7c9a3;opacity:.82;white-space:nowrap;pointer-events:none}.hero{position:relative}
 .orbit-architect-credit strong{font-weight:850!important;color:#e0f6ff!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
 </style><style>
@@ -664,29 +664,57 @@ function isTrackerLeaveDate(date){
 }
 window.studyorbitIsLeaveDate=isTrackerLeaveDate;
 function trackerShiftDate(date,offset){const cursor=new Date(date+'T12:00:00');cursor.setDate(cursor.getDate()+offset);return [cursor.getFullYear(),String(cursor.getMonth()+1).padStart(2,'0'),String(cursor.getDate()).padStart(2,'0')].join('-')}
-function trackerLeaveAttributionTargets(date){
- if(!isTrackerLeaveDate(date))return [{date,weight:1}];
- // A contiguous Leave period is one pooled source block. Study/activity is split
- // over exactly the nearest two non-Leave calendar dates before and after it.
- // Do not cap the before-side at the first saved log date: those boundary dates
- // are valid attribution targets even when they had no original Daily Log entry.
- let blockStart=date,blockEnd=date;
- for(let i=0;i<3660;i++){const previous=trackerShiftDate(blockStart,-1);if(!isTrackerLeaveDate(previous))break;blockStart=previous;}
- for(let i=0;i<3660;i++){const next=trackerShiftDate(blockEnd,1);if(!isTrackerLeaveDate(next))break;blockEnd=next;}
- const before=[],after=[];let cursor=blockStart;
- for(let i=0;i<3660&&before.length<2;i++){
-  cursor=trackerShiftDate(cursor,-1);
-  if(!isTrackerLeaveDate(cursor))before.push(cursor);
- }
- cursor=blockEnd;
- for(let i=0;i<3660&&after.length<2;i++){
-  cursor=trackerShiftDate(cursor,1);
-  if(!isTrackerLeaveDate(cursor))after.push(cursor);
- }
- const targets=[...before,...after],weight=targets.length?1/targets.length:0;
- return targets.map(targetDate=>({date:targetDate,weight})).sort((a,b)=>a.date.localeCompare(b.date));
+function trackerFirstWorkingDate(){
+ const orbit=state.orbit||{},legacy=state.studyHistory||{},modern=orbit.daily||{};
+ const dates=[...new Set([...Object.keys(legacy),...Object.keys(modern),...(orbit.qb?.entries||[]).map(x=>x.date),...(orbit.rev?.entries||[]).map(x=>x.date)])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=localISODate()&&!isTrackerLeaveDate(d)).sort();
+ const savedStart=orbit.start&&/^\d{4}-\d{2}-\d{2}$/.test(orbit.start)&&orbit.start<=localISODate()&&!isTrackerLeaveDate(orbit.start)?orbit.start:'';
+ return savedStart||dates[0]||localISODate();
 }
+function trackerLeaveBlockBounds(date){
+ if(!isTrackerLeaveDate(date))return null;
+ let start=date,end=date;
+ for(let i=0;i<3660;i++){const previous=trackerShiftDate(start,-1);if(!isTrackerLeaveDate(previous))break;start=previous;}
+ for(let i=0;i<3660;i++){const next=trackerShiftDate(end,1);if(!isTrackerLeaveDate(next))break;end=next;}
+ return {start,end};
+}
+// Dynamic, symmetric Leave boundary width: ceil(3 × sqrt(consecutive Leave days)) working dates per side.
+// Square-root growth expands longer Leave windows without allowing boundary load to grow linearly.
+function trackerLeaveDistributionWindow(leaveDays){
+ const length=Math.max(1,Math.floor(Number(leaveDays)||1));
+ return Math.max(1,Math.ceil(3*Math.sqrt(length)));
+}
+function trackerBoundaryTargets(date,beforeCount,afterCount,lowerBound=null,dynamicWindow=false){
+ const block=trackerLeaveBlockBounds(date);if(!block)return [{date,weight:1}];
+ if(dynamicWindow){
+  let length=0,cursor=block.start;
+  while(cursor<=block.end&&length<3660){length++;cursor=trackerShiftDate(cursor,1);}
+  beforeCount=afterCount=trackerLeaveDistributionWindow(length);
+ }
+ const bounded=lowerBound!==null,first=bounded?( /^\d{4}-\d{2}-\d{2}$/.test(lowerBound)?lowerBound:trackerFirstWorkingDate()):'';
+ const targets=[];let cursor=block.start,before=0,after=0;
+ for(let i=0;i<3660&&before<beforeCount;i++){
+  cursor=trackerShiftDate(cursor,-1);if(bounded&&cursor<first)break;
+  if(!isTrackerLeaveDate(cursor)){targets.push({date:cursor,side:'before'});before++;}
+ }
+ cursor=block.end;
+ for(let i=0;i<3660&&after<afterCount;i++){
+  cursor=trackerShiftDate(cursor,1);
+  if(!isTrackerLeaveDate(cursor)){targets.push({date:cursor,side:'after'});after++;}
+ }
+ const weight=targets.length?1/targets.length:0;
+ return targets.map(({date:targetDate})=>({date:targetDate,weight})).sort((a,b)=>a.date.localeCompare(b.date));
+}
+// Preserve the original two-before/two-after attribution for QB and Revision activity.
+function trackerLeaveAttributionTargets(date,lowerBound=''){
+ const first=/^\d{4}-\d{2}-\d{2}$/.test(lowerBound)?lowerBound:trackerFirstWorkingDate();
+ return trackerBoundaryTargets(date,2,2,first);
+}
+// Daily Log Study Time is pooled across the complete Leave block and split over 3 + 3 boundary days.
+function trackerStudyLeaveTargets(date){return trackerBoundaryTargets(date,3,3,null,true);}
+// Vacant Time uses its pooled Leave-block total over 4 + 4 boundary days, only for VC consistency.
+function trackerVacantConsistencyTargets(date){return trackerBoundaryTargets(date,4,4,null,true);}
 window.studyorbitLeaveAttributionTargets=trackerLeaveAttributionTargets;
+window.studyorbitStudyLeaveTargets=trackerStudyLeaveTargets;
 function studyRecords(){
  const legacy=state.studyHistory||{},modern=state.orbit?.daily||{},keys=[...new Set([...Object.keys(legacy),...Object.keys(modern)])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=localISODate()).sort();
  const subjectKeys=['Maths','Physics','PC','OC','IOC'],byWorkingDate=new Map();
@@ -701,7 +729,7 @@ function studyRecords(){
   const hours=Math.max(0,raw),isLeave=isTrackerLeaveDate(date);
   // A zero-hour Leave log has no study amount to redistribute; do not create a synthetic zero-study day.
   if(isLeave&&hours===0)continue;
-  for(const target of trackerLeaveAttributionTargets(date)){
+  for(const target of trackerStudyLeaveTargets(date)){
    if(target.date>localISODate()||isTrackerLeaveDate(target.date))continue;
    const current=byWorkingDate.get(target.date)||{date:target.date,hours:0,source:isLeave?'leave-attributed':source};
    current.hours+=hours*target.weight;
@@ -771,61 +799,28 @@ function vacantExtraPenalty(extraHours){
  return interpolatePenalty(extraHours,[[0,0],[0.1,-1.8],[0.25,-4.2],[0.5,-7.8],[0.75,-10.8],[1,-13.8],[1.5,-17.4],[2,-20.4],[2.5,-22.8],[3,-24.6],[3.5,-26.4],[4,-27.6],[4.5,-28.8],[5,-30]]);
 }
 function vacantTimeEntries(daily=state.orbit?.daily||{},until=localISODate()){
- // Source/display series: Vacant Time remains on its original calendar date,
- // including Leave dates. Averages and graphs use this unmodified series.
+ // Display and average series: keep every recorded Vacant Time value on its original date,
+ // including Leave dates. This source series is never redistributed.
  return Object.entries(daily)
   .filter(([date,entry])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&date<=until&&isValidVacantTimeEntry(entry))
   .map(([date,entry])=>({date,hours:Math.max(0,Number(entry.vacantTime)||0)}))
   .sort((a,b)=>a.date.localeCompare(b.date));
 }
-function trackerDateRange(from,to){
- const out=[];
- if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to)||from>to)return out;
- const cursor=new Date(from+'T12:00:00'),end=new Date(to+'T12:00:00');
- for(let count=0;cursor<=end&&count<36500;count++){
-  out.push([cursor.getFullYear(),String(cursor.getMonth()+1).padStart(2,'0'),String(cursor.getDate()).padStart(2,'0')].join('-'));
-  cursor.setDate(cursor.getDate()+1);
- }
- return out;
-}
 function vacantConsistencyEntries(daily=state.orbit?.daily||{},until=localISODate()){
- // Consistency-only series: pool the whole contiguous Leave block, then spread
- // its net Vacant Time equally over four non-Leave dates before and four after.
- // Keep the original Leave records untouched and keep their graph/average path raw.
- isTrackerLeaveDate(until); // Refresh the shared Leave-date cache before reading its blocks.
- const raw=vacantTimeEntries(daily,until),rawByDate=new Map(raw.map(item=>[item.date,item]));
- const byDate=new Map(raw.filter(item=>!isTrackerLeaveDate(item.date)).map(item=>[item.date,{...item}]));
- const leaveDates=[...trackerLeaveDateCache].sort(),blocks=[];
- for(const date of leaveDates){
-  const last=blocks.length?blocks[blocks.length-1]:null;
-  if(last&&date===trackerShiftDate(last.to,1))last.to=date;
-  else blocks.push({from:date,to:date});
- }
- for(const block of blocks){
-  let total=0,hasRecordedValue=false;
-  for(const date of trackerDateRange(block.from,block.to)){
-   const item=rawByDate.get(date);
-   if(item){total+=item.hours;hasRecordedValue=true;}
-  }
-  if(!hasRecordedValue)continue;
-  const before=[],after=[];let cursor=block.from;
-  for(let i=0;i<36500&&before.length<4;i++){
-   cursor=trackerShiftDate(cursor,-1);
-   if(!isTrackerLeaveDate(cursor))before.push(cursor);
-  }
-  cursor=block.to;
-  for(let i=0;i<36500&&after.length<4;i++){
-   cursor=trackerShiftDate(cursor,1);
-   if(!isTrackerLeaveDate(cursor))after.push(cursor);
-  }
-  const targets=[...before,...after];
-  if(!targets.length)continue;
-  const share=total/targets.length;
-  for(const date of targets){
-   if(date>until)continue; // Future boundary dates receive their fixed share when they arrive.
-   const current=byDate.get(date)||{date,hours:0};
-   current.hours+=share;byDate.set(date,current);
-  }
+ // Consistency-only series: normal days stay on their date; each complete Leave block's
+ // combined Vacant Time is pooled once, then split equally over 4 prior + 4 following days.
+ const original=vacantTimeEntries(daily,until),byDate=new Map(),processedBlocks=new Set();
+ const add=(date,hours)=>{const current=byDate.get(date)||{date,hours:0};current.hours+=Math.max(0,Number(hours)||0);byDate.set(date,current);};
+ for(const item of original){
+  if(!isTrackerLeaveDate(item.date)){add(item.date,item.hours);continue;}
+  const block=trackerLeaveBlockBounds(item.date);if(!block)continue;
+  const blockKey=block.start+'|'+block.end;if(processedBlocks.has(blockKey))continue;processedBlocks.add(blockKey);
+  const blockEntries=original.filter(row=>row.date>=block.start&&row.date<=block.end&&isTrackerLeaveDate(row.date));
+  if(!blockEntries.length)continue;
+  const pooledHours=blockEntries.reduce((sum,row)=>sum+row.hours,0);
+  const targets=trackerVacantConsistencyTargets(block.start);if(!targets.length)continue;
+  const share=pooledHours/targets.length;
+  for(const target of targets){if(target.date>until||isTrackerLeaveDate(target.date))continue;add(target.date,share);}
  }
  return [...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date));
 }
@@ -1080,7 +1075,7 @@ if("serviceWorker" in navigator){
   }).catch(error=>console.error("StudyOrbit service worker registration failed:",error));
  });
 }
-</script><script src="./studyorbit-features.js?v=c273-study-leave-repair-consistency-modal"></script><script src="./studyorbit-todo.js?v=c23"></script><script>
+</script><script src="./studyorbit-features.js?v=c271-r1-dynamic-leave-window"></script><script src="./studyorbit-todo.js?v=c23"></script><script>
 (()=>{'use strict';
  const completedCard=document.querySelector('#summary .stat:has(#completedCount)');
  const totalCard=document.querySelector('#summary .stat:has(#totalChapters)');
@@ -1130,7 +1125,7 @@ if("serviceWorker" in navigator){
 <script>
 (()=>{'use strict';
  const summary=document.querySelector('#summary');if(!summary)return;
- const cards={progress:summary.querySelector('#percent')?.closest('.stat'),study:summary.querySelector('#medianStudyHours')?.closest('.stat'),consistency:summary.querySelector('#consistencyPercent')?.closest('.stat'),vacant:summary.querySelector('#vacantTimeAverage')?.closest('.stat')};
+ const cards={progress:summary.querySelector('.stat:has(#percent)'),study:summary.querySelector('.stat:has(#medianStudyHours)'),consistency:summary.querySelector('.stat:has(#consistencyPercent)'),vacant:summary.querySelector('.stat:has(#vacantTimeAverage)')};
  const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
  const n=v=>{const x=Number(v);return Number.isFinite(x)?Math.max(0,x):0};
  const nice=v=>Number(v).toFixed(1);
@@ -1148,8 +1143,7 @@ if("serviceWorker" in navigator){
  function openMetric(kind){
   if(document.getElementById('orbMetricModal'))return;
   const meta={progress:{title:'Overall Progress',unit:'%',axis:'Overall Progress (%)'},study:{title:'Avg. Study hr/Day',unit:'h',axis:'Study Hours (h)'},consistency:{title:'Consistency Meter',unit:'%',axis:'Consistency (%)'},vacant:{title:'Avg. Vacant Time',unit:'h',axis:'Vacant Time (h)'}}[kind];
-  let data=[],dataError='';
-  try{data=buildData(kind)}catch(error){console.error('StudyOrbit metric chart data failed:',error);dataError='Chart data could not be calculated. Close and reopen after checking the saved tracker records.';}
+  const data=buildData(kind);
   // This is a non-blocking detail panel; do not lock the tracker behind it.
   const overlay=document.createElement('div');overlay.id='orbMetricModal';overlay.className='orb-completed-backdrop orb-metric-backdrop';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','false');overlay.setAttribute('aria-label',meta.title+' graph');
   const panel=document.createElement('div');panel.className='orb-completed-panel orb-metric-panel';panel.innerHTML=`<h3>${meta.title}</h3><button type="button" class="orb-completed-close orb-metric-close" aria-label="Close graph">×</button><div class="orb-metric-tools"><button type="button" data-metric-zoom="out" aria-label="Zoom out">−</button><span>Zoom / horizontal slide</span><button type="button" data-metric-zoom="in" aria-label="Zoom in">+</button></div><div class="orb-metric-chart-scroll"><div class="orb-metric-chart"></div></div><div class="orb-metric-summary"></div>`;
@@ -1161,7 +1155,7 @@ if("serviceWorker" in navigator){
   let scale=fitScale;const pinnedMetricPoints=new Set();
   function drawMetricChart(){
    const vals=data.map(p=>p.value).filter(Number.isFinite);
-   if(!data.length){chart.innerHTML=`<div class="orb-metric-empty">${dataError||'No dated records available yet.'}</div>`;panel.querySelector('.orb-metric-summary').textContent=dataError;panel.querySelectorAll('[data-metric-zoom]').forEach(b=>b.disabled=true);return}
+   if(!data.length){chart.innerHTML='<div class="orb-metric-empty">No dated records available yet.</div>';panel.querySelector('.orb-metric-summary').textContent='';panel.querySelectorAll('[data-metric-zoom]').forEach(b=>b.disabled=true);return}
    const W=Math.max(1,chartScroll.clientWidth,data.length*47*scale+84),H=320,L=62,R=16,T=25,B=54,iw=W-L-R,ih=H-T-B;
    let max=kind==='consistency'?100:kind==='progress'?100:kind==='study'?Math.max(6,Math.ceil((Math.max(0,...vals)+.5)*2)/2):Math.max(3,Math.ceil((Math.max(0,...vals)+.25)*2)/2);
    const min=0;if(max<=min)max=1;

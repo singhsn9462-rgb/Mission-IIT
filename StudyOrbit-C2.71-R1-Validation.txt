@@ -1,0 +1,64 @@
+StudyOrbit IIT — C2.71-R1 Validation
+===================================
+
+SOURCE BASE
+-----------
+The package was rebuilt from StudyOrbit-IIT-C2.71-Leave-Study-Vacant-Separation.zip. C2.72 and C2.73 were not used as the base.
+
+STATIC CHECKS
+-------------
+PASS — All non-empty inline JavaScript blocks in index.html passed Node syntax checking.
+PASS — studyorbit-features.js passed Node syntax checking.
+PASS — studyorbit-todo.js passed Node syntax checking.
+PASS — sw.js passed Node syntax checking.
+PASS — HTML parser completed successfully.
+PASS — 85 HTML IDs found; no duplicate IDs.
+PASS — 8 local asset references checked; no missing local assets.
+PASS — index.html and sw.js feature JS/CSS query versions match the C2.71-R1 cache identity.
+PASS — The original C2.71 app sections/assets were retained; only the five documented source/support files were modified before adding these reports.
+
+TARGETED LEAVE-ATTRIBUTION CHECKS
+---------------------------------
+Test scenario: contiguous Leave block 30–31 December.
+
+Study Time:
+- 30 December Study = 4h; 31 December Study = 8h; pooled total = 12h.
+- The 12h pool contributes 2h each to 27, 28, 29 December and 1, 2, 3 January.
+- A normal 1h Study record on 28 December remains there and combines with the 2h Leave attribution, giving 3h on that date.
+- No Study record is emitted for either Leave date.
+- The full Study total is conserved (12h Leave pool + 1h original working-day record = 13h in the test).
+PASS — studyRecords() allocation and data conservation.
+PASS — Daily Study activity/analysis attribution uses the same six target dates.
+PASS — Subject-wise attribution splits each subject's Leave-period total across the same six target dates.
+PASS — Subject consistency calculation executes using attributed subject-hour records.
+PASS — All-time analysis starts early enough to include the pre-Leave Study target dates.
+
+Vacant Time display and average:
+- 30 December Vacant Time = 6h; 31 December = 10h.
+- The original-date series remains 30 December = 6h and 31 December = 10h.
+- A separate normal 1h Vacant Time record on 28 December remains 1h in the display/average series.
+PASS — Original-date graph/average source remains vacantTimeEntries(); Leave-date entries are not moved in that source.
+PASS — Original-date average includes Leave values (17h / 3 recorded dates = 5.6667h in the test scenario).
+
+Vacant Time consistency:
+- The complete Leave-period net total is pooled: 6h + 10h = 16h.
+- It is divided into eight equal shares: 2h each on 26, 27, 28, 29 December and 1, 2, 3, 4 January.
+- The 28 December VC observation combines its own 1h with the 2h Leave share (3h).
+- Leave dates are not emitted as separate VC observations.
+PASS — Eight equal pooled shares and total conservation (16h Leave pool + 1h normal Vacant record = 17h).
+PASS — VC component and overall consistency replay execute from the separate VC series.
+PASS — Consistency benchmark receives the transformed VC series, retaining the existing lowest-three-of-the-previous-15 rule.
+PASS — Future target shares are not renormalized over only past dates; future shares remain pending until their target dates.
+
+UNCHANGED BEHAVIOUR / FORMULAS
+------------------------------
+PASS — QB/Revision Leave attribution remains two preceding + two following dates.
+PASS — Negative SC response remains -14.5 × tanh(1.25 × abs(relative deviation)).
+PASS — Positive SC response and +3.4 extra bonus cap remain unchanged.
+PASS — Overall SC:VC weighting remains 75:25.
+PASS — Existing Vacant Time base and benchmark penalty curves remain unchanged.
+PASS — Subject-wise Daily Study Hours holiday marker remains the red H marker.
+
+LIMITATIONS
+-----------
+No live GitHub Pages deployment or physical Android tablet interaction test was performed in this environment. Static checks and targeted JavaScript logic tests passed; final on-device confirmation remains necessary after deployment.

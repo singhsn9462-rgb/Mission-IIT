@@ -1,0 +1,38 @@
+StudyOrbit IIT — C2.71-R1 Dynamic Leave Distribution — Validation
+====================================================================
+Base: StudyOrbit-IIT-C2.71-R1-Rebased-Leave-Logic.zip
+Change scope: Dynamic Leave boundary-window size for Daily Study Time and VC-only Backend/Vacant Time distribution.
+
+DYNAMIC WINDOW
+N(L) = ceil(3 × sqrt(L)) working dates per side, where L is the number of consecutive calendar Leave days.
+Examples:
+- 1 Leave day  -> 3 working dates before + 3 after
+- 2 Leave days -> 5 + 5
+- 3 Leave days -> 6 + 6
+- 4 Leave days -> 6 + 6
+- 5 Leave days -> 7 + 7
+- 6 Leave days -> 8 + 8
+- 7 Leave days -> 8 + 8
+- 8 Leave days -> 9 + 9
+- 10 Leave days -> 10 + 10
+- 15 Leave days -> 12 + 12
+- 20 Leave days -> 14 + 14
+- 30 Leave days -> 17 + 17
+
+BEHAVIOUR PRESERVED
+- Daily Study Time: complete Leave-block total is distributed equally across available boundary working dates; Leave dates remain excluded from Study records/graphs.
+- Backend/Vacant Time: only the VC consistency-derived series uses the dynamic boundary count; the complete Leave-block Vacant Time total remains pooled and equally distributed.
+- Original Vacant Time graph and average continue to use original calendar-date readings, including Leave dates.
+- VC benchmark continues to use the derived VC series with the existing lowest-three-of-15 rule.
+- QB/Revision Leave attribution remains on its original fixed two-before/two-after rule.
+- Existing penalty table, benchmark extra penalty, SC coefficient, consistency weighting, and data records remain unchanged.
+- No migration or destructive rewrite.
+
+STATIC / PACKAGE CHECKS
+- JavaScript syntax checks: PASS for all shipped JS files and all non-empty inline scripts in index.html.
+- HTML parsing: PASS. CSS parsing: PASS for both shipped stylesheets (zero parser errors).
+- Service-worker cache identity and feature-bundle URL alignment: PASS.
+- ZIP integrity and exact changed-file inventory: PASS.
+
+NOT VERIFIED
+- Live GitHub Pages deployment and physical Android/tablet interaction are not tested here.
