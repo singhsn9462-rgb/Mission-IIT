@@ -1,0 +1,37 @@
+StudyOrbit IIT — C2.68 Leave-Day Activity Redistribution
+Base: StudyOrbit-IIT-C2.67-Leave-Performance-Optimization.zip
+
+MODIFIED FILES (5)
+1. index.html
+   - Added one shared nearest-working-day attribution helper.
+   - Study Records now aggregate Leave-date study time into adjacent working dates.
+   - Vacant Time entries now aggregate Leave-date vacant time into the same working-date buckets.
+   - Summary Vacant Time history graph reads the derived working-date values.
+   - Existing source Daily Log values are read-only inputs to the derived totals; no record is moved or deleted.
+
+2. studyorbit-features.js
+   - Analysis activity now uses the shared attribution helper.
+   - Fixed firstDate() to exclude Leave dates from all source types, including QB and Revision dates.
+   - Daily Study Hours graph's Vacant Time series uses redistributed working-date values.
+   - Weekly/monthly comparison Vacant Time totals use the same derived values.
+
+3. sw.js
+   - Updated cache identity and feature asset query strings to C2.68.
+
+4. README.md
+   - Added C2.68 behavior, attribution policy, and data-preservation notes.
+
+5. CODEBASE-MAP.md
+   - Updated active calculation paths and validation boundary.
+
+ADDED FILES (2)
+- StudyOrbit-C2.68-Changed-Files.txt
+- StudyOrbit-C2.68-Validation.txt
+
+DELETED FILES: None
+
+ATTRIBUTION RULE
+- Leave date between two available working dates: 50% to the nearest previous working date and 50% to the nearest next working date.
+- If only one side is available within the tracker start/current-date boundary: 100% to that side.
+- Multiple Leave-date inputs mapped to the same working date are added together.
+- Original leave-date Daily Log records remain unchanged. Removing/editing a Leave period recalculates derived attribution from the saved source records.

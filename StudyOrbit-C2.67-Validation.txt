@@ -1,0 +1,44 @@
+StudyOrbit IIT — C2.67 Validation
+==================================
+Base: uploaded Mission-IIT-main.zip (C2.66)
+
+PASS — targeted Leave/calculation logic
+- A Daily Log record on a Leave date is omitted from studyRecords(); a neighboring non-Leave record remains.
+- Vacant Time on a Leave date is omitted from vacantTimeEntries(); a neighboring non-Leave vacant record remains.
+- Dashboard/overall consistency inputs use studyRecords() and vacantTimeEntries(), so Leave dates do not enter the overall replay.
+- Subject-level consistency excludes Leave dates from its known-day denominator while retaining the full calendar-date array for week boundaries.
+- firstDate() ignores a stored start date when that date has since been marked Leave.
+- Existing activity() / analysisTargets() leave-day attribution path remains in place.
+- Negative SC response evaluates with the −13.5 coefficient; positive SC and bonus code are unchanged.
+
+PASS — targeted Analysis behavior
+- Subject-wise Daily Study Hours graph series includes calendar-date slots; Leave dates are null-valued and draw a red H at the bar baseline location instead of a bar.
+- Weekly report headers render Previous Week / Current Week.
+- Monthly report headers render Previous Month / Current Month.
+- Monthly Performance month-key construction includes months with actual Daily Log or QB/revision dates and omits empty intervening months.
+
+PASS — performance/storage source checks
+- The symbol-rain code has no per-frame JavaScript animation loop; touch devices use 12/18 elements rather than the prior 38/61 range, and visibility/focus handlers pause the CSS layer.
+- Save marks hidden Analysis and Chapter Intelligence panels dirty rather than rebuilding them; Analysis no longer renders Chapter Intelligence internally, avoiding the prior duplicate render.
+- Leave-date caches are reused while the leaves array identity is unchanged.
+- Overall consistency replay uses cumulative running totals rather than an O(n²) prior-record reduction.
+- Existing localStorage key and IndexedDB database/object-store identifiers are retained; storageSavedAt enables recovery from a newer timestamped IDB snapshot.
+
+PASS — static package checks
+- JavaScript syntax checks: all root JavaScript files and all non-empty inline script blocks.
+- HTML parsing and duplicate-ID scan.
+- CSS parser check for project stylesheets.
+- Local HTML asset references resolve.
+- index.html feature asset version and Service Worker CORE URLs align with C2.67.
+- ZIP archive integrity check.
+- Output retains every file from the supplied base package; no base file is deleted.
+
+NOT VERIFIED
+- No live GitHub Pages deployment test.
+- No full interactive Chromium test or physical Android/Redmi Pad test was available. The actual improvement in tablet OS animations, app switching, notification shade movement, and scroll smoothness must be confirmed on the device after deployment.
+- Static and targeted logic tests do not prove every UI interaction on the live installed PWA.
+
+DATA / COMPATIBILITY
+- No tracker records are transformed, migrated, or reset.
+- Existing Daily Log entries that fall on Leave dates are preserved in storage and become active in calculations again if that Leave period is removed.
+- Positive SC coefficient, bonus cap/trigger/slope, VC formula, 75:25 weighting, benchmark rules, theme, IQB/CPI formulas, and unrelated UI are unchanged.

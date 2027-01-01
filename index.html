@@ -336,7 +336,7 @@ body .motivation-toast,body .note,body .status,body pre{font-weight:400!importan
 /* StudyOrbit IIT brand assets */
 .studyorbit-logo{display:block;width:min(140px,42vw);height:auto;max-height:150px;margin:0 auto 12px;object-fit:contain;position:relative;z-index:1}
 body:before{background-image:linear-gradient(180deg,rgba(4,9,20,.70),rgba(5,12,25,.82)),url("./studyorbit-background.png");background-size:cover;background-position:center;background-repeat:no-repeat}
-</style><link rel="stylesheet" href="./studyorbit-features.css?v=c259-consistency-scoring-curves"><link rel="stylesheet" href="./studyorbit-todo.css?v=c224-human-next-neon-theme"><style id="orbit-architect-credit-style">
+</style><link rel="stylesheet" href="./studyorbit-features.css?v=c269-three-day-leave-boundary"><link rel="stylesheet" href="./studyorbit-todo.css?v=c224-human-next-neon-theme"><style id="orbit-architect-credit-style">
 .orbit-architect-credit{position:relative;z-index:2;box-sizing:border-box;width:fit-content;max-width:100%;margin:13px auto 1px;padding:10px 17px;text-align:center;border:2px solid #f8c75b;border-radius:11px;background:rgba(6,15,34,.55);box-shadow:0 0 5px #ffcf64,0 0 14px #ffc24a88,inset 0 0 8px #e5b44b22;color:#d7ecf4;font-size:clamp(11px,2.7vw,14px);line-height:1.6;overflow-wrap:anywhere}.orbit-model-label{position:absolute;top:5px;right:5px;z-index:4;font-size:9px;line-height:1;color:#d7c9a3;opacity:.82;white-space:nowrap;pointer-events:none}.hero{position:relative}
 .orbit-architect-credit strong{font-weight:850!important;color:#e0f6ff!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
 </style><style>
@@ -478,10 +478,10 @@ main:not(.orbit-focus-mode)>section.card.accordion-section:not(.collapsed)>.qb-t
  const trig=['sin θ','cos θ','tan θ','sec θ','csc θ','cot θ','sin²θ','cos²θ','eⁱθ','sin(ωt)','cos(ωt)'];
  const palette=['#007ab7','#27b8e8','#ff2d95','#ff70b6','#70417f','#3197c2','#cb3f91','#9551a0'];
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const mobile=window.matchMedia&&window.matchMedia('(max-width: 600px)').matches;
- const lowPower=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
- // Keep the rain visually dense while reducing layer count on low-memory phones.
- const count=mobile?(lowPower?27:38):(lowPower?43:61);
+ const touchDevice=(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches)||(navigator.maxTouchPoints||0)>0;
+ const lowPower=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=6);
+ // Touch devices use fewer compositor-animated glyphs to avoid sustained GPU/CPU pressure.
+ const count=touchDevice?(lowPower?12:18):(lowPower?28:40);
  const rand=(a,b)=>a+Math.random()*(b-a);
  const frag=document.createDocumentFragment();
  for(let i=0;i<count;i++){
@@ -515,56 +515,14 @@ main:not(.orbit-focus-mode)>section.card.accordion-section:not(.collapsed)>.qb-t
    frag.appendChild(span);
  }
  host.appendChild(frag);
- // Physics-inspired leaf flight: horizontal/vertical velocity, aerodynamic damping,
- // lift/drag and angular acceleration. Integrate smoothly with elapsed frame time.
- // The glyphs are decorative particles, not a calibrated aerodynamic simulation.
- host.classList.add('physics-flight');
- const particles=Array.from(host.children).map((el,i)=>{
-   const x=parseFloat(el.style.getPropertyValue('--x'))/100*innerWidth;
-   const dur=parseFloat(el.style.getPropertyValue('--duration'));
-   const offset=parseFloat(el.style.getPropertyValue('--delay'));
-   const phase=Math.random()*Math.PI*2;
-   const flutter=Math.random()<.8;
-   return {el,x,y:(offset/dur)*innerHeight*1.3-50, vx:(Math.random()-.5)*16,
-     vy:Math.max(12,innerHeight/dur),angle:Math.random()*Math.PI*2,omega:(Math.random()-.5)*.6,
-     phase,flutter,mass:.8+Math.random()*.7,inertia:.6+Math.random()*.8,
-     drag:.6+Math.random()*.5,lift:7+Math.random()*11,wind:(Math.random()-.5)*13,
-     wobble:.55+Math.random()*.75,opacity:parseFloat(el.style.getPropertyValue('--opacity'))};
- });
- const reset=p=>{p.x=Math.random()*innerWidth;p.y=-30-Math.random()*innerHeight*.18;p.vx=(Math.random()-.5)*25;p.vy=14+Math.random()*10;p.omega=(Math.random()-.5)*.8;};
- let previous=0,raf=0;
- const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function frame(now){
-   if(document.hidden||reducedMotion){raf=0;return;}
-   const dt=previous?Math.min((now-previous)/1000,.04):.016;previous=now;
-   const t=now/1000;
-   const w=innerWidth,h=innerHeight;
-   for(const p of particles){
-     // Wind has long, smooth gusts plus small oscillations, allowing center crossing.
-     const gust=12*Math.sin(t*.19+p.phase)+8*Math.sin(t*.33+p.phase*.47);
-     const torque=p.flutter?1.05*Math.sin(t*p.wobble+p.phase):.48*Math.sin(t*.42+p.phase);
-     p.omega+=((torque-.9*p.omega)/p.inertia)*dt;
-     p.angle+=p.omega*dt;
-     const lift=p.lift*Math.sin(2*p.angle);
-     const ax=(-p.drag*p.vx+gust+p.wind+lift)*.9;
-     const ay=18-.12*p.vy+3*Math.cos(p.angle);
-     p.vx=Math.max(-45,Math.min(45,p.vx+ax*dt));
-     p.vy=Math.max(13,Math.min(48,p.vy+ay*dt));
-     // Gentle 18% slowdown without changing the leaf-like flutter physics.
-     p.x+=p.vx*dt*.69;p.y+=p.vy*dt*.69;
-     if(p.y>h+35||p.x<-90||p.x>w+90)reset(p);
-     const fade=Math.min(1,Math.max(0,(p.y+30)/80),Math.max(0,(h+30-p.y)/95));
-     p.el.style.transform=`translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0) rotate(${(p.angle*180/Math.PI).toFixed(1)}deg)`;
-     p.el.style.opacity=(p.opacity*fade).toFixed(3);
-   }
-   raf=requestAnimationFrame(frame);
- }
- function syncVisibility(){
-   if(document.hidden||reducedMotion){if(raf)cancelAnimationFrame(raf);raf=0;previous=0;}
-   else if(!raf){previous=0;raf=requestAnimationFrame(frame);}
- }
- document.addEventListener('visibilitychange',syncVisibility,{passive:true});
- syncVisibility();
+ // CSS transform/opacity animation avoids a per-frame JavaScript loop and keeps the motif lightweight.
+ const syncRainMotion=()=>host.classList.toggle('paused',document.hidden||!document.hasFocus());
+ window.addEventListener('blur',()=>host.classList.add('paused'),{passive:true});
+ window.addEventListener('focus',syncRainMotion,{passive:true});
+ window.addEventListener('pagehide',()=>host.classList.add('paused'),{passive:true});
+ window.addEventListener('pageshow',syncRainMotion,{passive:true});
+ document.addEventListener('visibilitychange',syncRainMotion,{passive:true});
+ syncRainMotion();
 })();
 const CHAPTERS={
 'Maths':['RACE','Sets','Number System','Inequality & Modulus','FOA','Quadratic Equations','Logarithm','Sequence and Series','Compound Angle Trigo','SOT & FOG','Trigo Equations','Determinant','Straight Line (Co-Geo)','Circle','Parabola','Ellipse','Hyperbola','Binomial Theorem','P&C'],
@@ -635,7 +593,18 @@ const makeDrawersByClass=()=>Object.fromEntries(['11th','12th'].map(which=>[whic
 const defaults=()=>{const drawersByClass=makeDrawersByClass();return {version:3,chapterStatus:{},stageStatus:{},planSubject:'Maths',planClass:'11th',qbClass:'11th',drawers:drawersByClass['11th'].Maths,drawersByClass,drawersBySubject:drawersByClass['11th'],questionBank:{},studyHistory:{},qbSubject:'Maths',qbChapter:'FOA',qbCategory:'Exercise 1',daily:{date:new Date().toLocaleDateString('en-CA'),subject:'Maths',chapter:'FOA',exercise:'Exercise 1',solved:'0',theoryMinutes:'0',minutes:'0',revision:false,hw:false,note:'',doubts:''}}};
 let hadLocalSavedState=false;let state=load();planClass=state.planClass||'11th';qbClass=state.qbClass||'11th';function load(){try{const raw=localStorage.getItem(STORE),s=raw?JSON.parse(raw):null;hadLocalSavedState=!!(s&&s.version===3);return hadLocalSavedState?merge(defaults(),s):defaults()}catch(e){hadLocalSavedState=false;return defaults()}}
 function merge(a,b){const out={...a,...b,drawers:{...a.drawers,...(b.drawers||{})},daily:{...a.daily,...(b.daily||{})},studyHistory:{...a.studyHistory,...(b.studyHistory||{})}};out.planClass=b.planClass==='12th'?'12th':'11th';const incomingByClass=b.drawersByClass&&typeof b.drawersByClass==='object'?b.drawersByClass:{};const legacyBySubject=b.drawersBySubject&&typeof b.drawersBySubject==='object'?b.drawersBySubject:{};out.drawersByClass={};for(const which of ['11th','12th']){out.drawersByClass[which]={};for(const subject of SUBJECTS){const base=drawersForSubject(subject,which),source=(incomingByClass[which]&&incomingByClass[which][subject])||(which===out.planClass&&legacyBySubject[subject])||{};out.drawersByClass[which][subject]={};for(const name of Object.keys(base))out.drawersByClass[which][subject][name]={...base[name],...(source[name]||{})};}}if(b.drawers&&!b.drawersByClass&&!b.drawersBySubject){const oldSubject=SUBJECTS.includes(b.planSubject)?b.planSubject:'Maths';for(const name of Object.keys(out.drawersByClass[out.planClass][oldSubject]))out.drawersByClass[out.planClass][oldSubject][name]={...out.drawersByClass[out.planClass][oldSubject][name],...(b.drawers[name]||{})};}out.drawersBySubject=out.drawersByClass[out.planClass];out.drawers=out.drawersByClass[out.planClass][out.planSubject]||drawersForSubject(out.planSubject,out.planClass);return out}
-function activeDrawers(){const which=planClass==='12th'?'12th':'11th',subject=el('planSubject')?.value||state.planSubject||'Maths';if(!state.drawersByClass)state.drawersByClass=makeDrawersByClass();if(!state.drawersByClass[which])state.drawersByClass[which]=Object.fromEntries(SUBJECTS.map(s=>[s,drawersForSubject(s,which)]));if(!state.drawersByClass[which][subject])state.drawersByClass[which][subject]=drawersForSubject(subject,which);state.drawersBySubject=state.drawersByClass[which];state.drawers=state.drawersByClass[which][subject];return state.drawers}const IDB_NAME='StudyOrbit-Persistent-Tracker';const IDB_STORE='trackerSnapshots';const IDB_KEY='mainState';let idbSaveTimer=0;let idbWriteQueue=Promise.resolve();let idbAvailable=false;function openTrackerDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window))return reject(Error('IndexedDB unavailable'));const req=indexedDB.open(IDB_NAME,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(IDB_STORE))db.createObjectStore(IDB_STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('IndexedDB open failed'));req.onblocked=()=>reject(Error('IndexedDB upgrade blocked'))})}function writeTrackerDB(snapshot){idbWriteQueue=idbWriteQueue.then(async()=>{const db=await openTrackerDB();await new Promise((resolve,reject)=>{const tx=db.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).put({savedAt:Date.now(),state:snapshot},IDB_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||Error('IndexedDB write failed'));tx.onabort=()=>reject(tx.error||Error('IndexedDB write aborted'))});db.close();idbAvailable=true;return true}).catch(err=>{idbAvailable=false;console.warn('StudyOrbit secondary auto-save failed:',err);return false});return idbWriteQueue}function scheduleIDBSave(){if(idbSaveTimer)clearTimeout(idbSaveTimer);const snapshot=JSON.parse(JSON.stringify(state));idbSaveTimer=setTimeout(()=>{idbSaveTimer=0;writeTrackerDB(snapshot)},250)}async function recoverTrackerDB(){try{const db=await openTrackerDB();const saved=await new Promise((resolve,reject)=>{const tx=db.transaction(IDB_STORE,'readonly');const req=tx.objectStore(IDB_STORE).get(IDB_KEY);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});db.close();idbAvailable=true;if(!hadLocalSavedState&&saved?.state&&saved.state.version===3){state=merge(defaults(),saved.state);planClass=state.planClass||'11th';qbClass=state.qbClass||'11th';window.dispatchEvent(new Event('studyorbit:state-replaced'));try{localStorage.setItem(STORE,JSON.stringify(state));hadLocalSavedState=true}catch(_){}el('planSubject').value=state.planSubject||'Maths';state.drawers=activeDrawers();initSelects();el('qbSubject').value=state.qbSubject||'Maths';document.querySelectorAll('#planClassSwitch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.class===planClass)));document.querySelectorAll('#qbClassSwitch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.class===qbClass)));renderChapterSelect('qb');el('qbChapter').value=classChapters(state.qbSubject,qbClass)?.includes(state.qbChapter)?state.qbChapter:classChapters(state.qbSubject,qbClass)[0];renderActivityStages('qb');loadDaily();renderDrawers();renderSummary();loadQB();setStatus('saveStatus','Recovered tracker data from automatic secondary storage.');console.info('StudyOrbit: recovered saved tracker state from IndexedDB.')}else if(!hadLocalSavedState){setStatus('saveStatus','No previous saved data found. Auto-save is enabled; export JSON backup periodically.')}else{scheduleIDBSave()}return true}catch(err){console.warn('StudyOrbit secondary storage unavailable:',err);setStatus('saveStatus','Primary browser save active; secondary recovery storage unavailable. Export JSON backup periodically.');return false}}function persist(){try{localStorage.setItem(STORE,JSON.stringify(state));hadLocalSavedState=true;setStatus('saveStatus',idbAvailable?'Saved locally + recovery copy.':'Saved locally; recovery copy syncing…')}catch(e){setStatus('saveStatus','Primary browser storage unavailable. Recovery copy syncing; export JSON backup.')}scheduleIDBSave()}
+function activeDrawers(){const which=planClass==='12th'?'12th':'11th',subject=el('planSubject')?.value||state.planSubject||'Maths';if(!state.drawersByClass)state.drawersByClass=makeDrawersByClass();if(!state.drawersByClass[which])state.drawersByClass[which]=Object.fromEntries(SUBJECTS.map(s=>[s,drawersForSubject(s,which)]));if(!state.drawersByClass[which][subject])state.drawersByClass[which][subject]=drawersForSubject(subject,which);state.drawersBySubject=state.drawersByClass[which];state.drawers=state.drawersByClass[which][subject];return state.drawers}const IDB_NAME='StudyOrbit-Persistent-Tracker';const IDB_STORE='trackerSnapshots';const IDB_KEY='mainState';let idbSaveTimer=0;let idbWriteQueue=Promise.resolve();let idbAvailable=false;
+function openTrackerDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window))return reject(Error('IndexedDB unavailable'));const req=indexedDB.open(IDB_NAME,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(IDB_STORE))db.createObjectStore(IDB_STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('IndexedDB open failed'));req.onblocked=()=>reject(Error('IndexedDB upgrade blocked'))})}
+function writeTrackerDB(snapshot){idbWriteQueue=idbWriteQueue.then(async()=>{const db=await openTrackerDB();try{await new Promise((resolve,reject)=>{const tx=db.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).put({savedAt:Number(snapshot.orbit?.storageSavedAt)||Date.now(),state:snapshot},IDB_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||Error('IndexedDB write failed'));tx.onabort=()=>reject(tx.error||Error('IndexedDB write aborted'))});idbAvailable=true;return true}finally{db.close()}}).catch(err=>{idbAvailable=false;console.warn('StudyOrbit secondary auto-save failed:',err);return false});return idbWriteQueue}
+function scheduleIDBSave(){if(idbSaveTimer)clearTimeout(idbSaveTimer);idbSaveTimer=setTimeout(()=>{idbSaveTimer=0;try{const snapshot=JSON.parse(JSON.stringify(state));writeTrackerDB(snapshot)}catch(err){idbAvailable=false;console.warn('StudyOrbit snapshot preparation failed:',err)}},350)}
+async function recoverTrackerDB(){try{const db=await openTrackerDB();const saved=await new Promise((resolve,reject)=>{const tx=db.transaction(IDB_STORE,'readonly');const req=tx.objectStore(IDB_STORE).get(IDB_KEY);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)});db.close();idbAvailable=true;
+ const localSavedAt=Number(state.orbit?.storageSavedAt)||0,backupSavedAt=Number(saved?.state?.orbit?.storageSavedAt)||0;
+ const shouldRecover=saved?.state?.version===3&&(!hadLocalSavedState||(backupSavedAt>0&&(!localSavedAt||backupSavedAt>localSavedAt)));
+ if(shouldRecover){state=merge(defaults(),saved.state);planClass=state.planClass||'11th';qbClass=state.qbClass||'11th';window.dispatchEvent(new Event('studyorbit:state-replaced'));try{localStorage.setItem(STORE,JSON.stringify(state));hadLocalSavedState=true}catch(_){}el('planSubject').value=state.planSubject||'Maths';state.drawers=activeDrawers();initSelects();el('qbSubject').value=state.qbSubject||'Maths';document.querySelectorAll('#planClassSwitch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.class===planClass)));document.querySelectorAll('#qbClassSwitch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.class===qbClass)));renderChapterSelect('qb');el('qbChapter').value=classChapters(state.qbSubject,qbClass)?.includes(state.qbChapter)?state.qbChapter:classChapters(state.qbSubject,qbClass)[0];renderActivityStages('qb');loadDaily();renderDrawers();renderSummary();loadQB();setStatus('saveStatus','Recovered the latest tracker data from IndexedDB storage.');console.info('StudyOrbit: recovered the latest saved tracker state from IndexedDB.');}
+ else if(!hadLocalSavedState){setStatus('saveStatus','No previous saved data found. Auto-save is enabled; export JSON backup periodically.');}
+ else{scheduleIDBSave();}
+ return true}catch(err){console.warn('StudyOrbit secondary storage unavailable:',err);setStatus('saveStatus','Primary browser save active; secondary recovery storage unavailable. Export JSON backup.');return false}}
+function persist(){state.orbit=state.orbit&&typeof state.orbit==='object'?state.orbit:{};state.orbit.storageSavedAt=Date.now();try{localStorage.setItem(STORE,JSON.stringify(state));hadLocalSavedState=true;setStatus('saveStatus',idbAvailable?'Saved locally + recovery copy.':'Saved locally; recovery copy syncing…')}catch(e){setStatus('saveStatus','Primary browser storage unavailable. IndexedDB recovery copy syncing…')}scheduleIDBSave()}
 // Flush the latest in-memory state when the page is backgrounded or closed.
 window.addEventListener('pagehide',()=>persist());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
@@ -671,24 +640,81 @@ function renderChapterSelect(which){
 function localISODate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function studyDays(){
  const records=state.studyHistory||{},orbitDays=state.orbit?.daily||{};
- const dates=[...new Set([...Object.keys(records),...Object.keys(orbitDays)])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=localISODate()).sort();
+ const dates=[...new Set([...Object.keys(records),...Object.keys(orbitDays)])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=localISODate()&&!isTrackerLeaveDate(d)).sort();
  if(!dates.length)return [];
  const days=[];let cursor=new Date(dates[0]+'T12:00:00'),last=new Date(localISODate()+'T12:00:00');
  while(cursor<=last && days.length<36500){const day=[cursor.getFullYear(),String(cursor.getMonth()+1).padStart(2,'0'),String(cursor.getDate()).padStart(2,'0')].join('-');const legacy=Math.max(0,Number(records[day])||0)/60,modern=Math.max(0,Number(orbitDays[day]?.hours)||0);days.push(modern||legacy);cursor.setDate(cursor.getDate()+1)}
  return days;
 }
+let trackerLeaveCacheSource=null;let trackerLeaveDateCache=new Set();
+function isTrackerLeaveDate(date){
+ const leaves=Array.isArray(state.orbit?.leaves)?state.orbit.leaves:null;
+ if(leaves!==trackerLeaveCacheSource){
+  trackerLeaveCacheSource=leaves;trackerLeaveDateCache=new Set();
+  for(const leave of leaves||[]){
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(leave?.from||'')||!/^\d{4}-\d{2}-\d{2}$/.test(leave?.to||'')||leave.from>leave.to)continue;
+   const cursor=new Date(leave.from+'T12:00:00'),end=new Date(leave.to+'T12:00:00');
+   for(let count=0;cursor<=end&&count<36500;count++){
+    trackerLeaveDateCache.add([cursor.getFullYear(),String(cursor.getMonth()+1).padStart(2,'0'),String(cursor.getDate()).padStart(2,'0')].join('-'));
+    cursor.setDate(cursor.getDate()+1);
+   }
+  }
+ }
+ return trackerLeaveDateCache.has(date);
+}
+window.studyorbitIsLeaveDate=isTrackerLeaveDate;
+function trackerShiftDate(date,offset){const cursor=new Date(date+'T12:00:00');cursor.setDate(cursor.getDate()+offset);return [cursor.getFullYear(),String(cursor.getMonth()+1).padStart(2,'0'),String(cursor.getDate()).padStart(2,'0')].join('-')}
+function trackerFirstWorkingDate(){
+ const orbit=state.orbit||{},legacy=state.studyHistory||{},modern=orbit.daily||{};
+ const dates=[...new Set([...Object.keys(legacy),...Object.keys(modern),...(orbit.qb?.entries||[]).map(x=>x.date),...(orbit.rev?.entries||[]).map(x=>x.date)])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=localISODate()&&!isTrackerLeaveDate(d)).sort();
+ const savedStart=orbit.start&&/^\d{4}-\d{2}-\d{2}$/.test(orbit.start)&&orbit.start<=localISODate()&&!isTrackerLeaveDate(orbit.start)?orbit.start:'';
+ return savedStart||dates[0]||localISODate();
+}
+function trackerLeaveAttributionTargets(date,lowerBound=''){
+ if(!isTrackerLeaveDate(date))return [{date,weight:1}];
+ const first=/^\d{4}-\d{2}-\d{2}$/.test(lowerBound)?lowerBound:trackerFirstWorkingDate();
+ // Treat a contiguous Leave range as one block. Pool all values from that block
+ // and distribute them equally across up to three working dates on each boundary.
+ let blockStart=date,blockEnd=date;
+ for(let i=0;i<3660;i++){const previous=trackerShiftDate(blockStart,-1);if(previous<first||!isTrackerLeaveDate(previous))break;blockStart=previous;}
+ for(let i=0;i<3660;i++){const next=trackerShiftDate(blockEnd,1);if(!isTrackerLeaveDate(next))break;blockEnd=next;}
+ const targets=[];let cursor=blockStart;
+ for(let i=0;i<3660&&targets.filter(x=>x.side==='before').length<3;i++){
+  cursor=trackerShiftDate(cursor,-1);if(cursor<first)break;
+  if(!isTrackerLeaveDate(cursor))targets.push({date:cursor,side:'before'});
+ }
+ cursor=blockEnd;
+ for(let i=0;i<3660&&targets.filter(x=>x.side==='after').length<3;i++){
+  cursor=trackerShiftDate(cursor,1);
+  if(!isTrackerLeaveDate(cursor))targets.push({date:cursor,side:'after'});
+ }
+ const weight=targets.length?1/targets.length:0;
+ return targets.map(({date:targetDate})=>({date:targetDate,weight})).sort((a,b)=>a.date.localeCompare(b.date));
+}
+window.studyorbitLeaveAttributionTargets=trackerLeaveAttributionTargets;
 function studyRecords(){
  const legacy=state.studyHistory||{},modern=state.orbit?.daily||{},keys=[...new Set([...Object.keys(legacy),...Object.keys(modern)])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=localISODate()).sort();
- const subjectKeys=['Maths','Physics','PC','OC','IOC'];
- return keys.map(date=>{
+ const subjectKeys=['Maths','Physics','PC','OC','IOC'],byWorkingDate=new Map();
+ for(const date of keys){
   const entry=modern[date]&&typeof modern[date]==='object'?modern[date]:null;
   const hasValue=v=>v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v));
   let raw=null,source='';
   if(entry&&hasValue(entry.hours)){raw=Number(entry.hours);source='daily-total';}
   else if(entry?.subjectHours&&subjectKeys.every(k=>Object.prototype.hasOwnProperty.call(entry.subjectHours,k)&&hasValue(entry.subjectHours[k]))){raw=subjectKeys.reduce((sum,k)=>sum+Math.max(0,Number(entry.subjectHours[k])),0);source='subject-breakdown';}
   else if(Object.prototype.hasOwnProperty.call(legacy,date)&&hasValue(legacy[date])){raw=Number(legacy[date])/60;source='legacy-minutes';}
-  return raw===null?null:{date,hours:Math.max(0,raw),source};
- }).filter(Boolean);
+  if(raw===null)continue;
+  const hours=Math.max(0,raw),isLeave=isTrackerLeaveDate(date);
+  // A zero-hour Leave log has no study amount to redistribute; do not create a synthetic zero-study day.
+  if(isLeave&&hours===0)continue;
+  for(const target of trackerLeaveAttributionTargets(date)){
+   if(target.date>localISODate()||isTrackerLeaveDate(target.date))continue;
+   const current=byWorkingDate.get(target.date)||{date:target.date,hours:0,source:isLeave?'leave-attributed':source};
+   current.hours+=hours*target.weight;
+   if(isLeave)current.source='leave-attributed';
+   byWorkingDate.set(target.date,current);
+  }
+ }
+ return [...byWorkingDate.values()].sort((a,b)=>a.date.localeCompare(b.date));
 }
 function studyReferenceTarget(averageHours){
  const a=Math.max(0,Number(averageHours)||0);
@@ -702,9 +728,8 @@ function studyReferenceTarget(averageHours){
 function studyDailyConsistencyChange(hours,reference){
  const safeHours=Math.max(0,Number(hours)||0),safeReference=Math.max(0,Number(reference)||0);
  const relative=(safeHours-safeReference)/Math.max(safeReference,1);
- // Keep the established negative response unchanged. On the positive side,
- // slightly raise the base reward and add a smooth bonus above 1.26× reference.
- if(relative<0)return -15*Math.tanh(1.25*Math.abs(relative));
+ // Negative response uses the C2.67 coefficient; positive reward and the established bonus remain unchanged.
+ if(relative<0)return -13.5*Math.tanh(1.25*Math.abs(relative));
  // Expected Study remains multiplier-based and is used only for the extra bonus.
  const expectedStudy=studyReferenceTarget(safeReference);
  const studyRatio=expectedStudy>0?safeHours/expectedStudy:0;
@@ -712,14 +737,13 @@ function studyDailyConsistencyChange(hours,reference){
  return 3.2*Math.tanh(1.25*relative)+bonus;
 }
 function consistencyTrend(records){
- let score=100;const prior=[];const out=[];
+ let score=100,priorTotal=0,priorCount=0;const out=[];
  for(const item of records){
   const hours=Math.max(0,Number(item.hours)||0);
-  const average=prior.length?prior.reduce((sum,v)=>sum+v,0)/prior.length:0;
-  const reference=prior.length?average:4;
+  const reference=priorCount?priorTotal/priorCount:4;
   const change=studyDailyConsistencyChange(hours,reference);
   score=Math.max(0,Math.min(100,score+change));
-  out.push({date:item.date,hours,reference,score});prior.push(hours);
+  out.push({date:item.date,hours,reference,score});priorTotal+=hours;priorCount++;
  }
  return out;
 }
@@ -752,7 +776,18 @@ function vacantExtraPenalty(extraHours){
  return interpolatePenalty(extraHours,[[0,0],[0.1,-1.8],[0.25,-4.2],[0.5,-7.8],[0.75,-10.8],[1,-13.8],[1.5,-17.4],[2,-20.4],[2.5,-22.8],[3,-24.6],[3.5,-26.4],[4,-27.6],[4.5,-28.8],[5,-30]]);
 }
 function vacantTimeEntries(daily=state.orbit?.daily||{},until=localISODate()){
- return Object.entries(daily).filter(([date,entry])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&date<=until&&isValidVacantTimeEntry(entry)).map(([date,entry])=>({date,hours:Number(entry.vacantTime)})).sort((a,b)=>a.date.localeCompare(b.date));
+ const byWorkingDate=new Map();
+ for(const [date,entry] of Object.entries(daily)){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>until||!isValidVacantTimeEntry(entry))continue;
+  const hours=Math.max(0,Number(entry.vacantTime)||0),isLeave=isTrackerLeaveDate(date);
+  // Preserve explicit zero Vacant Time on working days, but do not transfer a zero Leave entry.
+  if(isLeave&&hours===0)continue;
+  for(const target of trackerLeaveAttributionTargets(date)){
+   if(target.date>until||target.date>localISODate()||isTrackerLeaveDate(target.date))continue;
+   byWorkingDate.set(target.date,(byWorkingDate.get(target.date)||0)+hours*target.weight);
+  }
+ }
+ return [...byWorkingDate].map(([date,hours])=>({date,hours})).sort((a,b)=>a.date.localeCompare(b.date));
 }
 function vacantBenchmark(previousEntries){
  const recent=previousEntries.slice(-15);
@@ -781,10 +816,10 @@ function overallConsistencyTrend(records=studyRecords(),daily=state.orbit?.daily
  const studyByDate=new Map(records.map(item=>[item.date,item]));
  const vacantByDate=new Map(vacantTimeEntries(daily).map(item=>[item.date,item]));
  const dates=[...new Set([...studyByDate.keys(),...vacantByDate.keys()])].sort();
- let studyScore=100,vacantDeltaTotal=0,vacantCount=0;const prior=[],vacantPrior=[];const out=[];
+ let studyScore=100,priorStudyTotal=0,priorStudyCount=0,vacantDeltaTotal=0,vacantCount=0;const vacantPrior=[],out=[];
  for(const date of dates){
   const study=studyByDate.get(date);
-  if(study){const hours=Math.max(0,Number(study.hours)||0),average=prior.length?prior.reduce((sum,v)=>sum+v,0)/prior.length:0,reference=prior.length?average:4,change=studyDailyConsistencyChange(hours,reference);studyScore=Math.max(0,Math.min(100,studyScore+change));prior.push(hours);}
+  if(study){const hours=Math.max(0,Number(study.hours)||0),reference=priorStudyCount?priorStudyTotal/priorStudyCount:4,change=studyDailyConsistencyChange(hours,reference);studyScore=Math.max(0,Math.min(100,studyScore+change));priorStudyTotal+=hours;priorStudyCount++;}
   const vacant=vacantByDate.get(date);if(vacant){const benchmark=vacantBenchmark(vacantPrior);vacantDeltaTotal+=vacantTimeDelta(vacant.hours,benchmark);vacantCount++;vacantPrior.push(vacant);}
   const vacantScore=vacantCount?vacantPenaltyToConsistency(vacantDeltaTotal/vacantCount):100;
   const score=Math.max(0,Math.min(100,0.75*studyScore+0.25*vacantScore));
@@ -1005,7 +1040,7 @@ if("serviceWorker" in navigator){
   }).catch(error=>console.error("StudyOrbit service worker registration failed:",error));
  });
 }
-</script><script src="./studyorbit-features.js?v=c266-daily-consistency-write-through"></script><script src="./studyorbit-todo.js?v=c23"></script><script>
+</script><script src="./studyorbit-features.js?v=c269-three-day-leave-boundary"></script><script src="./studyorbit-todo.js?v=c23"></script><script>
 (()=>{'use strict';
  const completedCard=document.querySelector('#summary .stat:has(#completedCount)');
  const totalCard=document.querySelector('#summary .stat:has(#totalChapters)');
@@ -1062,9 +1097,9 @@ if("serviceWorker" in navigator){
  const colors={red:'#ef4444',yellow:'#facc15',green:'#22c55e'};
  const colorFor=(kind,value)=>kind==='progress'?colors.green:kind==='study'?(value<=4?colors.red:value<=5.5?colors.yellow:colors.green):kind==='consistency'?(value<=55?colors.red:value<=80?colors.yellow:colors.green):(value>=2?colors.red:value>=1?colors.yellow:colors.green);
  function dailySeries(){
-  const records=studyRecords(),daily=state.orbit?.daily||{},studyByDate=new Map(records.map(r=>[r.date,r]));
-  const dates=[...new Set([...studyByDate.keys(),...vacantTimeEntries(daily).map(x=>x.date)])].sort();
-  return dates.map(date=>({date,hours:studyByDate.has(date)?n(studyByDate.get(date).hours):null,vacant:isValidVacantTimeEntry(daily[date])?n(daily[date].vacantTime):null}));
+  const records=studyRecords(),daily=state.orbit?.daily||{},studyByDate=new Map(records.map(r=>[r.date,r])),vacantByDate=new Map(vacantTimeEntries(daily).map(item=>[item.date,item.hours]));
+  const dates=[...new Set([...studyByDate.keys(),...vacantByDate.keys()])].sort();
+  return dates.map(date=>({date,hours:studyByDate.has(date)?n(studyByDate.get(date).hours):null,vacant:vacantByDate.has(date)?n(vacantByDate.get(date)):null}));
  }
  function consistencySeries(){return overallConsistencyTrend(studyRecords(),state.orbit?.daily||{}).map(p=>({date:p.date,value:p.score}));}
  function progressValue(){const text=summary.querySelector('#percent')?.textContent||'0';const value=parseFloat(text);return Number.isFinite(value)?value:0}

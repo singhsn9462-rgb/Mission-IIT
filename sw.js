@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C2.66 — Daily Log consistency update synchronization. */
-const CACHE_NAME = 'studyorbit-tracker-c266-daily-consistency-write-through-v1';
+/* StudyOrbit IIT C2.69 — Leave-day activity redistribution. */
+const CACHE_NAME = 'studyorbit-tracker-c269-three-day-boundary-v1';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c266-daily-consistency-write-through',
-  './studyorbit-features.css?v=c259-consistency-scoring-curves',
+  './studyorbit-features.js?v=c269-three-day-leave-boundary',
+  './studyorbit-features.css?v=c269-three-day-leave-boundary',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];

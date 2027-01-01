@@ -1,0 +1,35 @@
+StudyOrbit IIT — C2.68 Validation
+Base: StudyOrbit-IIT-C2.67-Leave-Performance-Optimization.zip
+
+STATIC CHECKS — PASS
+- node --check studyorbit-features.js
+- node --check sw.js
+- HTMLParser parses index.html.
+- All 4 non-empty inline JavaScript blocks pass node --check.
+- Service Worker cache name and feature JS/CSS query strings align on c268-leave-activity-attribution.
+- All local src/href references in index.html resolve.
+- ZIP integrity test passes.
+- Archive file membership is preserved; only the 5 listed files are modified and 2 release documents are added. No files are deleted.
+
+TARGETED LEAVE-ATTRIBUTION HARNESS — PASS
+Fixture:
+- Working day 2026-12-29: Study 2h, Vacant 1h.
+- Leave day 2026-12-30: Study 4h, Vacant 6h.
+- Leave day 2026-12-31: Study 6h, Vacant 10h.
+- Working day 2027-01-01: Study 2h, Vacant 2h.
+
+Expected and observed derived working-day values:
+- 2026-12-29: Study 7h, Vacant 9h.
+- 2027-01-01: Study 7h, Vacant 10h.
+- Total Study time preserved: 14h before and after attribution.
+- Total Vacant Time preserved: 19h before and after attribution.
+- Overall consistency replay contains only the two working dates; it does not create Leave-date score points.
+- Original Leave-date source values remain present and unchanged.
+
+BOUNDARY / REVERSIBILITY — PASS
+- With 2027-01-01 marked as Leave and no later working date available (current-date boundary), its Study amount is fully attributed to the nearest previous working date.
+- Removing the Leave period restores the derived records to their original calendar dates without needing a storage migration or data rewrite.
+
+LIMITATIONS
+- No live GitHub Pages deployment, interactive browser test, or physical Android tablet test was performed.
+- Static and targeted function-level tests do not certify runtime behavior on every browser/device.

@@ -1,0 +1,31 @@
+StudyOrbit IIT — C2.69 Three-day boundary Leave redistribution
+Base: StudyOrbit-IIT-C2.68-Leave-Day-Redistribution.zip
+
+MODIFIED FILES (4)
+1. index.html
+   - Replaced nearest-one-before/one-after Leave attribution with contiguous Leave-block pooling.
+   - Each Leave block is now distributed equally across up to 3 working dates before and 3 working dates after the block.
+   - Future boundary dates are included in the target set; their allocated share becomes part of dated calculations when those dates arrive.
+   - All Daily Log Study Hours, Vacant Time, QB and Revision activity use the same shared attribution targets.
+2. sw.js
+   - Updated Service Worker cache identity and feature asset query version to C2.69.
+3. README.md
+   - Documented the six-boundary-day rule and example.
+4. CODEBASE-MAP.md
+   - Updated the current release and attribution architecture notes.
+
+ADDED FILES (2)
+- StudyOrbit-C2.69-Changed-Files.txt
+- StudyOrbit-C2.69-Validation.txt
+
+DELETED FILES
+- None.
+
+EXAMPLE
+A contiguous Leave block on 30–31 December distributes its combined values equally across:
+27 December, 28 December, 29 December, 1 January, 2 January, and 3 January.
+Each target receives 1/6 of the pooled Leave-block value. If fewer than six eligible working dates exist within the tracker-history boundary, available targets share the value equally.
+
+DEPLOYMENT
+For an existing GitHub Pages repository, replace only index.html and sw.js. Other changed files are documentation; no CSS or feature-module file changed in this release.
+Keep a JSON backup before deployment as usual.

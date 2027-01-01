@@ -1,14 +1,27 @@
-# StudyOrbit IIT — Current code map (C2.61)
+# StudyOrbit IIT — Current code map (C2.69)
 
-C2.61 is based on C2.60 and standardizes the visual curve treatment across tracker line graphs:
+C2.69 is based on C2.68. It retains the existing UI, data schema, consistency model, and performance optimizations, and redistributes each contiguous Leave block across up to three working dates before and three after the block, with equal weights.
 
-- `studyorbit-features.js`: shared `traceOrbitMonotoneCurve()` draws all shared Analysis, Testing, Speed & Accuracy, and Chapter Intelligence line graphs with a restrained 1.12 curve gain. It passes through actual readings, preserves missing-data/holiday breaks and `connectGaps`, and prevents overshoot. The subject-wise Daily Study Hours bars remain bars; only their existing thin overlay curve uses the shared curve helper.
-- `index.html`: Summary metric-history line graphs (Consistency Meter, Study Hours, Vacant Time, Progress) use the same 1.12 shape-preserving curve gain; Consistency Meter increases slightly from 1.08. Feature JavaScript loads with `v=c261-unified-line-curve`.
-- `sw.js`: C2.61 cache identity and matching versioned feature-JavaScript URL; the unchanged feature CSS and To-Do asset URLs are retained.
-- `README.md`: C2.61 graph behavior and scope.
-- `StudyOrbit-C2.61-Changed-Files.txt` and `StudyOrbit-C2.61-Validation.txt`: exact change list and source-level verification record.
+## C2.69 runtime changes
 
-C2.60 scoring remains unchanged: Base Vacant Time Penalty retains the approved 2h–16h anchors and −160 cap; SC positive daily reward remains `3.6×tanh(1.25r)` plus the continuous bonus above 1.26× Reference Target; the negative SC formula, 75:25 SC:VC weighting, benchmark and score clamps remain unchanged. IQB/CPI calculations, Daily Log inputs, To-Do, saved tracker schema, visual theme, bar chart geometry, data values, axes, legends, thresholds, labels, and unrelated UI are unchanged.
+- `index.html`: `trackerLeaveAttributionTargets()` centralizes the nearest-working-day routing rule. `studyRecords()` now aggregates Study Hours from Leave dates into working-date rows; `vacantTimeEntries()` does the same for Vacant Time. The original source records remain under their original dates. Both-side routing uses 50%/50%; a single available side receives 100%. The derived records feed the existing averages, benchmark, and SC:VC replay.
+- `studyorbit-features.js`: Analysis activity uses the same attribution helper. The Summary metric graph, Daily Study Hours graph, and weekly/monthly comparison Vacant Time totals use the redistributed working-date series. Existing subject-wise Study Hours redistribution remains aligned with this helper.
+- `sw.js`: cache identity and feature CSS/JS query strings are updated to `c269-three-day-leave-boundary`.
+- `README.md`: C2.69 behavior, attribution rule, and data-preservation details.
+- `StudyOrbit-C2.69-Changed-Files.txt` and `StudyOrbit-C2.69-Validation.txt`: exact file scope and validation results.
+
+## Relevant calculation/data paths
+
+- `trackerLeaveAttributionTargets(date)`: the common source-date to working-date routing rule. Leave ranges are read from the saved leave array; the helper does not mutate Daily Log data.
+- `studyRecords()`: produces a derived working-day Study Hours series, including Leave-day inputs routed to adjacent workdays. The same series powers recorded-study averages and consistency history.
+- `vacantTimeEntries()`: produces a derived working-day Vacant Time series, including Leave-day inputs routed to adjacent workdays. The same series powers Vacant Time averages, benchmark inputs, Vacant-Time Consistency, and overall consistency replay.
+- `overallConsistencyTrend()`: retains the existing SC/VC formulas and replays the attributed working-day inputs in date order.
+- `effectiveDates()` and `activity()`: Analysis excludes Leave dates as independent day slots while attributing logged study/QB/revision activity to nearest working dates. Subject-wise Daily Study Hours uses the same routing rule.
+- The IndexedDB database remains `StudyOrbit-Persistent-Tracker`, object store `trackerSnapshots`, key `mainState`. The existing localStorage key remains `teraJEEAdvancedTracker_v3_51chapters`.
+
+## Validation boundary
+
+Static checks and targeted redistribution/consistency harness results are recorded in `StudyOrbit-C2.69-Validation.txt`. The package has not been tested against live GitHub Pages or on the physical Android tablet; no device-level performance claim is made here.
 
 ---
 

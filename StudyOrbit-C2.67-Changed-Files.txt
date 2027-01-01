@@ -1,0 +1,33 @@
+StudyOrbit IIT — C2.67 Changed Files
+====================================
+Base: uploaded Mission-IIT-main.zip (C2.66)
+
+Modified files (5):
+1. index.html
+   - Excludes Leave dates from studyRecords() and vacantTimeEntries().
+   - Reuses a cached Set of Leave dates.
+   - Changes only the negative SC coefficient from −15 to −13.5; historical scores replay using the changed formula.
+   - Optimizes overall SC replay with running totals.
+   - Replaces per-frame JavaScript particle physics with a lighter CSS animation; reduces particle count on touch devices and pauses animation when hidden/unfocused.
+   - Keeps the existing localStorage key and IndexedDB database/store, adds a storageSavedAt timestamp, defers IndexedDB snapshot cloning, and recovers a timestamped backup newer than the local copy, or newer than an unversioned legacy copy.
+   - Updates feature asset query strings for cache refresh.
+2. studyorbit-features.js
+   - Caches Leave-date checks and excludes Leave dates from first-date and subject-level consistency known-day calculations.
+   - Defers hidden Analysis and Chapter Intelligence rendering after saves; removes duplicate Chapter Intelligence rendering during Analysis generation.
+   - Adds red H markers in place of subject-hour bars on Leave dates.
+   - Omits Monthly Performance months with no Daily Log or QB/revision date.
+   - Renames weekly/monthly period columns to Previous Week / Current Week and Previous Month / Current Month.
+3. sw.js
+   - Advances Service Worker cache identity and aligns versioned feature JS/CSS URLs to C2.67.
+4. README.md
+   - Adds C2.67 release notes, compatibility notes, and validation boundary.
+5. CODEBASE-MAP.md
+   - Adds current C2.67 runtime/data-flow map.
+
+Added files (2):
+- StudyOrbit-C2.67-Changed-Files.txt
+- StudyOrbit-C2.67-Validation.txt
+
+Deleted files: none.
+
+Existing saved data is not migrated, cleared, or deleted. The localStorage key and IndexedDB database/object-store identifiers remain unchanged.

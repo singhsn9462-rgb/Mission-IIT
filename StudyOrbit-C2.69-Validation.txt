@@ -1,0 +1,29 @@
+StudyOrbit IIT — C2.69 Validation
+Base: StudyOrbit-IIT-C2.68-Leave-Day-Redistribution.zip
+
+PASS — Leave-block target selection
+- A contiguous 30–31 December Leave block resolves to 27, 28, 29 December and 1, 2, 3 January.
+- Both Leave dates resolve to the same six target dates.
+- Each target receives equal weight 1/6.
+- Future boundary dates are retained as targets; runtime date-based calculations include their portions when those dates arrive.
+
+PASS — Data conservation harness
+- Two Leave dates carrying 5 hours each (10 hours pooled) allocate 10 hours total across the six target dates.
+- No Leave-day amount is dropped or duplicated by the attribution weights.
+
+PASS — Shared calculation integration
+- Daily Log Study Hours flow through studyRecords() and overallConsistencyTrend().
+- Vacant Time flows through vacantTimeEntries() and vacantTimeComponent()/overallConsistencyTrend().
+- QB and Revision activity uses the same window.studyorbitLeaveAttributionTargets hook through activity().
+- Original saved entries remain on their original Leave dates; only derived calculation attribution changes.
+
+PASS — Static validation
+- All standalone JavaScript files pass node --check.
+- All four non-empty inline scripts in index.html pass node --check.
+- Service Worker cache name and feature JS/CSS query strings use the C2.69 version.
+- Original package files are retained; no app files deleted.
+- ZIP integrity check passed after packaging.
+
+LIMITATIONS
+- Live GitHub Pages, browser interaction, installed PWA and physical Android device testing were not performed in this environment.
+- Future boundary-date shares are included in dated calculations only as those dates arrive; future dates are not prematurely counted as completed/recorded days.
