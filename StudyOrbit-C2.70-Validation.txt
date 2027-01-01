@@ -1,0 +1,26 @@
+StudyOrbit IIT — C2.70 Validation
+Base: StudyOrbit-IIT-C2.69-Three-Day-Boundary-Redistribution.zip
+
+PASS — Formula update
+- Exactly one negative-response branch changed from −13.5 to −14.5.
+- New formula: −14.5 × tanh(1.25 × abs(relative)).
+- Positive response remains 3.2 × tanh(1.25 × relative).
+- Extra bonus remains capped by the existing 3.4 coefficient and 1.2 slope with 1.26 trigger.
+- Overall consistency weighting remains 75% SC / 25% VC.
+
+PASS — Historical recalculation path
+- consistencyTrend() calls studyDailyConsistencyChange() for each chronological record.
+- The shared function contains the updated coefficient, so replayed historical scores and dependent displays use the new coefficient on next calculation.
+- No saved Daily Log, Leave, or IQB source records are migrated or overwritten.
+
+PASS — Leave redistribution preservation
+- C2.69 three-working-days-before / three-working-days-after attribution code remains unchanged.
+
+PASS — Static validation
+- JavaScript syntax checks passed for standalone JS files and inline scripts.
+- Service Worker cache identity and asset query strings use C2.70.
+- ZIP integrity check passed.
+- No original files deleted.
+
+LIMITATIONS
+- Live GitHub Pages, installed PWA, and physical Android device testing were not performed.

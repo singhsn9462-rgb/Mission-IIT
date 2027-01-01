@@ -1,0 +1,25 @@
+StudyOrbit IIT — C2.70 Negative SC Response Coefficient Update
+Base: StudyOrbit-IIT-C2.69-Three-Day-Boundary-Redistribution.zip
+
+MODIFIED FILES (4)
+1. index.html
+   - Changed only the negative Study Consistency response coefficient from −13.5 to −14.5.
+   - Formula: P = −14.5 × tanh(1.25 × abs(relative)) when relative < 0.
+   - Positive SC response, extra bonus, reference calculation, and SC:VC weighting remain unchanged.
+   - Historical consistency replay uses the shared function, so saved history is recalculated with the new coefficient at runtime. Original records are not rewritten.
+2. sw.js
+   - Updated Service Worker cache identity and feature asset query version to C2.70.
+3. README.md
+   - Documented the coefficient update and preserved behavior.
+4. CODEBASE-MAP.md
+   - Updated release and calculation-path documentation.
+
+ADDED FILES (2)
+- StudyOrbit-C2.70-Changed-Files.txt
+- StudyOrbit-C2.70-Validation.txt
+
+DELETED FILES
+- None.
+
+DEPLOYMENT
+For an existing GitHub Pages repository, replace index.html and sw.js. README.md and CODEBASE-MAP.md are documentation updates.

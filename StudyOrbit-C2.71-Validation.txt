@@ -1,0 +1,12 @@
+StudyOrbit IIT — C2.71 Validation
+
+Validated source-level requirements:
+- Contiguous Leave block attribution targets at most 2 preceding and 2 following non-Leave dates.
+- Targets share equal weights; with four available dates each receives 25% of pooled Study/activity data.
+- Vacant Time entries preserve the original date and raw hours; Leave dates are not redistributed.
+- Explicit recorded zero Vacant Time is retained, including on Leave dates.
+- Daily Study Hours graph uses calendar labels; Study series is null on Leave dates while Vacant Time series retains Leave-date readings.
+- C2.70 negative SC coefficient remains -14.5 with existing tanh scale 1.25.
+- No data migration or source-record mutation introduced.
+
+Automated checks passed: Node syntax checks for all 7 project JavaScript files and 4 inline HTML scripts; HTMLParser parse; targeted runtime check confirms 28 Dec, 29 Dec, 1 Jan, 2 Jan each receive 25% for a 31 Dec Leave date; targeted Vacant Time check confirms 30–31 Dec readings remain on their original dates. Physical-device testing is not performed here.

@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C2.69 — Leave-day activity redistribution. */
-const CACHE_NAME = 'studyorbit-tracker-c269-three-day-boundary-v1';
+/* StudyOrbit IIT C2.72 — pooled Leave Vacant Time for consistency only. */
+const CACHE_NAME = 'studyorbit-tracker-c272-pooled-vacant-consistency-eight-boundaries';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c269-three-day-leave-boundary',
-  './studyorbit-features.css?v=c269-three-day-leave-boundary',
+  './studyorbit-features.js?v=c272-pooled-vacant-consistency-eight-boundaries',
+  './studyorbit-features.css?v=c272-pooled-vacant-consistency-eight-boundaries',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];

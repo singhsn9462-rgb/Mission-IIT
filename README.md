@@ -1,4 +1,25 @@
-# StudyOrbit IIT — C2.69 (Leave-day activity redistribution)
+# StudyOrbit IIT — C2.72 (Pooled Leave Vacant-Time Consistency Attribution)
+
+C2.72 is based on the uploaded C2.71 package. It changes only the Vacant Time input used by Vacant-Time Consistency and the overall SC:VC consistency replay. For each contiguous Leave block, all recorded Vacant Time values within that entire block are added into one net total. That pooled total is divided equally across four non-Leave calendar dates immediately before the block and four non-Leave calendar dates immediately after it. For a 30–31 December Leave block with 6h and 10h recorded, the 16h net total contributes 2h to each of 26, 27, 28, 29 December and 1, 2, 3, 4 January. Future boundary dates retain their allocated share and enter the consistency replay only when their date arrives.
+
+The three Vacant Time treatments are deliberately separate:
+- **Graph:** show each Vacant Time reading on its original Leave or non-Leave date.
+- **Average:** calculate Average Vacant Time from the original-date entries, including Leave dates.
+- **Consistency and its benchmark:** use the derived pooled eight-boundary-date series; do not count the original Leave-date values again. The existing lowest-three-of-the-latest-15 benchmark, penalty anchors, VC conversion, and 75:25 SC:VC weighting are unchanged.
+
+Study Hours redistribution remains the C2.71 rule (up to two non-Leave dates before and two after the contiguous Leave block). No Study Hours, Leave records, or Vacant Time source records are physically moved, rewritten, or deleted. The negative SC response remains `−14.5 × tanh(1.25 × |relative deviation|)`. All unrelated C2.71 behavior is retained.
+
+`index.html` now derives a separate consistency-only Vacant Time series; the existing `vacantTimeEntries()` path remains the source for original-date graphs and averages. `sw.js` receives a new cache identity so browsers fetch the updated calculation. Static syntax, ZIP integrity, asset/cache alignment, and targeted pooled-distribution/data-conservation checks are recorded in `StudyOrbit-C2.72-Validation.txt`. Live GitHub Pages and physical-device verification are not claimed.
+
+---
+
+## C2.70 update
+
+Negative Study Consistency response coefficient is updated from −13.5 to −14.5:
+`P = −14.5 × tanh(1.25 × abs(relative))` for `relative < 0`.
+The positive Study Consistency response, extra bonus, reference calculation, 75:25 SC:VC weighting, and C2.69 three-before/three-after Leave redistribution remain unchanged. Because the coefficient is applied inside the shared daily consistency-change function, historical consistency replay and all derived consistency displays recalculate from saved records using the new coefficient; no saved Daily Log or Leave data is rewritten.
+
+# StudyOrbit IIT — C2.70 (Negative SC response coefficient)
 
 C2.69 is based on the verified C2.68 package. It closes a data-attribution gap: Daily Log Study Hours and Vacant Time entered on Leave dates are now redistributed to the nearest available working dates instead of being excluded from tracker averages and consistency calculations. A contiguous Leave block is treated as one pool: its combined Study Hours, Vacant Time, and dated activity are distributed equally across up to the three nearest working dates before the block and three nearest working dates after it. For example, a 30–31 December Leave block distributes across 27, 28, 29 December and 1, 2, 3 January when those are the six available boundary working dates. If fewer than six eligible dates exist within the tracker-history boundary, the pooled value is divided equally across the available dates. Future boundary dates retain their allocated shares and enter date-based calculations when those dates arrive.
 
@@ -188,3 +209,10 @@ C 1.3O introduced the graph-readings interaction, section-stage height adjustmen
 - Percentage-based table columns are normalized to display `%` on numeric readings when not already present. `Contribution in Total` is centered beneath its wrapped heading.
 - Feature asset query versions use `v=c110`; Service Worker cache name is `studyorbit-tracker-c110-graph-interaction-1`.
 - Static syntax, inventory, asset/cache alignment and archive checks are run for C 1.1. This environment may block browser-driven interaction, so real-device/GitHub Pages verification must be done after deployment.
+
+
+## C2.71 — Leave Study/Vacant Time handling
+- Leave-period Study Time and attributed QB/Revision activity use up to two working dates before and two after the contiguous Leave block, with equal weights across the available boundary dates.
+- Vacant Time remains on its original date, including Leave dates; it is not redistributed. Leave-day Vacant Time remains part of Vacant Time averages, benchmarks, and Vacant Consistency inputs.
+- The Daily Study Hours graph uses calendar dates so the Vacant Time series can show readings recorded on Leave dates, while Study Hours remain blank on Leave dates.
+- Negative SC response remains `-14.5 × tanh(1.25 × |r|)` from C2.70.

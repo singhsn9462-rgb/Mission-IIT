@@ -1,8 +1,13 @@
-# StudyOrbit IIT — Current code map (C2.69)
+# StudyOrbit IIT — Current code map (C2.72)
 
-C2.69 is based on C2.68. It retains the existing UI, data schema, consistency model, and performance optimizations, and redistributes each contiguous Leave block across up to three working dates before and three after the block, with equal weights.
+C2.72 is based on C2.71. It retains the existing UI and data schema and separates the original-date Vacant Time series used for graphs/averages from the pooled Leave Vacant Time series used only for consistency. Each contiguous Leave block's total Vacant Time is divided equally across four non-Leave dates before and four after the block. Study Hours redistribution remains up to two dates before and two after.
 
-## C2.69 runtime changes
+## C2.70 runtime changes
+
+- `index.html`: `studyDailyConsistencyChange()` now uses `−14.5 × tanh(1.25 × abs(relative))` when `relative < 0`. The shared function is used during the chronological consistency replay, so historical and downstream consistency values are recalculated from saved data with the new coefficient. Positive response and bonus are unchanged.
+- `sw.js`: cache identity and asset query strings are updated to C2.70.
+
+## Retained C2.69 runtime changes
 
 - `index.html`: `trackerLeaveAttributionTargets()` centralizes the nearest-working-day routing rule. `studyRecords()` now aggregates Study Hours from Leave dates into working-date rows; `vacantTimeEntries()` does the same for Vacant Time. The original source records remain under their original dates. Both-side routing uses 50%/50%; a single available side receives 100%. The derived records feed the existing averages, benchmark, and SC:VC replay.
 - `studyorbit-features.js`: Analysis activity uses the same attribution helper. The Summary metric graph, Daily Study Hours graph, and weekly/monthly comparison Vacant Time totals use the redistributed working-date series. Existing subject-wise Study Hours redistribution remains aligned with this helper.
@@ -148,3 +153,16 @@ At runtime, `studyorbit-features.js` moves existing section nodes into this orde
 - Current runtime query versions are `v=c21`; `inline0.js` and `inline3.js` remain retained reference copies and are not runtime entry points.
 
 - `StudyOrbit-C2.56-Changed-Files.txt` and `StudyOrbit-C2.56-Validation.txt`: C2.56 scope and validation record.
+
+
+### C2.71 Leave attribution
+`index.html` owns the shared Leave-boundary target helper: up to two preceding and two following working dates. `studyorbit-features.js` keeps Vacant Time on its original date and includes Leave-date readings in its averages/consistency inputs; the daily analysis chart explicitly displays Vacant Time on Leave dates.
+
+
+## C2.72 — Vacant Time consistency-only redistribution
+
+- `index.html` — `vacantTimeEntries()` remains the original-date source for Vacant Time graphs and averages, including Leave dates. New `vacantConsistencyEntries()` pools all recorded Vacant Time across each contiguous Leave block and attributes the net total equally to four non-Leave dates before and four after. `vacantTimeComponent()` and `overallConsistencyTrend()` use this derived series, so the VC benchmark and overall consistency use the redistributed values without double-counting Leave dates.
+- Future boundary dates keep their allocated share and are included only once those dates are current/past. Original Daily Log values are unchanged.
+- `sw.js` — cache identity and asset query version updated to C2.72.
+- No changes to Study Hours routing, SC formulas, benchmark anchor tables, graph source, average source, data storage, or unrelated app behavior.
+- `StudyOrbit-C2.72-Changed-Files.txt` and `StudyOrbit-C2.72-Validation.txt` document the implementation and checks.

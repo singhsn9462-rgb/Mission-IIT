@@ -1,0 +1,11 @@
+StudyOrbit IIT — C2.71 Changed Files
+
+Modified (5):
+- index.html — Leave Study/activity attribution changed from up to 3+3 to up to 2+2 working boundary dates; Vacant Time remains on its original date including Leave; cache-busting updated.
+- studyorbit-features.js — Daily analysis graph now uses calendar labels and preserves Leave-day Vacant Time readings.
+- sw.js — service-worker cache version and asset URLs updated.
+- README.md — C2.71 behavior documented.
+- CODEBASE-MAP.md — C2.71 code map note.
+
+Added reports: StudyOrbit-C2.71-Changed-Files.txt and StudyOrbit-C2.71-Validation.txt.
+Deleted: none.
