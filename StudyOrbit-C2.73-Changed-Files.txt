@@ -1,0 +1,29 @@
+StudyOrbit IIT — C2.73 Changed Files
+Base: user-uploaded StudyOrbit-IIT-C2.72-Pooled-Leave-Vacant-Consistency.zip
+
+MODIFIED (5)
+1. index.html
+   - Removed the Study attribution cutoff at the first previously saved tracker date; each contiguous Leave block now routes Study data across the nearest two non-Leave dates before and two after.
+   - Added a local date-range helper for Vacant consistency replay. This removes the broken call to range(), which was scoped privately inside the separate features-script closure and caused Leave-period consistency calculations to throw.
+   - Made Consistency Meter detail-panel creation resilient to data-builder errors and removed the summary-card lookup's dependence on the :has() selector.
+   - Kept the source Daily Log data unchanged; Study records remain derived at calculation time.
+2. studyorbit-features.js
+   - Include earlier Study attribution targets in the Analysis time range.
+   - Drive the main Daily Study Hours graph from the same derived Study records used by averages and Study consistency.
+   - Keep subject-wise Study attribution and subject consistency aligned with the same 2-before/2-after rule.
+   - Use derived Study records for weekly/monthly Study totals.
+3. sw.js
+   - Updated service-worker cache identity and matching feature asset query strings to C2.73.
+4. README.md
+   - Added C2.73 behavior, rule separation, and test/verification boundary.
+5. CODEBASE-MAP.md
+   - Added C2.73 calculation paths and the repaired consistency-meter dependency.
+
+ADDED (2)
+- StudyOrbit-C2.73-Changed-Files.txt
+- StudyOrbit-C2.73-Validation.txt
+
+DELETED
+- None.
+
+No saved Daily Log, Leave, IQB, revision, or historical study records were moved, overwritten, or deleted. Leave attribution is derived when calculations are read.

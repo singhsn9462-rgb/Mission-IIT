@@ -1,6 +1,15 @@
-# StudyOrbit IIT — Current code map (C2.72)
+# StudyOrbit IIT — Current code map (C2.73)
 
-C2.72 is based on C2.71. It retains the existing UI and data schema and separates the original-date Vacant Time series used for graphs/averages from the pooled Leave Vacant Time series used only for consistency. Each contiguous Leave block's total Vacant Time is divided equally across four non-Leave dates before and four after the block. Study Hours redistribution remains up to two dates before and two after.
+C2.73 is based on C2.72. It keeps separate Study and Vacant Leave attribution paths: Study Time is pooled across each Leave block and split over two working dates before and two after for graphs, averages, and Study Consistency; Vacant Time stays on original dates for graphs/averages and is pooled across the Leave block then split over four dates before and four after only for VC consistency.
+
+## C2.73 corrections and runtime paths
+
+- `index.html`: `trackerLeaveAttributionTargets()` always selects the nearest two non-Leave calendar dates before and two after the whole contiguous Leave block; it no longer applies a first-saved-date lower bound. `studyRecords()` continues to derive Study Hours on those four target dates and omits the Leave dates. A local `trackerDateRange()` removes the accidental dependency on the feature script's private `range()` helper from `vacantConsistencyEntries()`. The Consistency Meter popup has defensive data-build handling and summary-card lookup no longer depends on `:has()`.
+- `studyorbit-features.js`: `firstDate()` includes earlier Study attribution targets. The main Study Hours graph uses `studyRecords()` directly; subject Study graphs and subject consistency continue through the same two-before/two-after attribution. Weekly/monthly Study totals also use the derived Study series.
+- Vacant Time remains deliberately separate: `vacantTimeEntries()` is the original-date source for graphs and averages; `vacantConsistencyEntries()` pools each complete Leave block and spreads its net total across four non-Leave dates before and four after only for VC replay/benchmark.
+- `sw.js`: new `c273-study-leave-repair-consistency-modal` cache identity and matching asset query strings.
+- `README.md`: C2.73 behavior and validation boundary.
+
 
 ## C2.70 runtime changes
 
@@ -166,3 +175,10 @@ At runtime, `studyorbit-features.js` moves existing section nodes into this orde
 - `sw.js` — cache identity and asset query version updated to C2.72.
 - No changes to Study Hours routing, SC formulas, benchmark anchor tables, graph source, average source, data storage, or unrelated app behavior.
 - `StudyOrbit-C2.72-Changed-Files.txt` and `StudyOrbit-C2.72-Validation.txt` document the implementation and checks.
+
+
+## C2.73 current runtime paths
+- `index.html`: `trackerLeaveAttributionTargets()` now always resolves two non-Leave dates before and two after the entire contiguous Leave block, without truncating to the first saved log date. `trackerDateRange()` is self-contained and used by `vacantConsistencyEntries()` so the builder no longer calls a helper hidden inside the feature-script IIFE.
+- `studyorbit-features.js`: `firstDate()` includes earlier Study attribution targets; `studyHourPoints()` makes the main Study Hours Analysis graph use the same derived `studyRecords()` series as the dashboard average and Study Consistency. Subject-wise Study Hours continue to use the shared attribution helper.
+- `vacantTimeEntries()` remains the original-date series for graph/average. `vacantConsistencyEntries()` remains the pooled whole-block eight-boundary-day series for VC consistency only.
+- Summary metric cards are selected from their element IDs, avoiding reliance on `:has()` selectors for interaction setup. The metric modal catches a chart-data failure so the panel itself still opens and reports the issue rather than failing silently.

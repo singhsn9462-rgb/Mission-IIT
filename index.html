@@ -336,7 +336,7 @@ body .motivation-toast,body .note,body .status,body pre{font-weight:400!importan
 /* StudyOrbit IIT brand assets */
 .studyorbit-logo{display:block;width:min(140px,42vw);height:auto;max-height:150px;margin:0 auto 12px;object-fit:contain;position:relative;z-index:1}
 body:before{background-image:linear-gradient(180deg,rgba(4,9,20,.70),rgba(5,12,25,.82)),url("./studyorbit-background.png");background-size:cover;background-position:center;background-repeat:no-repeat}
-</style><link rel="stylesheet" href="./studyorbit-features.css?v=c272-pooled-vacant-consistency-eight-boundaries"><link rel="stylesheet" href="./studyorbit-todo.css?v=c224-human-next-neon-theme"><style id="orbit-architect-credit-style">
+</style><link rel="stylesheet" href="./studyorbit-features.css?v=c273-study-leave-repair-consistency-modal"><link rel="stylesheet" href="./studyorbit-todo.css?v=c224-human-next-neon-theme"><style id="orbit-architect-credit-style">
 .orbit-architect-credit{position:relative;z-index:2;box-sizing:border-box;width:fit-content;max-width:100%;margin:13px auto 1px;padding:10px 17px;text-align:center;border:2px solid #f8c75b;border-radius:11px;background:rgba(6,15,34,.55);box-shadow:0 0 5px #ffcf64,0 0 14px #ffc24a88,inset 0 0 8px #e5b44b22;color:#d7ecf4;font-size:clamp(11px,2.7vw,14px);line-height:1.6;overflow-wrap:anywhere}.orbit-model-label{position:absolute;top:5px;right:5px;z-index:4;font-size:9px;line-height:1;color:#d7c9a3;opacity:.82;white-space:nowrap;pointer-events:none}.hero{position:relative}
 .orbit-architect-credit strong{font-weight:850!important;color:#e0f6ff!important;background:none!important;box-shadow:none!important;text-shadow:none!important}
 </style><style>
@@ -664,32 +664,27 @@ function isTrackerLeaveDate(date){
 }
 window.studyorbitIsLeaveDate=isTrackerLeaveDate;
 function trackerShiftDate(date,offset){const cursor=new Date(date+'T12:00:00');cursor.setDate(cursor.getDate()+offset);return [cursor.getFullYear(),String(cursor.getMonth()+1).padStart(2,'0'),String(cursor.getDate()).padStart(2,'0')].join('-')}
-function trackerFirstWorkingDate(){
- const orbit=state.orbit||{},legacy=state.studyHistory||{},modern=orbit.daily||{};
- const dates=[...new Set([...Object.keys(legacy),...Object.keys(modern),...(orbit.qb?.entries||[]).map(x=>x.date),...(orbit.rev?.entries||[]).map(x=>x.date)])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=localISODate()&&!isTrackerLeaveDate(d)).sort();
- const savedStart=orbit.start&&/^\d{4}-\d{2}-\d{2}$/.test(orbit.start)&&orbit.start<=localISODate()&&!isTrackerLeaveDate(orbit.start)?orbit.start:'';
- return savedStart||dates[0]||localISODate();
-}
-function trackerLeaveAttributionTargets(date,lowerBound=''){
+function trackerLeaveAttributionTargets(date){
  if(!isTrackerLeaveDate(date))return [{date,weight:1}];
- const first=/^\d{4}-\d{2}-\d{2}$/.test(lowerBound)?lowerBound:trackerFirstWorkingDate();
- // Treat a contiguous Leave range as one block. Pool study/activity values from that block
- // and distribute them equally across up to two working dates on each boundary.
+ // A contiguous Leave period is one pooled source block. Study/activity is split
+ // over exactly the nearest two non-Leave calendar dates before and after it.
+ // Do not cap the before-side at the first saved log date: those boundary dates
+ // are valid attribution targets even when they had no original Daily Log entry.
  let blockStart=date,blockEnd=date;
- for(let i=0;i<3660;i++){const previous=trackerShiftDate(blockStart,-1);if(previous<first||!isTrackerLeaveDate(previous))break;blockStart=previous;}
+ for(let i=0;i<3660;i++){const previous=trackerShiftDate(blockStart,-1);if(!isTrackerLeaveDate(previous))break;blockStart=previous;}
  for(let i=0;i<3660;i++){const next=trackerShiftDate(blockEnd,1);if(!isTrackerLeaveDate(next))break;blockEnd=next;}
- const targets=[];let cursor=blockStart;
- for(let i=0;i<3660&&targets.filter(x=>x.side==='before').length<2;i++){
-  cursor=trackerShiftDate(cursor,-1);if(cursor<first)break;
-  if(!isTrackerLeaveDate(cursor))targets.push({date:cursor,side:'before'});
+ const before=[],after=[];let cursor=blockStart;
+ for(let i=0;i<3660&&before.length<2;i++){
+  cursor=trackerShiftDate(cursor,-1);
+  if(!isTrackerLeaveDate(cursor))before.push(cursor);
  }
  cursor=blockEnd;
- for(let i=0;i<3660&&targets.filter(x=>x.side==='after').length<2;i++){
+ for(let i=0;i<3660&&after.length<2;i++){
   cursor=trackerShiftDate(cursor,1);
-  if(!isTrackerLeaveDate(cursor))targets.push({date:cursor,side:'after'});
+  if(!isTrackerLeaveDate(cursor))after.push(cursor);
  }
- const weight=targets.length?1/targets.length:0;
- return targets.map(({date:targetDate})=>({date:targetDate,weight})).sort((a,b)=>a.date.localeCompare(b.date));
+ const targets=[...before,...after],weight=targets.length?1/targets.length:0;
+ return targets.map(targetDate=>({date:targetDate,weight})).sort((a,b)=>a.date.localeCompare(b.date));
 }
 window.studyorbitLeaveAttributionTargets=trackerLeaveAttributionTargets;
 function studyRecords(){
@@ -783,6 +778,16 @@ function vacantTimeEntries(daily=state.orbit?.daily||{},until=localISODate()){
   .map(([date,entry])=>({date,hours:Math.max(0,Number(entry.vacantTime)||0)}))
   .sort((a,b)=>a.date.localeCompare(b.date));
 }
+function trackerDateRange(from,to){
+ const out=[];
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to)||from>to)return out;
+ const cursor=new Date(from+'T12:00:00'),end=new Date(to+'T12:00:00');
+ for(let count=0;cursor<=end&&count<36500;count++){
+  out.push([cursor.getFullYear(),String(cursor.getMonth()+1).padStart(2,'0'),String(cursor.getDate()).padStart(2,'0')].join('-'));
+  cursor.setDate(cursor.getDate()+1);
+ }
+ return out;
+}
 function vacantConsistencyEntries(daily=state.orbit?.daily||{},until=localISODate()){
  // Consistency-only series: pool the whole contiguous Leave block, then spread
  // its net Vacant Time equally over four non-Leave dates before and four after.
@@ -792,13 +797,13 @@ function vacantConsistencyEntries(daily=state.orbit?.daily||{},until=localISODat
  const byDate=new Map(raw.filter(item=>!isTrackerLeaveDate(item.date)).map(item=>[item.date,{...item}]));
  const leaveDates=[...trackerLeaveDateCache].sort(),blocks=[];
  for(const date of leaveDates){
-  const last=blocks.at(-1);
+  const last=blocks.length?blocks[blocks.length-1]:null;
   if(last&&date===trackerShiftDate(last.to,1))last.to=date;
   else blocks.push({from:date,to:date});
  }
  for(const block of blocks){
   let total=0,hasRecordedValue=false;
-  for(const date of range(block.from,block.to)){
+  for(const date of trackerDateRange(block.from,block.to)){
    const item=rawByDate.get(date);
    if(item){total+=item.hours;hasRecordedValue=true;}
   }
@@ -1075,7 +1080,7 @@ if("serviceWorker" in navigator){
   }).catch(error=>console.error("StudyOrbit service worker registration failed:",error));
  });
 }
-</script><script src="./studyorbit-features.js?v=c272-pooled-vacant-consistency-eight-boundaries"></script><script src="./studyorbit-todo.js?v=c23"></script><script>
+</script><script src="./studyorbit-features.js?v=c273-study-leave-repair-consistency-modal"></script><script src="./studyorbit-todo.js?v=c23"></script><script>
 (()=>{'use strict';
  const completedCard=document.querySelector('#summary .stat:has(#completedCount)');
  const totalCard=document.querySelector('#summary .stat:has(#totalChapters)');
@@ -1125,7 +1130,7 @@ if("serviceWorker" in navigator){
 <script>
 (()=>{'use strict';
  const summary=document.querySelector('#summary');if(!summary)return;
- const cards={progress:summary.querySelector('.stat:has(#percent)'),study:summary.querySelector('.stat:has(#medianStudyHours)'),consistency:summary.querySelector('.stat:has(#consistencyPercent)'),vacant:summary.querySelector('.stat:has(#vacantTimeAverage)')};
+ const cards={progress:summary.querySelector('#percent')?.closest('.stat'),study:summary.querySelector('#medianStudyHours')?.closest('.stat'),consistency:summary.querySelector('#consistencyPercent')?.closest('.stat'),vacant:summary.querySelector('#vacantTimeAverage')?.closest('.stat')};
  const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
  const n=v=>{const x=Number(v);return Number.isFinite(x)?Math.max(0,x):0};
  const nice=v=>Number(v).toFixed(1);
@@ -1143,7 +1148,8 @@ if("serviceWorker" in navigator){
  function openMetric(kind){
   if(document.getElementById('orbMetricModal'))return;
   const meta={progress:{title:'Overall Progress',unit:'%',axis:'Overall Progress (%)'},study:{title:'Avg. Study hr/Day',unit:'h',axis:'Study Hours (h)'},consistency:{title:'Consistency Meter',unit:'%',axis:'Consistency (%)'},vacant:{title:'Avg. Vacant Time',unit:'h',axis:'Vacant Time (h)'}}[kind];
-  const data=buildData(kind);
+  let data=[],dataError='';
+  try{data=buildData(kind)}catch(error){console.error('StudyOrbit metric chart data failed:',error);dataError='Chart data could not be calculated. Close and reopen after checking the saved tracker records.';}
   // This is a non-blocking detail panel; do not lock the tracker behind it.
   const overlay=document.createElement('div');overlay.id='orbMetricModal';overlay.className='orb-completed-backdrop orb-metric-backdrop';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','false');overlay.setAttribute('aria-label',meta.title+' graph');
   const panel=document.createElement('div');panel.className='orb-completed-panel orb-metric-panel';panel.innerHTML=`<h3>${meta.title}</h3><button type="button" class="orb-completed-close orb-metric-close" aria-label="Close graph">×</button><div class="orb-metric-tools"><button type="button" data-metric-zoom="out" aria-label="Zoom out">−</button><span>Zoom / horizontal slide</span><button type="button" data-metric-zoom="in" aria-label="Zoom in">+</button></div><div class="orb-metric-chart-scroll"><div class="orb-metric-chart"></div></div><div class="orb-metric-summary"></div>`;
@@ -1155,7 +1161,7 @@ if("serviceWorker" in navigator){
   let scale=fitScale;const pinnedMetricPoints=new Set();
   function drawMetricChart(){
    const vals=data.map(p=>p.value).filter(Number.isFinite);
-   if(!data.length){chart.innerHTML='<div class="orb-metric-empty">No dated records available yet.</div>';panel.querySelector('.orb-metric-summary').textContent='';panel.querySelectorAll('[data-metric-zoom]').forEach(b=>b.disabled=true);return}
+   if(!data.length){chart.innerHTML=`<div class="orb-metric-empty">${dataError||'No dated records available yet.'}</div>`;panel.querySelector('.orb-metric-summary').textContent=dataError;panel.querySelectorAll('[data-metric-zoom]').forEach(b=>b.disabled=true);return}
    const W=Math.max(1,chartScroll.clientWidth,data.length*47*scale+84),H=320,L=62,R=16,T=25,B=54,iw=W-L-R,ih=H-T-B;
    let max=kind==='consistency'?100:kind==='progress'?100:kind==='study'?Math.max(6,Math.ceil((Math.max(0,...vals)+.5)*2)/2):Math.max(3,Math.ceil((Math.max(0,...vals)+.25)*2)/2);
    const min=0;if(max<=min)max=1;

@@ -1,12 +1,12 @@
-/* StudyOrbit IIT C2.72 — pooled Leave Vacant Time for consistency only. */
-const CACHE_NAME = 'studyorbit-tracker-c272-pooled-vacant-consistency-eight-boundaries';
+/* StudyOrbit IIT C2.73 — repaired Study Leave attribution and consistency modal. */
+const CACHE_NAME = 'studyorbit-tracker-c273-study-leave-repair-consistency-modal';
 const CACHE_PREFIX = 'studyorbit-tracker-';
 const CORE = [
   './',
   './index.html',
   './manifest.json',
-  './studyorbit-features.js?v=c272-pooled-vacant-consistency-eight-boundaries',
-  './studyorbit-features.css?v=c272-pooled-vacant-consistency-eight-boundaries',
+  './studyorbit-features.js?v=c273-study-leave-repair-consistency-modal',
+  './studyorbit-features.css?v=c273-study-leave-repair-consistency-modal',
   './studyorbit-todo.js?v=c23',
   './studyorbit-todo.css?v=c224-human-next-neon-theme'
 ];

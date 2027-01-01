@@ -1,4 +1,4 @@
-/* StudyOrbit IIT features C 2.58. Refined subject-hour bars and monotone thin curves. */
+/* StudyOrbit IIT features C2.73. Study Leave attribution repair; existing analysis visuals retained. */
 (()=>{'use strict';
 const $=id=>document.getElementById(id), today=()=>localISODate(), num=v=>Number.isFinite(Number(v))?Number(v):0;
 const iso=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d+'T12:00:00'));
@@ -279,10 +279,22 @@ $('orbTestSave').onclick=()=>{applyTestTypeLayout();const date=$('orbTestDate').
  const record={id:editingTestId||safeID(),date,type,session,score,max,subjects:subjectsData,percentile,percentileProvided:$('orbTestPercentile').dataset.blankAtSave!=='true'&&$('orbTestPercentile').value.trim()!=='',negativeMarks:negative,totalQuestions:totalQ,attempted,correct};if(editingTestId){o.tests=o.tests.map(t=>t.id===editingTestId?record:t);editingTestId=null;$('orbTestSave').textContent='Save Test'}else{o.tests.push(record);selectedTestIds.add(record.id)}save();showTestPanel('home');msg('orbTestStatus','Test saved. Blank numeric fields were treated as zero; optional percentile is excluded when blank.');};
 let editingTestId=null;function openTestEditor(id){const t=o.tests.find(x=>x.id===id);if(!t)return;editingTestId=id;$('orbTestDate').value=t.date;$('orbTestType').value=t.type;$('orbTestSession').value=t.session;$('orbTestScore').value=num(t.score);$('orbTestMax').value=num(t.max);$('orbTestPercentile').value=t.percentileProvided?num(t.percentile):'';$('orbTestNegative').value=num(t.negativeMarks);$('orbTestTotalQ').value=num(t.totalQuestions);$('orbTestAttempted').value=num(t.attempted);$('orbTestCorrect').value=num(t.correct);for(const sub of testSubjects){$('orb'+sub+'Score').value=num(t.subjects?.[sub]?.score);$('orb'+sub+'Max').value=num(t.subjects?.[sub]?.max);$('orb'+sub+'Negative').value=num(t.subjects?.[sub]?.negativeMarks);$('orb'+sub+'TotalQ').value=num(t.subjects?.[sub]?.totalQuestions);$('orb'+sub+'Attempted').value=num(t.subjects?.[sub]?.attempted);$('orb'+sub+'Correct').value=num(t.subjects?.[sub]?.correct)}$('orbTestSave').textContent='Update Test';applyTestTypeLayout();$('orbTestStatus').textContent='Editing saved test. Save to apply changes.';showTestPanel('add');$('orbTestingSection').scrollIntoView({behavior:'smooth',block:'start'});}
 // Working-day attribution: leave activity is assigned to nearest available working date; actual records remain unchanged.
-function firstDate(){const dates=[...Object.keys(o.daily),...o.qb.entries.map(e=>e.date),...o.rev.entries.map(e=>e.date)].filter(iso).filter(d=>d<=today()&&!isLeave(d)).sort();const savedStart=iso(o.start)&&o.start<=today()&&!isLeave(o.start)?o.start:'';return savedStart||dates[0]||''}
+function firstDate(){
+ const sourceDates=[...Object.keys(o.daily),...Object.keys(state.studyHistory||{}),...o.qb.entries.map(e=>e.date),...o.rev.entries.map(e=>e.date)].filter(iso).filter(d=>d<=today());
+ const dates=sourceDates.filter(d=>!isLeave(d)).sort();
+ const savedStart=iso(o.start)&&o.start<=today()&&!isLeave(o.start)?o.start:'';
+ let start=savedStart||dates[0]||'';
+ // Include earlier boundary dates created by Leave attribution so the graph and
+ // analysis window can display the entire redistributed Study amount.
+ if(typeof window.studyorbitLeaveAttributionTargets==='function'){
+  const targets=sourceDates.filter(isLeave).flatMap(d=>window.studyorbitLeaveAttributionTargets(d).map(x=>x.date)).filter(d=>d<=today()&&!isLeave(d)).sort();
+  if(targets.length&&(!start||targets[0]<start))start=targets[0];
+ }
+ return start;
+}
 function effectiveDates(window){const start=firstDate();if(!start)return[];let from=start;if(window==='Last 7 days')from=addDays(today(),-6);if(window==='Last 30 days')from=addDays(today(),-29);return range(from>start?from:start,today()).filter(d=>!isLeave(d));}
 function analysisTargets(d){
- if(typeof window.studyorbitLeaveAttributionTargets==='function')return window.studyorbitLeaveAttributionTargets(d,firstDate());
+ if(typeof window.studyorbitLeaveAttributionTargets==='function')return window.studyorbitLeaveAttributionTargets(d);
  if(!isLeave(d))return [{date:d,weight:1}];
  let left=d,right=d,l=null,r=null;
  for(let i=1;i<3660;i++){
@@ -302,6 +314,7 @@ function activity(){const rows=[];
 }
 function dataFor(dates,filter){const allowed=new Set(dates);return activity().filter(x=>x.at&&allowed.has(x.at)&&(!filter||filter(x)));}
 function points(dates,filter,value){const data=dataFor(dates,filter),by=Object.fromEntries(dates.map(d=>[d,0])),has=Object.fromEntries(dates.map(d=>[d,false]));for(const e of data){by[e.at]+=value(e);has[e.at]=true}return dates.map(d=>({date:d,value:d===today()&&!has[d]?null:by[d]}));}
+function studyHourPoints(dates){const derived=new Map((typeof studyRecords==='function'?studyRecords():[]).map(item=>[item.date,Math.max(0,num(item.hours))]));return dates.map(date=>({date,value:derived.has(date)?derived.get(date):(date===today()?null:0)}));}
 function consistency(series){const valid=series.filter(point=>Number.isFinite(point.value));if(!valid.length)return 100;let score=100;const prior=[];for(const point of valid){const v=Math.max(0,point.value);const reference=prior.length?prior.reduce((a,b)=>a+b,0)/prior.length:4;const relative=(v-reference)/Math.max(reference,1);score=Math.max(0,Math.min(100,score+6*Math.tanh(1.25*relative)));prior.push(v)}return score;}
 function isCompleteSubjectBreakdown(entry){const parts=entry?.subjectHours;if(!parts||typeof parts!=='object')return false;return ['Maths','Physics','PC','OC','IOC'].every(key=>Object.prototype.hasOwnProperty.call(parts,key)&&parts[key]!==null&&parts[key]!==''&&Number.isFinite(Number(parts[key]))&&Number(parts[key])>=0);}
 function boundedRatioTrend(current,previous){if(!(previous>0))return current>0?1:0;if(!(current>0))return -1;return Math.max(-1,Math.min(1,Math.tanh(Math.log(current/previous))));}
@@ -319,11 +332,24 @@ function subjectTestTrend(subject,start,end){
  return rows.length?{count:rows.length,average:rows.reduce((sum,value)=>sum+value,0)/rows.length}:null;
 }
 function subjectConsistency(subject,asOf=today()){
- const daily=o.daily||{},legacyHistory=state.studyHistory||{},firstTrackerDate=firstDate(),legacyStart=Object.keys(legacyHistory).filter(date=>iso(date)&&date<=asOf&&!isLeave(date)).sort()[0],trackerStart=legacyStart&&(!firstTrackerDate||legacyStart<firstTrackerDate)?legacyStart:(firstTrackerDate||Object.keys(daily).filter(date=>iso(date)&&!isLeave(date)).sort()[0]||asOf);
- const firstSubjectDate=Object.keys(daily).filter(date=>iso(date)&&date<=asOf&&!isLeave(date)&&isCompleteSubjectBreakdown(daily[date])).sort()[0];
- if(!firstSubjectDate)return null;
+ const daily=o.daily||{},legacyHistory=state.studyHistory||{},firstTrackerDate=firstDate(),legacyStart=Object.keys(legacyHistory).filter(date=>iso(date)&&date<=asOf&&!isLeave(date)).sort()[0];
+ const subjectSources=Object.entries(daily).filter(([date,entry])=>iso(date)&&date<=asOf&&isCompleteSubjectBreakdown(entry));
+ if(!subjectSources.length)return null;
+ // Apply the same two-before + two-after Leave routing to each subject component.
+ // This keeps subject averages/graphs/consistency aligned without moving saved rows.
+ const attributedSubjectByDate=new Map();
+ for(const [sourceDate,entry] of subjectSources){
+  for(const target of analysisTargets(sourceDate)){
+   if(target.date>asOf||isLeave(target.date))continue;
+   const values=attributedSubjectByDate.get(target.date)||{Maths:0,Physics:0,PC:0,OC:0,IOC:0};
+   for(const key of ['Maths','Physics','PC','OC','IOC'])values[key]+=Math.max(0,num(entry.subjectHours[key]))*target.weight;
+   attributedSubjectByDate.set(target.date,values);
+  }
+ }
+ const firstSubjectDate=[...attributedSubjectByDate.keys()].sort()[0]||subjectSources[0][0];
+ const trackerStart=legacyStart&&(!firstTrackerDate||legacyStart<firstTrackerDate)?legacyStart:(firstTrackerDate||firstSubjectDate||asOf);
  const start=trackerStart>addDays(asOf,-27)?trackerStart:addDays(asOf,-27),dates=range(start,asOf),key=SUBJECT_HOUR_KEYS[subject];
- const days=dates.map(date=>{if(isLeave(date))return {date,known:false,hours:null,leave:true};const entry=daily[date];if(!entry)return Object.prototype.hasOwnProperty.call(legacyHistory,date)?{date,known:false,hours:null}:{date,known:true,hours:0};if(!isCompleteSubjectBreakdown(entry))return {date,known:false,hours:null};return {date,known:true,hours:Math.max(0,num(entry.subjectHours[key]))};});
+ const days=dates.map(date=>{if(isLeave(date))return {date,known:false,hours:null,leave:true};const attributed=attributedSubjectByDate.get(date);if(attributed)return {date,known:true,hours:Math.max(0,num(attributed[key]))};const entry=daily[date];if(!entry)return Object.prototype.hasOwnProperty.call(legacyHistory,date)?{date,known:false,hours:null}:{date,known:true,hours:0};if(!isCompleteSubjectBreakdown(entry))return {date,known:false,hours:null};return {date,known:true,hours:Math.max(0,num(entry.subjectHours[key]))};});
  const known=days.filter(day=>day.known);if(!known.length)return null;
  const N=known.length,credit=hours=>Math.min(Math.max(0,hours)/0.5,1),frequency=100*known.reduce((sum,day)=>sum+credit(day.hours),0)/N;
  // A meaningful active day requires at least 15 minutes; unknown legacy-only dates break, not extend, a zero-study streak.
@@ -630,7 +656,7 @@ function renderSmartDiagnosis(windowDays){
  const topicRows=topics.slice(0,12).map(x=>[x.subject,x.chapter,String(x.attempt),Number.isFinite(x.accuracy)?fmtPct(x.accuracy)+'%':'N/A',fmtPct(x.attemptingRate)+'%',fmt(x.avgTime,2)+' min',String(x.answered),String(x.correct),String(x.days.size)]);
  host.innerHTML=analysisTable(['Subject','Topic / Chapter','Questions Taken','Accuracy','Attempting rate','Avg time / Q','Question Answered','Correct','Practice days'],topicRows)+'<h4>Data-based signals & suggested actions</h4>'+signals.map(x=>'<div class="note"><strong>'+esc(x[0])+'</strong><br>'+esc(x[1])+'</div>').join('')+'<h4>Test trend</h4>'+testTrend.map(x=>'<div class="note"><strong>'+esc(x[0])+'</strong><br>'+esc(x[1])+'</div>').join('');
 }
-function renderAnalysis(){const window=$('orbWindow').value,days=effectiveDates(window),rows=dataFor(days),q=rows.filter(x=>x.kind==='qb'||x.kind==='rev'),hour=points(days,x=>x.kind==='hours',x=>x.hours),attempt=points(days,x=>x.kind==='qb'||x.kind==='rev',x=>num(x.solved)),correct=points(days,x=>x.kind==='qb'||x.kind==='rev',x=>num(x.correct)),wrong=points(days,x=>x.kind==='qb'||x.kind==='rev',x=>num(x.wrong)),selectedStudyRecords=windowStudyRecords(window),consistencyHistory=overallConsistencyTrend(studyRecords(),o.daily||{}),selectedConsistency=studyConsistency(window,consistencyHistory);const cumulative=arr=>{let n=0;return arr.map(x=>{if(!Number.isFinite(x.value))return null;n+=x.value;return n})};const labels=days;
+function renderAnalysis(){const window=$('orbWindow').value,days=effectiveDates(window),rows=dataFor(days),q=rows.filter(x=>x.kind==='qb'||x.kind==='rev'),hour=studyHourPoints(days),attempt=points(days,x=>x.kind==='qb'||x.kind==='rev',x=>num(x.solved)),correct=points(days,x=>x.kind==='qb'||x.kind==='rev',x=>num(x.correct)),wrong=points(days,x=>x.kind==='qb'||x.kind==='rev',x=>num(x.wrong)),selectedStudyRecords=windowStudyRecords(window),consistencyHistory=overallConsistencyTrend(studyRecords(),o.daily||{}),selectedConsistency=studyConsistency(window,consistencyHistory);const cumulative=arr=>{let n=0;return arr.map(x=>{if(!Number.isFinite(x.value))return null;n+=x.value;return n})};const labels=days;
  const totalHours=hour.reduce((n,x)=>n+(Number.isFinite(x.value)?x.value:0),0),recordedHourDays=hour.filter(x=>Number.isFinite(x.value)).length,recordedQuestionDays=attempt.filter(x=>Number.isFinite(x.value)).length,qTotals=qbTotals(q),totalAttempt=qTotals.taken,totalAnswered=qTotals.answered,totalCorrect=qTotals.correct,totalTime=qTotals.time;$('orbAnalysisOverview').innerHTML=`<div class="orbit-metrics"><div class="stat"><span>Effective Working Days</span><strong>${days.length}</strong></div><div class="stat"><span>Study Hours / Day</span><strong>${recordedHourDays?fmt(totalHours/recordedHourDays,2):'N/A'}</strong></div><div class="stat"><span>Questions / Day</span><strong>${recordedQuestionDays?fmt(totalAttempt/recordedQuestionDays,2):'N/A'}</strong></div><div class="stat"><span>Accuracy</span><strong>${totalAnswered?fmtPct(ratioPct(totalCorrect,totalAnswered))+'%':'N/A'}</strong></div><div class="stat"><span>Avg Time / Question</span><strong>${totalAttempt?fmt(totalTime/totalAttempt,2)+' min':'N/A'}</strong></div><div class="stat"><span>Consistency Meter</span><strong>${consistencyHistory.length?fmt(selectedConsistency,1)+'%':'N/A'}</strong><small>Study-hour consistency · selected window</small></div></div>`;renderSmartDiagnosis(days);
  const subjectHourKey=({'Maths':'Maths','Physics':'Physics','Physical Chemistry':'PC','Organic Chemistry':'OC','Inorganic Chemistry':'IOC'});const subjectHourSeries=Object.fromEntries(subjects.map(sub=>[sub,points(days,x=>x.kind==='hours',x=>num(x.subjectHours?.[subjectHourKey[sub]]))]));const first=firstDate()||today(),windowStart=window==='Last 7 days'?addDays(today(),-6):window==='Last 30 days'?addDays(today(),-29):first,subjectHourGraphLabels=range(windowStart>first?windowStart:first,today());const subjectHourGraphSeries=subjects.map(sub=>{const lookup=new Map(subjectHourSeries[sub].map(point=>[point.date,point.value]));const colors={'Maths':'#3b82f6','Physics':'#ff69b4','Physical Chemistry':'#22c55e','Organic Chemistry':'#facc15','Inorganic Chemistry':'#ef4444'};const names={'Maths':'Maths','Physics':'Physics','Physical Chemistry':'PC','Organic Chemistry':'OC','Inorganic Chemistry':'IOC'};return {name:names[sub],color:colors[sub],values:subjectHourGraphLabels.map(date=>isLeave(date)?null:(lookup.has(date)?lookup.get(date):null))};});const subjectStats='<div class="orbit-study-summary-strip">'+analysisTable(['Subject','Avg Study Hours / Day','Consistency (28d)'],subjects.map(sub=>{const ss=subjectHourSeries[sub],valid=ss.filter(x=>Number.isFinite(x.value)),mean=valid.length?valid.reduce((n,x)=>n+x.value,0)/valid.length:0,score=subjectConsistency(sub);return [sub,valid.length?fmt(mean,2)+' h':'N/A',score===null?'N/A':fmt(score.score,1)+'%'+(score.provisional?' · provisional':'')]}))+'</div>';const attributedVacantByDate=new Map(vacantTimeEntries(o.daily).map(item=>[item.date,item.hours]));const dailyChartLabels=range(windowStart>first?windowStart:first,today()),studyByDate=new Map(hour.map(item=>[item.date,item.value]));$('orbStudyCharts').innerHTML=statsText(hour,'Study Hours',' h',true,selectedConsistency)+graph('Daily Study Hours',dailyChartLabels,[{name:'Study hours',values:dailyChartLabels.map(d=>isLeave(d)?null:(studyByDate.has(d)?studyByDate.get(d):null))},{name:'Vacant Time',color:'#facc15',includeLeaveData:true,values:dailyChartLabels.map(d=>attributedVacantByDate.has(d)?attributedVacantByDate.get(d):null)}])+subjectDailyHoursGraphs(subjectHourGraphLabels,subjectHourGraphSeries)+subjectStats;
  // Daily chart uses the existing date-bucketed QB/revision points, not running sums.
@@ -680,9 +706,10 @@ function reportPeriod(period){
   title='Monthly · Current month to date vs previous full calendar month';
  }
  const attributedVacantByDate=new Map(vacantTimeEntries(o.daily).map(item=>[item.date,item.hours]));
+ const attributedStudyByDate=new Map(studyRecords().map(item=>[item.date,item.hours]));
  const summarize=(a,b)=>{
   const dates=range(a,b).filter(d=>!isLeave(d)),rows=dataFor(dates),q=rows.filter(x=>x.kind==='qb'||x.kind==='rev');
-  const qm=qbTotals(q);return {hours:rows.filter(x=>x.kind==='hours').reduce((n,x)=>n+num(x.hours),0),vacant:dates.reduce((n,d)=>n+(attributedVacantByDate.get(d)||0),0),attempt:qm.taken,answered:qm.answered,correct:qm.correct,days:dates.length};
+  const qm=qbTotals(q);return {hours:dates.reduce((n,d)=>n+(attributedStudyByDate.get(d)||0),0),vacant:dates.reduce((n,d)=>n+(attributedVacantByDate.get(d)||0),0),attempt:qm.taken,answered:qm.answered,correct:qm.correct,days:dates.length};
  };
  const before=summarize(prevStart,prevEnd),now=summarize(start,end);
  const change=(a,b,percent=false)=>{

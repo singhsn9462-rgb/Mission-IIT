@@ -1,0 +1,25 @@
+StudyOrbit IIT — C2.73 Validation Report
+Base: user-uploaded StudyOrbit-IIT-C2.72-Pooled-Leave-Vacant-Consistency.zip
+
+TARGETED LOGIC CHECKS (Node VM, Asia/Kolkata timezone)
+PASS — A contiguous 30–31 December Leave block routes the combined Study Hours to exactly 28 December, 29 December, 1 January, and 2 January, with equal 25% shares.
+PASS — Study Hours do not produce derived Study records on either Leave date.
+PASS — Earlier boundary dates remain eligible even when the first saved tracker date is 1 January; the Analysis history starts on 28 December when that is the earliest allocated day.
+PASS — Main Study graph points and Analysis activity use the same derived Study values.
+PASS — Subject-hour activity is attributed to the same four Study target dates.
+PASS — Original-date Vacant graph/average input retains readings on 30 and 31 December (example: 6h and 10h).
+PASS — Vacant consistency pools the Leave block's 16h net total and allocates 2h to each of four prior and four later boundary dates; it does not create VC entries for the Leave dates.
+PASS — Future Vacant allocation shares enter the consistency series only when the corresponding target date arrives.
+PASS — Overall consistency replay completes with Leave records and no global `range()` helper, confirming the broken closure dependency is removed.
+
+STATIC / PACKAGE CHECKS
+PASS — JavaScript syntax checks for standalone .js files and extracted inline scripts.
+PASS — HTML parser check.
+PASS — CSS/JS asset references resolve to files present in the package.
+PASS — index.html feature asset query strings match the C2.73 service-worker cache list.
+PASS — Web app manifest JSON parses.
+PASS — ZIP archive integrity check.
+PASS — No original C2.72 files were removed.
+
+LIMITATION
+A live browser session and the physical Redmi Pad were not available for end-to-end UI interaction. Therefore, the Consistency Meter click/open path was inspected statically and its complete data-builder/replay path was exercised in the Node VM harness, but a real-device tap test is not claimed.
